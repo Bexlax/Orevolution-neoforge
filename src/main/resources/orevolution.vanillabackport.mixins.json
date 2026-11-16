@@ -1,0 +1,13 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "net.bexla.orevolution.mixins",
+  "plugin": "net.bexla.orevolution.content.types.VanillaBackportMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "SpearRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

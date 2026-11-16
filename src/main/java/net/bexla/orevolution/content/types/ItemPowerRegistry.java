@@ -30,8 +30,10 @@ public class ItemPowerRegistry {
 
         tierTagMap.put(tier, new ToolPowerPair(toolsEnabled, swordsEnabled, toolPower, swordPower));
 
-        OrevolutionUtils.debug("Registered powers for tier {} -> Tool: {}, Sword: {}", tier, toolPower.getClass().getSimpleName(), swordPower.getClass().getSimpleName()
-        );
+        OrevolutionUtils.debug("Registered powers for tier {} -> Tool: {}, Sword: {}",
+                tier, toolPower.getClass().getSimpleName(), swordPower.getClass().getSimpleName());
+
+
     }
 
     public static IToolPower getPowerForItem(ItemStack stack) {

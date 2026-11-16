@@ -4,7 +4,7 @@
     "tag": "c:ingots/tungsten"
   },
   "base": {
-    "item": "shieldexp:golden_shield"
+    "item": "minecraft:golden_spear"
   },
   "result": {
     "count": 1,

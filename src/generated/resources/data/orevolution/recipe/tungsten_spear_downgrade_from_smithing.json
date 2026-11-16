@@ -8,7 +8,7 @@
   },
   "result": {
     "count": 1,
-    "id": "shieldexp:golden_shield"
+    "id": "minecraft:golden_spear"
   },
   "template": {
     "item": "orevolution:downgrade_smithing_template"

@@ -5,7 +5,7 @@ import net.bexla.orevolution.OrevolutionConfig;
 import net.bexla.orevolution.content.data.utility.OrevolutionUtils;
 import net.bexla.orevolution.content.interfaces.IToolPower;
 import net.bexla.orevolution.content.types.ItemPowerRegistry;
-import net.bexla.orevolution.content.types.ToolModifiers;
+import net.bexla.orevolution.content.types.TierModifiers;
 import net.bexla.orevolution.init.RegItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -43,7 +43,7 @@ public class BlockSubscriber {
         BlockState state = event.getTargetBlock();
 
         if (OrevolutionConfig.COMMON.modProgression.get()) {
-            TriState progressionResult = ToolModifiers.isCorrectForDrops(heldItem, state);
+            TriState progressionResult = TierModifiers.isCorrectForDrops(heldItem, state);
 
             if (progressionResult == TriState.FALSE) {
                 event.setCanHarvest(false);
@@ -127,7 +127,7 @@ public class BlockSubscriber {
         float newSpeed = power.setDestroySpeed(stack, state, originalSpeed);
 
         if (OrevolutionConfig.COMMON.safeOreBreaking.get() && state.is(Tags.Blocks.ORES)) {
-            TriState progressionResult = OrevolutionConfig.COMMON.modProgression.get()? ToolModifiers.isCorrectForDrops(stack, state) : stack.isCorrectToolForDrops(state) ? TriState.TRUE : TriState.FALSE;
+            TriState progressionResult = OrevolutionConfig.COMMON.modProgression.get()? TierModifiers.isCorrectForDrops(stack, state) : stack.isCorrectToolForDrops(state) ? TriState.TRUE : TriState.FALSE;
 
             TagKey<Block> heldTag = OrevolutionUtils.getToolTag(stack);
             TagKey<Block> requiredTag = OrevolutionUtils.getRequiredToolTag(state);

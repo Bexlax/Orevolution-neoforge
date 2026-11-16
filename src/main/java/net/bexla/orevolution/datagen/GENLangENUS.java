@@ -5,7 +5,7 @@ import net.bexla.orevolution.init.RegBlocks;
 import net.bexla.orevolution.init.RegItems;
 import net.bexla.orevolution.init.RegMobEffects;
 import net.bexla.orevolution.init.modcompat.FDRegistry;
-import net.bexla.orevolution.init.modcompat.SBRegistry;
+import net.bexla.orevolution.init.modcompat.BackportRegistry;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.item.DyeColor;
@@ -520,7 +520,7 @@ public class GENLangENUS extends LanguageProvider {
         addPower("diamond_armor", "Reduces damage from kinetic sources by %s");
         addPower("explanation.diamond_armor", "Kinetic sources refers to: Falling anvils/stalactites, Falling, Mob Attacks, Projectiles and Explosions");
 
-        addPower("armor_extended_pickup", "Increases Pick-Up Range by +%s");
+        addPower("armor_extended_pickup", "Increases Pick-Up Range by %s");
 
         addPower("attribute_increase", "Increases %s by +%s");
         addPower("attribute_decrease", "Decreases %s by -%s");
@@ -799,6 +799,7 @@ public class GENLangENUS extends LanguageProvider {
         addItem(RegItems.TUNGSTEN_BOOTS, "Tungsten Boots");
 
         addItem(RegItems.TUNGSTEN_SHIELD, "Tungsten Shield");
+        addItem(FDRegistry.TUNGSTEN_KNIFE, "Tungsten Knife");
         addItem(RegItems.TUNGSTEN_SWORD, "Tungsten Sword");
         addItem(RegItems.TUNGSTEN_PICKAXE, "Tungsten Pickaxe");
         addItem(RegItems.TUNGSTEN_AXE, "Tungsten Axe");
@@ -908,7 +909,7 @@ public class GENLangENUS extends LanguageProvider {
         addBlock(RegBlocks.PYRITE_BLOCK, "Block of Pyrite");
         addBlock(RegBlocks.QUARTZOLITE, "Quartzolite");
         addBlock(RegBlocks.STEEL_BARS, "Steel Bars");
-        addBlock(RegBlocks.VERDITE_BRICKS, "Block of Verdite");
+        addBlock(RegBlocks.VERDITE_BRICKS, "Verdite Bricks");
         addBlock(RegBlocks.LIVINGSTONE_BRICKS, "Livingstone Bricks");
         addBlock(RegBlocks.TIN_ORE, "Tin Ore");
         addBlock(RegBlocks.DEEPSLATE_TIN_ORE, "Deepslate Tin Ore");
@@ -992,66 +993,66 @@ public class GENLangENUS extends LanguageProvider {
         addBlock(RegBlocks.TIN_BARS, "Tin Bars");
         addBlock(RegBlocks.PLATINUM_BARS, "Platinum Bars");
         addBlock(RegBlocks.POLISHED_AETHERROCK_WALL, "Polished Aetherrock Wall");
-        addBlock(RegBlocks.POLISHED_AETHERROCK_STAIR, "Polished Aetherrock Stair");
+        addBlock(RegBlocks.POLISHED_AETHERROCK_STAIRS, "Polished Aetherrock Stairs");
         addBlock(RegBlocks.POLISHED_AETHERROCK_SLAB, "Polished Aetherrock Slab");
         addBlock(RegBlocks.AETHERROCK_WALL, "Aetherrock Wall");
-        addBlock(RegBlocks.AETHERROCK_STAIR, "Aetherrock Stair");
+        addBlock(RegBlocks.AETHERROCK_STAIRS, "Aetherrock Stairs");
         addBlock(RegBlocks.AETHERROCK_SLAB, "Aetherrock Slab");
         addBlock(RegBlocks.AETHERROCK_BRICKS_WALL, "Aetherrock Bricks Wall");
-        addBlock(RegBlocks.AETHERROCK_BRICKS_STAIR, "Aetherrock Bricks Stair");
+        addBlock(RegBlocks.AETHERROCK_BRICKS_STAIRS, "Aetherrock Bricks Stairs");
         addBlock(RegBlocks.AETHERROCK_BRICKS_SLAB, "Aetherrock Bricks Slab");
 
         addBlock(RegBlocks.CHERT_WALL, "Chert Wall");
-        addBlock(RegBlocks.CHERT_STAIR, "Chert Stair");
+        addBlock(RegBlocks.CHERT_STAIRS, "Chert Stairs");
         addBlock(RegBlocks.CHERT_SLAB, "Chert Slab");
         addBlock(RegBlocks.POLISHED_CHERT_WALL, "Polished Chert Wall");
-        addBlock(RegBlocks.POLISHED_CHERT_STAIR, "Polished Chert Stair");
+        addBlock(RegBlocks.POLISHED_CHERT_STAIRS, "Polished Chert Stairs");
         addBlock(RegBlocks.POLISHED_CHERT_SLAB, "Polished Chert Slab");
         addBlock(RegBlocks.CHERT_BRICKS_WALL, "Chert Bricks Wall");
-        addBlock(RegBlocks.CHERT_BRICKS_STAIR, "Chert Bricks Stair");
+        addBlock(RegBlocks.CHERT_BRICKS_STAIRS, "Chert Bricks Stairs");
         addBlock(RegBlocks.CHERT_BRICKS_SLAB, "Chert Bricks Slab");
 
         addBlock(RegBlocks.RHYOLITE_WALL, "Rhyolite Wall");
-        addBlock(RegBlocks.RHYOLITE_STAIR, "Rhyolite Stair");
+        addBlock(RegBlocks.RHYOLITE_STAIRS, "Rhyolite Stairs");
         addBlock(RegBlocks.RHYOLITE_SLAB, "Rhyolite Slab");
         addBlock(RegBlocks.POLISHED_RHYOLITE_WALL, "Polished Rhyolite Wall");
-        addBlock(RegBlocks.POLISHED_RHYOLITE_STAIR, "Polished Rhyolite Stair");
+        addBlock(RegBlocks.POLISHED_RHYOLITE_STAIRS, "Polished Rhyolite Stairs");
         addBlock(RegBlocks.POLISHED_RHYOLITE_SLAB, "Polished Rhyolite Slab");
         addBlock(RegBlocks.RHYOLITE_BRICKS_WALL, "Rhyolite Bricks Wall");
-        addBlock(RegBlocks.RHYOLITE_BRICKS_STAIR, "Rhyolite Bricks Stair");
+        addBlock(RegBlocks.RHYOLITE_BRICKS_STAIRS, "Rhyolite Bricks Stairs");
         addBlock(RegBlocks.RHYOLITE_BRICKS_SLAB, "Rhyolite Bricks Slab");
 
         addBlock(RegBlocks.POLISHED_LIVINGSTONE_WALL, "Polished Livingstone Wall");
-        addBlock(RegBlocks.POLISHED_LIVINGSTONE_STAIR, "Polished Livingstone Stair");
+        addBlock(RegBlocks.POLISHED_LIVINGSTONE_STAIRS, "Polished Livingstone Stairs");
         addBlock(RegBlocks.POLISHED_LIVINGSTONE_SLAB, "Polished Livingstone Slab");
         addBlock(RegBlocks.LIVINGSTONE_BRICKS_WALL, "Livingstone Bricks Wall");
-        addBlock(RegBlocks.LIVINGSTONE_BRICKS_STAIR, "Livingstone Bricks Stair");
+        addBlock(RegBlocks.LIVINGSTONE_BRICKS_STAIRS, "Livingstone Bricks Stairs");
         addBlock(RegBlocks.LIVINGSTONE_BRICKS_SLAB, "Livingstone Bricks Slab");
 
         addBlock(RegBlocks.CUT_STEEL_SLAB, "Cut Steel Slab");
-        addBlock(RegBlocks.CUT_STEEL_STAIR, "Cut Steel Stair");
+        addBlock(RegBlocks.CUT_STEEL_STAIRS, "Cut Steel Stairs");
 
         addBlock(RegBlocks.CUT_TUNGSTEN_SLAB, "Cut Tungsten Slab");
-        addBlock(RegBlocks.CUT_TUNGSTEN_STAIR, "Cut Tungsten Slab");
+        addBlock(RegBlocks.CUT_TUNGSTEN_STAIRS, "Cut Tungsten Slab");
 
         addBlock(RegBlocks.TUNGSTEN_BRICKS_SLAB, "Tungsten Bricks Slab");
-        addBlock(RegBlocks.TUNGSTEN_BRICKS_STAIR, "Tungsten Bricks Stair");
+        addBlock(RegBlocks.TUNGSTEN_BRICKS_STAIRS, "Tungsten Bricks Stairs");
 
         addBlock(RegBlocks.POLISHED_TUNGSTEN_SLAB, "Polished Tungsten Slab");
-        addBlock(RegBlocks.POLISHED_TUNGSTEN_STAIR, "Polished Tungsten Stair");
+        addBlock(RegBlocks.POLISHED_TUNGSTEN_STAIRS, "Polished Tungsten Stairs");
 
         addBlock(RegBlocks.AMETHYST_BRICKS_WALL, "Amethyst Bricks Wall");
-        addBlock(RegBlocks.AMETHYST_BRICKS_STAIR, "Amethyst Bricks Stair");
+        addBlock(RegBlocks.AMETHYST_BRICKS_STAIRS, "Amethyst Bricks Stairs");
         addBlock(RegBlocks.AMETHYST_BRICKS_SLAB, "Amethyst Bricks Slab");
         addBlock(RegBlocks.POLISHED_AMETHYST_WALL, "Polished Amethyst Wall");
-        addBlock(RegBlocks.POLISHED_AMETHYST_STAIR, "Polished Amethyst Stair");
+        addBlock(RegBlocks.POLISHED_AMETHYST_STAIRS, "Polished Amethyst Stairs");
         addBlock(RegBlocks.POLISHED_AMETHYST_SLAB, "Polished Amethyst Slab");
 
         addBlock(RegBlocks.CELESTITE_BRICKS_WALL, "Celestine Bricks Wall");
-        addBlock(RegBlocks.CELESTITE_BRICKS_STAIR, "Celestine Bricks Stair");
+        addBlock(RegBlocks.CELESTITE_BRICKS_STAIRS, "Celestine Bricks Stairs");
         addBlock(RegBlocks.CELESTITE_BRICKS_SLAB, "Celestine Bricks Slab");
         addBlock(RegBlocks.POLISHED_CELESTITE_WALL, "Polished Celestine Wall");
-        addBlock(RegBlocks.POLISHED_CELESTITE_STAIR, "Polished Celestine Stair");
+        addBlock(RegBlocks.POLISHED_CELESTITE_STAIRS, "Polished Celestine Stairs");
         addBlock(RegBlocks.POLISHED_CELESTITE_SLAB, "Polished Celestine Slab");
 
         addBlock(RegBlocks.POLISHED_AMETHYST, "Polished Amethyst");
@@ -1072,14 +1073,14 @@ public class GENLangENUS extends LanguageProvider {
 
         addBlock(RegBlocks.RDX, "RDX");
 
-        addItem(SBRegistry.AETHERSTEEL_SPEAR, "Aethersteel Spear");
-        addItem(SBRegistry.TIN_SPEAR, "Tin Spear");
-        addItem(SBRegistry.VERDITE_SPEAR, "Verdite Spear");
-        addItem(SBRegistry.PLATINUM_SPEAR, "Platinum Spear");
-        addItem(SBRegistry.LIVINGSTONE_SPEAR, "Livingstone Spear");
-        addItem(SBRegistry.MOONSTONE_SPEAR, "Moonstone Spear");
-        addItem(SBRegistry.CASSITERITE_SPEAR, "Cassiterite Spear");
-        addItem(SBRegistry.TUNGSTEN_SPEAR, "Tungsten Spear");
+        addItem(BackportRegistry.AETHERSTEEL_SPEAR, "Aethersteel Spear");
+        addItem(BackportRegistry.TIN_SPEAR, "Tin Spear");
+        addItem(BackportRegistry.VERDITE_SPEAR, "Verdite Spear");
+        addItem(BackportRegistry.PLATINUM_SPEAR, "Platinum Spear");
+        addItem(BackportRegistry.LIVINGSTONE_SPEAR, "Livingstone Spear");
+        addItem(BackportRegistry.MOONSTONE_SPEAR, "Moonstone Spear");
+        addItem(BackportRegistry.CASSITERITE_SPEAR, "Cassiterite Spear");
+        addItem(BackportRegistry.TUNGSTEN_SPEAR, "Tungsten Spear");
 
         add("tooltip.orevolution.lunar_lantern_tooltip",
                 "Inflicts nearby Monsters to Glow \n" +

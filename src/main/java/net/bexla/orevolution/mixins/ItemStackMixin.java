@@ -1,7 +1,7 @@
 package net.bexla.orevolution.mixins;
 
 import net.bexla.orevolution.OrevolutionConfig;
-import net.bexla.orevolution.content.types.ToolModifiers;
+import net.bexla.orevolution.content.types.TierModifiers;
 import net.bexla.orevolution.init.RegDataComponents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
@@ -20,7 +20,7 @@ public class ItemStackMixin {
         int durability = stack.getItem().getMaxDamage(stack);
 
         if (stack.getItem() instanceof TieredItem item) {
-            durability = ToolModifiers.getMaxUses(item.getTier(), durability);
+            durability = TierModifiers.getMaxUses(item.getTier(), durability);
         }
 
         return Math.max(1, (int)Math.round(durability * stack.getOrDefault(RegDataComponents.MAX_DAMAGE_MULTIPLIER, 1.0D)));

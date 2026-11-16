@@ -2,6 +2,7 @@ package net.bexla.orevolution.init;
 
 import com.teamabnormals.blueprint.core.util.registry.ItemSubRegistryHelper;
 import net.bexla.orevolution.Orevolution;
+import net.bexla.orevolution.content.data.ModList;
 import net.bexla.orevolution.content.data.OrevolutionTiers;
 import net.bexla.orevolution.content.types.item.*;
 import net.bexla.orevolution.content.types.item.modeled.AethersteelChestplateItem;
@@ -9,7 +10,7 @@ import net.bexla.orevolution.content.types.item.modeled.BronzeDivingChestplateIt
 import net.bexla.orevolution.content.types.item.modeled.LivingstoneChestplateItem;
 import net.bexla.orevolution.content.types.item.modeled.TungstenHelmetItem;
 import net.bexla.orevolution.init.modcompat.FDRegistry;
-import net.bexla.orevolution.init.modcompat.SBRegistry;
+import net.bexla.orevolution.init.modcompat.BackportRegistry;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
@@ -20,7 +21,6 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.item.alchemy.Potion;
 import net.minecraft.world.item.component.Fireworks;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -33,12 +33,12 @@ public class RegItems {
     public static void register(IEventBus modEventBus) {
         HELPER.register(modEventBus);
 
-        if (ModList.get().isLoaded("farmersdelight")) {
+        if (ModList.FARMERSDELIGHT.isLoaded()) {
             FDRegistry.FD_REG.register(modEventBus);
         }
 
-        if(ModList.get().isLoaded("spears")) {
-            SBRegistry.SB_REG.register(modEventBus);
+        if(ModList.SPEARS.isLoaded() || ModList.VANILLABACKPORT.isLoaded()) {
+            BackportRegistry.SB_REG.register(modEventBus);
         }
     }
 

@@ -29,9 +29,13 @@ base {
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 configurations {
-    datagenRuntime
+    datagenRuntime {
+        extendsFrom localRuntime
+    }
 
-    runtimeClasspath.extendsFrom localRuntime
+    runtimeClasspath {
+        extendsFrom localRuntime
+    }
 }
 
 runs {
@@ -62,6 +66,9 @@ runs {
                 '--output', file('src/generated/resources/').getAbsolutePath(),
                 '--existing', file('src/main/resources/').getAbsolutePath()
 
+        programArguments.addAll '--existing-mod', 'spears'
+        programArguments.addAll '--existing-mod', 'vanillabackport'
+
         runtimeClasspath.from(configurations.datagenRuntime)
     }
 }
@@ -85,9 +92,14 @@ repositories {
     maven { url = "https://maven.ithundxr.dev/snapshots" }
 
     maven {
+        url = "https://maven.teamabnormals.com"
+    }
+
+    maven {
         url = uri("https://registry.somethingcatchy.net/repository/maven-releases/")
         content {
             includeGroup("com.possible-triangle")
+            includeGroup("dev.galena")
         }
     }
 
@@ -98,22 +110,30 @@ repositories {
 
 dependencies {
     implementation "net.neoforged:neoforge:${neo_version}"
-    implementation "curse.maven:blueprint-${blueprint_id}"
+    implementation "com.teamabnormals:blueprint:1.21.1-8.2.0"
     implementation "curse.maven:biolith-${biolith_id}"
     implementation "curse.maven:terrablender-neoforge-${terrablender_id}"
     implementation "curse.maven:geckolib-${geckolib_id}"
 
-    implementation "maven.modrinth:oreganized:${oreganized_ver}"
+    implementation "dev.galena:oreganized-${minecraft_version}:5.4.4"
+
+    compileOnly "curse.maven:vanillabackport-417430:9318571"
+    compileOnly "curse.maven:platform-997634:9318519"
+
+    implementation "curse.maven:backported-spears-${backported_spears_id}"
+
+    implementation "curse.maven:caverns-and-chasms-438005:8891838"
+    implementation("com.teamabnormals:gallery:${minecraft_version}-2.0.0")
+
     implementation "maven.modrinth:shield-expansion:${shieldexp_id}"
 
-    implementation "curse.maven:copper-age-backport-${copper_age_backport_id}"
-    implementation "curse.maven:copper-age-backport-duplicate-armor-material-fix-1664466:8710995"
+    compileOnly "curse.maven:copper-age-backport-${copper_age_backport_id}"
+    compileOnly "curse.maven:copper-age-backport-duplicate-armor-material-fix-1664466:8710995"
 
     implementation "curse.maven:the-silver-age-${the_silver_age_id}"
     implementation "curse.maven:architectury-api-419699:8492726"
 
     implementation "maven.modrinth:farmers-delight:${farmersdelight_ver}"
-    implementation "curse.maven:backported-spears-${backported_spears_id}"
 
     runtimeOnly "maven.modrinth:BVzZfTc1:CfQJbv1u"
     runtimeOnly "maven.modrinth:4I1XuqiY:bRlX1x4e"
@@ -121,15 +141,10 @@ dependencies {
     runtimeOnly "curse.maven:ftb-ultimine-forge-386134:8231400"
     runtimeOnly "curse.maven:ftb-library-forge-404465:9008089"
 
-    compileOnly("dev.engine-room.flywheel:flywheel-neoforge-api-${minecraft_version}:${flywheel_version}")
-    compileOnly("com.simibubi.create:create-${minecraft_version}:${create_version}:slim") { transitive = false }
-    compileOnly("net.createmod.ponder:ponder-neoforge:${ponder_version}+mc${minecraft_version}")
-    compileOnly("com.tterrag.registrate:Registrate:${registrate_version}")
-
-    datagenRuntime("dev.engine-room.flywheel:flywheel-neoforge-${minecraft_version}:${flywheel_version}")
-    datagenRuntime("com.simibubi.create:create-${minecraft_version}:${create_version}:slim") { transitive = false }
-    datagenRuntime("net.createmod.ponder:ponder-neoforge:${ponder_version}+mc${minecraft_version}")
-    datagenRuntime("com.tterrag.registrate:Registrate:${registrate_version}")
+    implementation("com.simibubi.create:create-${minecraft_version}:${create_version}:slim") { transitive = false }
+    implementation("net.createmod.ponder:ponder-neoforge:${ponder_version}+mc${minecraft_version}")
+    runtimeOnly("dev.engine-room.flywheel:flywheel-neoforge-${minecraft_version}:${flywheel_version}")
+    implementation("com.tterrag.registrate:Registrate:${registrate_version}")
 
     implementation "com.possible-triangle:multikulti-core-neoforge:${minecraft_version}-2.0.1"
     implementation "com.possible-triangle:multikulti-datagen-neoforge:${minecraft_version}-2.0.1"
@@ -142,10 +157,6 @@ dependencies {
 
     // runtimeOnly "curse.maven:create-328085:7963363"
 
-    // implementation("com.simibubi.create:create-${minecraft_version}:${create_version}:slim") { transitive = false }
-    // implementation("net.createmod.ponder:ponder-neoforge:${ponder_version}+mc${minecraft_version}")
-    // runtimeOnly("dev.engine-room.flywheel:flywheel-neoforge-${minecraft_version}:${flywheel_version}")
-    // implementation("com.tterrag.registrate:Registrate:${registrate_version}")
 }
 
 tasks.withType(ProcessResources).configureEach {

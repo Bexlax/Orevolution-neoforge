@@ -1,6 +1,5 @@
 package net.bexla.orevolution.datagen;
 
-import com.notunanancyowen.spears.Spears;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.content.kinetics.crusher.CrushingRecipe;
 import com.simibubi.create.content.kinetics.mixer.MixingRecipe;
@@ -8,6 +7,7 @@ import com.simibubi.create.content.processing.recipe.HeatCondition;
 import com.simibubi.create.content.processing.recipe.StandardProcessingRecipe;
 import com.teamabnormals.blueprint.core.data.server.BlueprintRecipeProvider;
 import net.bexla.orevolution.Orevolution;
+import net.bexla.orevolution.content.data.ModList;
 import net.bexla.orevolution.content.data.utility.OrevolutionTags;
 import net.bexla.orevolution.content.types.recipe.CoatRecipeBuilder;
 import net.bexla.orevolution.content.types.recipe.ProfessionalFireworkRocketRecipe;
@@ -17,11 +17,12 @@ import net.bexla.orevolution.init.RegConditionSerializer;
 import net.bexla.orevolution.init.RegDataComponents;
 import net.bexla.orevolution.init.RegItems;
 import net.bexla.orevolution.init.modcompat.FDRegistry;
-import net.bexla.orevolution.init.modcompat.SBRegistry;
+import net.bexla.orevolution.init.modcompat.BackportRegistry;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.*;
-import net.minecraft.tags.ItemTags;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.Unit;
 import net.minecraft.world.item.Item;
@@ -35,11 +36,13 @@ import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.conditions.ICondition;
 import net.neoforged.neoforge.common.conditions.ModLoadedCondition;
 import net.neoforged.neoforge.common.conditions.NotCondition;
+import net.neoforged.neoforge.common.conditions.OrCondition;
 import org.infernalstudios.shieldexp.init.ItemsInit;
 import org.jetbrains.annotations.NotNull;
 import vectorwing.farmersdelight.common.registry.ModItems;
 
 import java.util.Arrays;
+import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Supplier;
 
@@ -304,21 +307,21 @@ public class GENRecipes extends BlueprintRecipeProvider {
         makeBlockSets(
                 RegBlocks.AETHERROCK,
                 RegBlocks.AETHERROCK_SLAB,
-                RegBlocks.AETHERROCK_STAIR,
+                RegBlocks.AETHERROCK_STAIRS,
                 RegBlocks.AETHERROCK_WALL,
                 consumer
         );
         makeBlockSets(
                 RegBlocks.POLISHED_AETHERROCK,
                 RegBlocks.POLISHED_AETHERROCK_SLAB,
-                RegBlocks.POLISHED_AETHERROCK_STAIR,
+                RegBlocks.POLISHED_AETHERROCK_STAIRS,
                 RegBlocks.POLISHED_AETHERROCK_WALL,
                 consumer
         );
         makeBlockSets(
                 RegBlocks.AETHERROCK_BRICKS,
                 RegBlocks.AETHERROCK_BRICKS_SLAB,
-                RegBlocks.AETHERROCK_BRICKS_STAIR,
+                RegBlocks.AETHERROCK_BRICKS_STAIRS,
                 RegBlocks.AETHERROCK_BRICKS_WALL,
                 consumer
         );
@@ -326,21 +329,21 @@ public class GENRecipes extends BlueprintRecipeProvider {
         makeBlockSets(
                 RegBlocks.RHYOLITE,
                 RegBlocks.RHYOLITE_SLAB,
-                RegBlocks.RHYOLITE_STAIR,
+                RegBlocks.RHYOLITE_STAIRS,
                 RegBlocks.RHYOLITE_WALL,
                 consumer
         );
         makeBlockSets(
                 RegBlocks.POLISHED_RHYOLITE,
                 RegBlocks.POLISHED_RHYOLITE_SLAB,
-                RegBlocks.POLISHED_RHYOLITE_STAIR,
+                RegBlocks.POLISHED_RHYOLITE_STAIRS,
                 RegBlocks.POLISHED_RHYOLITE_WALL,
                 consumer
         );
         makeBlockSets(
                 RegBlocks.RHYOLITE_BRICKS,
                 RegBlocks.RHYOLITE_BRICKS_SLAB,
-                RegBlocks.RHYOLITE_BRICKS_STAIR,
+                RegBlocks.RHYOLITE_BRICKS_STAIRS,
                 RegBlocks.RHYOLITE_BRICKS_WALL,
                 consumer
         );
@@ -348,21 +351,21 @@ public class GENRecipes extends BlueprintRecipeProvider {
         makeBlockSets(
                 RegBlocks.CHERT,
                 RegBlocks.CHERT_SLAB,
-                RegBlocks.CHERT_STAIR,
+                RegBlocks.CHERT_STAIRS,
                 RegBlocks.CHERT_WALL,
                 consumer
         );
         makeBlockSets(
                 RegBlocks.POLISHED_CHERT,
                 RegBlocks.POLISHED_CHERT_SLAB,
-                RegBlocks.POLISHED_CHERT_STAIR,
+                RegBlocks.POLISHED_CHERT_STAIRS,
                 RegBlocks.POLISHED_CHERT_WALL,
                 consumer
         );
         makeBlockSets(
                 RegBlocks.CHERT_BRICKS,
                 RegBlocks.CHERT_BRICKS_SLAB,
-                RegBlocks.CHERT_BRICKS_STAIR,
+                RegBlocks.CHERT_BRICKS_STAIRS,
                 RegBlocks.CHERT_BRICKS_WALL,
                 consumer
         );
@@ -370,21 +373,21 @@ public class GENRecipes extends BlueprintRecipeProvider {
         makeBlockSets(
                 RegBlocks.LIVINGSTONE_BLOCK,
                 RegBlocks.LIVINGSTONE_SLAB,
-                RegBlocks.LIVINGSTONE_STAIR,
+                RegBlocks.LIVINGSTONE_STAIRS,
                 RegBlocks.LIVINGSTONE_WALL,
                 consumer
         );
         makeBlockSets(
                 RegBlocks.POLISHED_LIVINGSTONE,
                 RegBlocks.POLISHED_LIVINGSTONE_SLAB,
-                RegBlocks.POLISHED_LIVINGSTONE_STAIR,
+                RegBlocks.POLISHED_LIVINGSTONE_STAIRS,
                 RegBlocks.POLISHED_LIVINGSTONE_WALL,
                 consumer
         );
         makeBlockSets(
                 RegBlocks.LIVINGSTONE_BRICKS,
                 RegBlocks.LIVINGSTONE_BRICKS_SLAB,
-                RegBlocks.LIVINGSTONE_BRICKS_STAIR,
+                RegBlocks.LIVINGSTONE_BRICKS_STAIRS,
                 RegBlocks.LIVINGSTONE_BRICKS_WALL,
                 consumer
         );
@@ -392,7 +395,7 @@ public class GENRecipes extends BlueprintRecipeProvider {
         makeBlockSets(
                 RegBlocks.CUT_STEEL_BLOCK,
                 RegBlocks.CUT_STEEL_SLAB,
-                RegBlocks.CUT_STEEL_STAIR,
+                RegBlocks.CUT_STEEL_STAIRS,
                 null,
                 consumer
         );
@@ -400,21 +403,21 @@ public class GENRecipes extends BlueprintRecipeProvider {
         makeBlockSets(
                 RegBlocks.POLISHED_TUNGSTEN,
                 RegBlocks.POLISHED_TUNGSTEN_SLAB,
-                RegBlocks.POLISHED_TUNGSTEN_STAIR,
+                RegBlocks.POLISHED_TUNGSTEN_STAIRS,
                 null,
                 consumer
         );
         makeBlockSets(
                 RegBlocks.TUNGSTEN_BRICKS,
                 RegBlocks.TUNGSTEN_BRICKS_SLAB,
-                RegBlocks.TUNGSTEN_BRICKS_STAIR,
+                RegBlocks.TUNGSTEN_BRICKS_STAIRS,
                 null,
                 consumer
         );
         makeBlockSets(
                 RegBlocks.CUT_TUNGSTEN_BLOCK,
                 RegBlocks.CUT_TUNGSTEN_SLAB,
-                RegBlocks.CUT_TUNGSTEN_STAIR,
+                RegBlocks.CUT_TUNGSTEN_STAIRS,
                 null,
                 consumer
         );
@@ -422,14 +425,14 @@ public class GENRecipes extends BlueprintRecipeProvider {
         makeBlockSets(
                 RegBlocks.POLISHED_CELESTITE,
                 RegBlocks.POLISHED_CELESTITE_SLAB,
-                RegBlocks.POLISHED_CELESTITE_STAIR,
+                RegBlocks.POLISHED_CELESTITE_STAIRS,
                 RegBlocks.POLISHED_CELESTITE_WALL,
                 consumer
         );
         makeBlockSets(
                 RegBlocks.CELESTITE_BRICKS,
                 RegBlocks.CELESTITE_BRICKS_SLAB,
-                RegBlocks.CELESTITE_BRICKS_STAIR,
+                RegBlocks.CELESTITE_BRICKS_STAIRS,
                 RegBlocks.CELESTITE_BRICKS_WALL,
                 consumer
         );
@@ -437,14 +440,14 @@ public class GENRecipes extends BlueprintRecipeProvider {
         makeBlockSets(
                 RegBlocks.POLISHED_AMETHYST,
                 RegBlocks.POLISHED_AMETHYST_SLAB,
-                RegBlocks.POLISHED_AMETHYST_STAIR,
+                RegBlocks.POLISHED_AMETHYST_STAIRS,
                 RegBlocks.POLISHED_AMETHYST_WALL,
                 consumer
         );
         makeBlockSets(
                 RegBlocks.AMETHYST_BRICKS,
                 RegBlocks.AMETHYST_BRICKS_SLAB,
-                RegBlocks.AMETHYST_BRICKS_STAIR,
+                RegBlocks.AMETHYST_BRICKS_STAIRS,
                 RegBlocks.AMETHYST_BRICKS_WALL,
                 consumer
         );
@@ -454,7 +457,7 @@ public class GENRecipes extends BlueprintRecipeProvider {
         quadTransform(RegBlocks.POLISHED_LIVINGSTONE, RegBlocks.LIVINGSTONE_BLOCK).save(consumer);
 
         quadTransform(RegBlocks.LIVINGSTONE_BRICKS, RegBlocks.LIVINGSTONE_BLOCK).save(consumer);
-        quadTransform(RegBlocks.VERDITE_BRICKS, RegBlocks.LIVINGSTONE_BLOCK).save(consumer);
+        quadTransform(RegBlocks.VERDITE_BRICKS, RegBlocks.VERDITE_BLOCK).save(consumer);
 
         makePillar(RegBlocks.AETHERROCK_BRICKS, RegBlocks.AETHERROCK).save(consumer);
 
@@ -508,7 +511,7 @@ public class GENRecipes extends BlueprintRecipeProvider {
                 RegItems.TIN_HOE.get(),
                 FDRegistry.TIN_KNIFE.get(),
                 RegItems.TIN_SHIELD.get(),
-                SBRegistry.TIN_SPEAR.get(),
+                BackportRegistry.TIN_SPEAR.get(),
                 OrevolutionTags.Items.TIN_INGOTS, consumer);
         armorSet("tin_ingot",
                 RegItems.TIN_HELMET.get(),
@@ -525,7 +528,7 @@ public class GENRecipes extends BlueprintRecipeProvider {
                 RegItems.PLATINUM_HOE.get(),
                 FDRegistry.PLATINUM_KNIFE.get(),
                 RegItems.PLATINUM_SHIELD.get(),
-                SBRegistry.PLATINUM_SPEAR.get(),
+                BackportRegistry.PLATINUM_SPEAR.get(),
                 OrevolutionTags.Items.PLATINUM_INGOTS, consumer);
         armorSet("platinum_ingot",
                 RegItems.PLATINUM_HELMET.get(),
@@ -542,7 +545,7 @@ public class GENRecipes extends BlueprintRecipeProvider {
                 RegItems.LIVINGSTONE_HOE.get(),
                 FDRegistry.LIVINGSTONE_KNIFE.get(),
                 RegItems.LIVINGSTONE_SHIELD.get(),
-                SBRegistry.LIVINGSTONE_SPEAR.get(),
+                BackportRegistry.LIVINGSTONE_SPEAR.get(),
                 RegBlocks.LIVINGSTONE_BLOCK.get(), RegItems.LIVINGSTONE_SHARD.get(), consumer);
         armorSet("livingstone_block",
                 RegItems.LIVINGSTONE_HELMET.get(),
@@ -559,7 +562,7 @@ public class GENRecipes extends BlueprintRecipeProvider {
                 RegItems.VERDITE_HOE.get(),
                 FDRegistry.VERDITE_KNIFE.get(),
                 RegItems.VERDITE_SHIELD.get(),
-                SBRegistry.VERDITE_SPEAR.get(),
+                BackportRegistry.VERDITE_SPEAR.get(),
                 OrevolutionTags.Items.VERDITE_INGOTS, consumer);
         armorSet("verdite_ingot",
                 RegItems.VERDITE_HELMET.get(),
@@ -788,7 +791,23 @@ public class GENRecipes extends BlueprintRecipeProvider {
                 .unlockedBy("has_bronze_totem", has(RegItems.BRONZE_TOTEM))
                 .save(consumer, lc("bronze_totem_amethyst"));
 
-        doubleSmithing(Spears.IRON_SPEAR, OrevolutionTags.Items.PLATINUM_INGOTS, Tags.Items.INGOTS_IRON, SBRegistry.PLATINUM_SPEAR.get(), "platinum", "iron", consumer);
+        BuiltInRegistries.ITEM.getOptional(ResourceLocation.withDefaultNamespace("iron_spear")).ifPresent(spear -> {
+            doubleSmithing(spear, OrevolutionTags.Items.PLATINUM_INGOTS, Tags.Items.INGOTS_IRON, BackportRegistry.PLATINUM_SPEAR.get(), "platinum", "iron", consumer);
+            doubleSmithing(BackportRegistry.TIN_SPEAR.get(), Tags.Items.INGOTS_IRON, OrevolutionTags.Items.TIN_INGOTS, spear, "iron", "tin", consumer);
+        });
+
+        BuiltInRegistries.ITEM.getOptional(ResourceLocation.withDefaultNamespace("golden_spear")).ifPresent(spear -> {
+            doubleSmithing(spear, OrevolutionTags.Items.TUNGSTEN_INGOTS, Tags.Items.INGOTS_GOLD, BackportRegistry.TUNGSTEN_SPEAR.get(), "tungsten", "gold", consumer);
+        });
+
+        BuiltInRegistries.ITEM.getOptional(ResourceLocation.withDefaultNamespace("diamond_spear")).ifPresent(spear -> {
+            doubleSmithing(BackportRegistry.PLATINUM_SPEAR.get(), Items.DIAMOND, OrevolutionTags.Items.PLATINUM_INGOTS, spear, "platinum", consumer);
+        });
+
+        BuiltInRegistries.ITEM.getOptional(ResourceLocation.withDefaultNamespace("netherite_spear")).ifPresent(spear -> {
+            smithingAether(spear, FDRegistry.AETHERSTEEL_KNIFE.get()).save(consumer, lc("aethersteel_from_spear"));
+        });
+
         doubleSmithing(ModItems.IRON_KNIFE.get(), OrevolutionTags.Items.PLATINUM_INGOTS, Tags.Items.INGOTS_IRON, FDRegistry.PLATINUM_KNIFE.get(), "platinum", "iron", consumer);
         doubleSmithing(Items.IRON_SWORD, OrevolutionTags.Items.PLATINUM_INGOTS, Tags.Items.INGOTS_IRON, RegItems.PLATINUM_SWORD, "platinum", "iron", consumer);
         doubleSmithing(Items.IRON_PICKAXE, OrevolutionTags.Items.PLATINUM_INGOTS, Tags.Items.INGOTS_IRON, RegItems.PLATINUM_PICKAXE, "platinum", "iron", consumer);
@@ -800,7 +819,6 @@ public class GENRecipes extends BlueprintRecipeProvider {
         doubleSmithing(Items.IRON_LEGGINGS, OrevolutionTags.Items.PLATINUM_INGOTS, Tags.Items.INGOTS_IRON, RegItems.PLATINUM_LEGGINGS, "platinum", "iron", consumer);
         doubleSmithing(Items.IRON_BOOTS, OrevolutionTags.Items.PLATINUM_INGOTS, Tags.Items.INGOTS_IRON, RegItems.PLATINUM_BOOTS, "platinum", "iron", consumer);
 
-        doubleSmithing(SBRegistry.TIN_SPEAR.get(), Tags.Items.INGOTS_IRON, OrevolutionTags.Items.TIN_INGOTS, Spears.IRON_SPEAR, "iron", "tin", consumer);
         doubleSmithing(FDRegistry.TIN_KNIFE.get(), Tags.Items.INGOTS_IRON, OrevolutionTags.Items.TIN_INGOTS, ModItems.IRON_KNIFE.get(), "iron", "tin", consumer);
         doubleSmithing(RegItems.TIN_SWORD, Tags.Items.INGOTS_IRON, OrevolutionTags.Items.TIN_INGOTS, Items.IRON_SWORD, "iron", "tin", consumer);
         doubleSmithing(RegItems.TIN_PICKAXE, Tags.Items.INGOTS_IRON, OrevolutionTags.Items.TIN_INGOTS, Items.IRON_PICKAXE, "iron", "tin", consumer);
@@ -812,7 +830,7 @@ public class GENRecipes extends BlueprintRecipeProvider {
         doubleSmithing(Items.CHAINMAIL_LEGGINGS, Tags.Items.INGOTS_IRON, OrevolutionTags.Items.TIN_INGOTS, Items.IRON_LEGGINGS, "iron", "tin", consumer);
         doubleSmithing(Items.CHAINMAIL_BOOTS, Tags.Items.INGOTS_IRON, OrevolutionTags.Items.TIN_INGOTS, Items.IRON_BOOTS, "iron", "tin", consumer);
 
-        doubleSmithing(SBRegistry.TIN_SPEAR.get(), OrevolutionTags.Items.CASSITERITE_INGOTS, OrevolutionTags.Items.TIN_INGOTS, SBRegistry.CASSITERITE_SPEAR.get(), "cassiterite", "tin", consumer);
+        doubleSmithing(BackportRegistry.TIN_SPEAR.get(), OrevolutionTags.Items.CASSITERITE_INGOTS, OrevolutionTags.Items.TIN_INGOTS, BackportRegistry.CASSITERITE_SPEAR.get(), "cassiterite", "tin", consumer);
         doubleSmithing(FDRegistry.TIN_KNIFE.get(), OrevolutionTags.Items.CASSITERITE_INGOTS, OrevolutionTags.Items.TIN_INGOTS , FDRegistry.CASSITERITE_KNIFE.get(), "cassiterite", "tin", consumer);
         doubleSmithing(RegItems.TIN_SWORD, OrevolutionTags.Items.CASSITERITE_INGOTS, OrevolutionTags.Items.TIN_INGOTS , RegItems.CASSITERITE_SWORD, "cassiterite", "tin", consumer);
         doubleSmithing(RegItems.TIN_PICKAXE, OrevolutionTags.Items.CASSITERITE_INGOTS, OrevolutionTags.Items.TIN_INGOTS , RegItems.CASSITERITE_PICKAXE, "cassiterite", "tin", consumer);
@@ -824,7 +842,6 @@ public class GENRecipes extends BlueprintRecipeProvider {
         doubleSmithing(RegItems.TIN_LEGGINGS, OrevolutionTags.Items.CASSITERITE_INGOTS, OrevolutionTags.Items.TIN_INGOTS , RegItems.CASSITERITE_LEGGINGS, "cassiterite", "tin", consumer);
         doubleSmithing(RegItems.TIN_BOOTS, OrevolutionTags.Items.CASSITERITE_INGOTS, OrevolutionTags.Items.TIN_INGOTS , RegItems.CASSITERITE_BOOTS, "cassiterite", "tin", consumer);
 
-        doubleSmithing(SBRegistry.PLATINUM_SPEAR.get(), Items.DIAMOND, OrevolutionTags.Items.PLATINUM_INGOTS, Spears.DIAMOND_SPEAR, "platinum", consumer);
         doubleSmithing(FDRegistry.PLATINUM_KNIFE.get(), Items.DIAMOND, OrevolutionTags.Items.PLATINUM_INGOTS, ModItems.DIAMOND_KNIFE.get(), "platinum", consumer);
         doubleSmithing(RegItems.PLATINUM_SWORD, Items.DIAMOND, OrevolutionTags.Items.PLATINUM_INGOTS, Items.DIAMOND_SWORD, "platinum", consumer);
         doubleSmithing(RegItems.PLATINUM_PICKAXE, Items.DIAMOND, OrevolutionTags.Items.PLATINUM_INGOTS, Items.DIAMOND_PICKAXE, "platinum", consumer);
@@ -854,7 +871,7 @@ public class GENRecipes extends BlueprintRecipeProvider {
         doubleSmithing(RegItems.TIN_LEGGINGS, OrevolutionTags.Items.BRONZE_INGOTS, OrevolutionTags.Items.TIN_INGOTS , RegItems.BRONZE_LEGGINGS, "bronze", "tin", consumer);
         doubleSmithing(RegItems.TIN_BOOTS, OrevolutionTags.Items.BRONZE_INGOTS, OrevolutionTags.Items.TIN_INGOTS , RegItems.BRONZE_BOOTS, "bronze", "tin", consumer);
 
-        doubleSmithing(SBRegistry.PLATINUM_SPEAR.get(), RegBlocks.MOONSTONE, OrevolutionTags.Items.PLATINUM_INGOTS, SBRegistry.MOONSTONE_SPEAR.get(), "platinum", consumer);
+        doubleSmithing(BackportRegistry.PLATINUM_SPEAR.get(), RegBlocks.MOONSTONE, OrevolutionTags.Items.PLATINUM_INGOTS, BackportRegistry.MOONSTONE_SPEAR.get(), "platinum", consumer);
         doubleSmithing(FDRegistry.PLATINUM_KNIFE.get(), RegBlocks.MOONSTONE, OrevolutionTags.Items.PLATINUM_INGOTS, FDRegistry.MOONSTONE_KNIFE.get(), "platinum", consumer);
         doubleSmithing(RegItems.PLATINUM_SHIELD.get(), RegBlocks.MOONSTONE, OrevolutionTags.Items.PLATINUM_INGOTS, RegItems.MOONSTONE_SHIELD, "platinum", consumer);
         doubleSmithing(RegItems.PLATINUM_SWORD, RegBlocks.MOONSTONE, OrevolutionTags.Items.PLATINUM_INGOTS, RegItems.MOONSTONE_SWORD, "platinum", consumer);
@@ -867,8 +884,8 @@ public class GENRecipes extends BlueprintRecipeProvider {
         doubleSmithing(RegItems.PLATINUM_LEGGINGS, RegBlocks.MOONSTONE, OrevolutionTags.Items.PLATINUM_INGOTS, RegItems.MOONSTONE_LEGGINGS, "platinum", consumer);
         doubleSmithing(RegItems.PLATINUM_BOOTS, RegBlocks.MOONSTONE, OrevolutionTags.Items.PLATINUM_INGOTS, RegItems.MOONSTONE_BOOTS, "platinum", consumer);
 
-        doubleSmithing(ItemsInit.GOLDEN_SHIELD.get(), OrevolutionTags.Items.TUNGSTEN_INGOTS, Tags.Items.INGOTS_GOLD, SBRegistry.TUNGSTEN_SPEAR.get(), "tungsten", "gold", consumer);
         doubleSmithing(ModItems.GOLDEN_KNIFE.get(), OrevolutionTags.Items.TUNGSTEN_INGOTS, Tags.Items.INGOTS_GOLD, FDRegistry.TUNGSTEN_KNIFE.get(), "tungsten", "gold", consumer);
+        doubleSmithing(ItemsInit.GOLDEN_SHIELD.get(), OrevolutionTags.Items.TUNGSTEN_INGOTS, Tags.Items.INGOTS_GOLD, RegItems.TUNGSTEN_SHIELD.get(), "tungsten", "gold", consumer);
         doubleSmithing(Items.GOLDEN_SWORD, OrevolutionTags.Items.TUNGSTEN_INGOTS, Tags.Items.INGOTS_GOLD, RegItems.TUNGSTEN_SWORD, "tungsten", "gold", consumer);
         doubleSmithing(Items.GOLDEN_PICKAXE, OrevolutionTags.Items.TUNGSTEN_INGOTS, Tags.Items.INGOTS_GOLD, RegItems.TUNGSTEN_PICKAXE, "tungsten", "gold", consumer);
         doubleSmithing(Items.GOLDEN_SHOVEL, OrevolutionTags.Items.TUNGSTEN_INGOTS, Tags.Items.INGOTS_GOLD, RegItems.TUNGSTEN_SHOVEL, "tungsten", "gold", consumer);
@@ -1341,7 +1358,7 @@ public class GENRecipes extends BlueprintRecipeProvider {
                 .pattern("S  ")
                 .define('A', itemIn)
                 .define('S', itemInS)
-                .unlockedBy(getHasName(itemInS), has(itemInS)).save(consumer.withConditions(SB));
+                .unlockedBy(getHasName(itemInS), has(itemInS)).save(consumer.withConditions(new OrCondition(List.of(SB, VB))));
     }
 
     protected void oreSmeltingRecipe(ItemLike result, Ingredient ingredients, int time, float xp, String group, RecipeOutput consumer) {
@@ -1366,7 +1383,7 @@ public class GENRecipes extends BlueprintRecipeProvider {
         vanillaSet(id, sword, pickaxe, axe, shovel, hoe, ingredient, consumer);
         knife(id, knife, ingredient).save(consumer.withConditions(FD));
         shield(id, shield, ingredient).save(consumer.withConditions(SE));
-        spear(id, SPEAR_OVERHERE_JUSTDIEALREADY, ingredient).save(consumer.withConditions(SB));
+        spear(id, SPEAR_OVERHERE_JUSTDIEALREADY, ingredient).save(consumer.withConditions(new OrCondition(List.of(SB, VB))));
     }
 
     public void vanillaSet(String id, Item sword, Item pickaxe, Item axe, Item shovel, Item hoe, TagKey<Item> ingredient, RecipeOutput consumer) {
@@ -1481,9 +1498,11 @@ public class GENRecipes extends BlueprintRecipeProvider {
                 .unlockedBy("has_" + has, has(firstItem));
     }
 
-    public static final ICondition CREATE = new ModLoadedCondition("create");
-    public static final ModLoadedCondition FD = new ModLoadedCondition("farmersdelight");
-    public static final ModLoadedCondition SE = new ModLoadedCondition("shieldexp");
-    public static final ModLoadedCondition SB = new ModLoadedCondition("spears");
+    public static final ICondition CREATE = new ModLoadedCondition(ModList.CREATE.getId());
+    public static final ModLoadedCondition FD = new ModLoadedCondition(ModList.FARMERSDELIGHT.getId());
+    public static final ModLoadedCondition SE = new ModLoadedCondition(ModList.SHIELDEXP.getId());
+    public static final ModLoadedCondition SB = new ModLoadedCondition(ModList.SPEARS.getId());
+    public static final ModLoadedCondition VB = new ModLoadedCondition(ModList.VANILLABACKPORT.getId());
+
 
 }

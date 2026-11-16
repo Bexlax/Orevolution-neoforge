@@ -3,13 +3,16 @@ package net.bexla.orevolution.events;
 import com.notunanancyowen.spears.Spears;
 import com.simibubi.create.AllItems;
 import net.bexla.orevolution.Orevolution;
+import net.bexla.orevolution.content.data.ModList;
+import net.bexla.orevolution.content.data.utility.OrevolutionTags;
 import net.bexla.orevolution.init.RegBlocks;
 import net.bexla.orevolution.init.RegDataComponents;
 import net.bexla.orevolution.init.RegItems;
 import net.bexla.orevolution.init.modcompat.FDRegistry;
-import net.bexla.orevolution.init.modcompat.SBRegistry;
+import net.bexla.orevolution.init.modcompat.BackportRegistry;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Unit;
@@ -22,14 +25,16 @@ import net.minecraft.world.item.component.Fireworks;
 import net.minecraft.world.level.ItemLike;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import org.infernalstudios.shieldexp.init.ItemsInit;
 import vectorwing.farmersdelight.common.registry.ModItems;
 
 import java.util.List;
 import java.util.function.Supplier;
+
+import static net.bexla.orevolution.Orevolution.lc;
 
 @EventBusSubscriber(modid = Orevolution.MODID)
 public class BuildTabSubscriber {
@@ -129,7 +134,7 @@ public class BuildTabSubscriber {
                     RegItems.AETHERSTEEL_LEGGINGS,
                     RegItems.AETHERSTEEL_BOOTS);
 
-            if(ModList.get().isLoaded("shieldexp")) {
+            if(ModList.SHIELDEXP.isLoaded()) {
                 putAfter(event, ItemsInit.NETHERITE_SHIELD.get(), RegItems.AETHERSTEEL_SHIELD);
                 putBefore(event, ItemsInit.DIAMOND_SHIELD.get(), RegItems.PLATINUM_SHIELD);
                 putAfter(event, ItemsInit.WOODEN_SHIELD.get(), RegItems.TIN_SHIELD);
@@ -142,28 +147,27 @@ public class BuildTabSubscriber {
                 putBefore(event, ItemsInit.WOODEN_SHIELD.get(), RegItems.LIVINGSTONE_SHIELD);
                 putAfter(event, RegItems.LIVINGSTONE_SHIELD, RegItems.VERDITE_SHIELD);
             }
-            if(ModList.get().isLoaded("spears")) {
-                putAfter(event, Spears.STONE_SPEAR, SBRegistry.TIN_SPEAR);
-                putBefore(event, Spears.IRON_SPEAR, SBRegistry.PLATINUM_SPEAR);
-                putAfter(event, SBRegistry.PLATINUM_SPEAR.get(), SBRegistry.MOONSTONE_SPEAR);
-                putAfter(event, Spears.NETHERITE_SPEAR, SBRegistry.AETHERSTEEL_SPEAR);
+            if(ModList.SPEARS.isLoaded() || ModList.VANILLABACKPORT.isLoaded()) {
+                BuiltInRegistries.ITEM.getOptional(ResourceLocation.withDefaultNamespace("wooden_spear")).ifPresent(spear -> {
+                    putAfter(event, spear, BackportRegistry.LIVINGSTONE_SPEAR);
+                });
+                BuiltInRegistries.ITEM.getOptional(ResourceLocation.withDefaultNamespace("stone_spear")).ifPresent(spear -> {
+                    putAfter(event, spear, BackportRegistry.TIN_SPEAR);
+                });
+                BuiltInRegistries.ITEM.getOptional(ResourceLocation.withDefaultNamespace("diamond_spear")).ifPresent(spear -> {
+                    putBefore(event, spear, BackportRegistry.PLATINUM_SPEAR);
+                });
+                BuiltInRegistries.ITEM.getOptional(ResourceLocation.withDefaultNamespace("golden_spear")).ifPresent(spear -> {
+                    putAfter(event, spear, BackportRegistry.TUNGSTEN_SPEAR);
+                });
+                BuiltInRegistries.ITEM.getOptional(ResourceLocation.withDefaultNamespace("netherite_spear")).ifPresent(spear -> {
+                    putAfter(event, spear, BackportRegistry.AETHERSTEEL_SPEAR);
+                });
 
-                putAfter(event, SBRegistry.TIN_SPEAR.get(), SBRegistry.CASSITERITE_SPEAR);
-                putAfter(event, Spears.GOLDEN_SPEAR, SBRegistry.TUNGSTEN_SPEAR);
-
-                putBefore(event, Spears.WOODEN_SPEAR, SBRegistry.LIVINGSTONE_SPEAR);
-                putAfter(event, SBRegistry.LIVINGSTONE_SPEAR.get(), SBRegistry.VERDITE_SPEAR);
+                putAfter(event, BackportRegistry.PLATINUM_SPEAR.get(), BackportRegistry.MOONSTONE_SPEAR);
+                putAfter(event, BackportRegistry.TIN_SPEAR.get(), BackportRegistry.CASSITERITE_SPEAR);
+                putAfter(event, BackportRegistry.LIVINGSTONE_SPEAR.get(), BackportRegistry.VERDITE_SPEAR);
             }
-
-//            if(ModCompat.isModLoaded(ModCompat.archery())) {
-//                putAfter(event, ArcheryItems.NETHERITE_BOW, RegItemsAE.AETHERSTEEL_BOW);
-//                putBefore(event, ArcheryItems.IRON_BOW, RegItemsAE.TIN_BOW);
-//                putAfter(event, ArcheryItems.IRON_BOW, RegItemsAE.PLATINUM_BOW);
-//
-//                putAfter(event, ArcheryItems.NETHERITE_ARROW, RegItemsAE.AETHERSTEEL_ARROW);
-//                putBefore(event, ArcheryItems.IRON_ARROW, RegItemsAE.TIN_BOW);
-//                putAfter(event, ArcheryItems.IRON_ARROW, RegItemsAE.PLATINUM_ARROW);
-//            }
 
             for (byte b0 : new byte[]{6, 5, 4, 3, 2, 1}) {
                 ItemStack itemstack = new ItemStack(RegItems.PROFESSIONAL_FIREWORK_ROCKET.get());
@@ -300,11 +304,11 @@ public class BuildTabSubscriber {
             putBefore(event, Items.AMETHYST_BLOCK,
                     RegBlocks.POLISHED_AMETHYST,
                     RegBlocks.POLISHED_AMETHYST_SLAB,
-                    RegBlocks.POLISHED_AMETHYST_STAIR,
+                    RegBlocks.POLISHED_AMETHYST_STAIRS,
                     RegBlocks.POLISHED_AMETHYST_WALL,
                     RegBlocks.AMETHYST_BRICKS,
                     RegBlocks.AMETHYST_BRICKS_SLAB,
-                    RegBlocks.AMETHYST_BRICKS_STAIR,
+                    RegBlocks.AMETHYST_BRICKS_STAIRS,
                     RegBlocks.AMETHYST_BRICKS_WALL);
 
             putBefore(event, Items.IRON_BLOCK, RegBlocks.TIN_BLOCK);
@@ -316,11 +320,11 @@ public class BuildTabSubscriber {
                     RegBlocks.LIVINGSTONE_BLOCK,
                     RegBlocks.POLISHED_LIVINGSTONE,
                     RegBlocks.POLISHED_LIVINGSTONE_SLAB,
-                    RegBlocks.POLISHED_LIVINGSTONE_STAIR,
+                    RegBlocks.POLISHED_LIVINGSTONE_STAIRS,
                     RegBlocks.POLISHED_LIVINGSTONE_WALL,
                     RegBlocks.LIVINGSTONE_BRICKS,
                     RegBlocks.LIVINGSTONE_BRICKS_SLAB,
-                    RegBlocks.LIVINGSTONE_BRICKS_STAIR,
+                    RegBlocks.LIVINGSTONE_BRICKS_STAIRS,
                     RegBlocks.LIVINGSTONE_BRICKS_WALL);
             putBefore(event, Items.IRON_BLOCK, RegBlocks.PLATINUM_BLOCK);
             putAfter(event, RegBlocks.PLATINUM_BLOCK, RegBlocks.TUNGSTEN_BLOCK);
@@ -333,10 +337,10 @@ public class BuildTabSubscriber {
                     RegBlocks.CELESTITE_BLOCK,
                     RegBlocks.POLISHED_CELESTITE,
                     RegBlocks.POLISHED_CELESTITE_SLAB,
-                    RegBlocks.POLISHED_CELESTITE_STAIR,
+                    RegBlocks.POLISHED_CELESTITE_STAIRS,
                     RegBlocks.POLISHED_CELESTITE_WALL,
                     RegBlocks.CELESTITE_BRICKS,
-                    RegBlocks.CELESTITE_BRICKS_STAIR,
+                    RegBlocks.CELESTITE_BRICKS_STAIRS,
                     RegBlocks.CELESTITE_BRICKS_WALL);
 
             putAfter(event, RegBlocks.PLATINUM_BLOCK, RegBlocks.PLATINUM_PILLAR);
@@ -351,70 +355,70 @@ public class BuildTabSubscriber {
             putAfter(event, RegBlocks.BRONZE_BLOCK, RegBlocks.BRONZE_BARS);
             putAfter(event, Items.RED_NETHER_BRICK_WALL, RegBlocks.AETHERROCK);
             putAfter(event, RegBlocks.AETHERROCK,
-                    RegBlocks.AETHERROCK_STAIR,
+                    RegBlocks.AETHERROCK_STAIRS,
                     RegBlocks.AETHERROCK_SLAB,
                     RegBlocks.AETHERROCK_WALL);
             putAfter(event, RegBlocks.AETHERROCK_WALL, RegBlocks.POLISHED_AETHERROCK);
             putAfter(event, RegBlocks.POLISHED_AETHERROCK,
-                    RegBlocks.POLISHED_AETHERROCK_STAIR,
+                    RegBlocks.POLISHED_AETHERROCK_STAIRS,
                     RegBlocks.POLISHED_AETHERROCK_SLAB,
                     RegBlocks.POLISHED_AETHERROCK_WALL);
             putAfter(event, RegBlocks.POLISHED_AETHERROCK_WALL, RegBlocks.AETHERROCK_BRICKS);
             putAfter(event, RegBlocks.AETHERROCK_BRICKS,
-                    RegBlocks.AETHERROCK_BRICKS_STAIR,
+                    RegBlocks.AETHERROCK_BRICKS_STAIRS,
                     RegBlocks.AETHERROCK_BRICKS_SLAB,
                     RegBlocks.AETHERROCK_BRICKS_WALL,
                     RegBlocks.CRACKED_AETHERROCK_BRICKS,
                     RegBlocks.AETHERROCK_TILES);
             putAfter(event, RegBlocks.TUNGSTEN_BLOCK, RegBlocks.POLISHED_TUNGSTEN,
-                    RegBlocks.POLISHED_TUNGSTEN_STAIR,
+                    RegBlocks.POLISHED_TUNGSTEN_STAIRS,
                     RegBlocks.POLISHED_TUNGSTEN_SLAB,
 
                     RegBlocks.TUNGSTEN_BRICKS,
-                    RegBlocks.TUNGSTEN_BRICKS_STAIR,
+                    RegBlocks.TUNGSTEN_BRICKS_STAIRS,
                     RegBlocks.TUNGSTEN_BRICKS_SLAB,
 
                     RegBlocks.CUT_TUNGSTEN_BLOCK,
-                    RegBlocks.CUT_TUNGSTEN_STAIR,
+                    RegBlocks.CUT_TUNGSTEN_STAIRS,
                     RegBlocks.CUT_TUNGSTEN_SLAB,
 
                     RegBlocks.CHISELED_TUNGSTEN_BLOCK, RegBlocks.CHISELED_TUNGSTEN_BRICKS, RegBlocks.TUNGSTEN_BARS);
             putAfter(event, RegBlocks.STEEL_BLOCK,
                     RegBlocks.CUT_STEEL_BLOCK,
-                    RegBlocks.CUT_STEEL_STAIR,
+                    RegBlocks.CUT_STEEL_STAIRS,
                     RegBlocks.CUT_STEEL_SLAB,
                     RegBlocks.STEEL_PILLAR,
                     RegBlocks.STEEL_DOOR, RegBlocks.STEEL_TRAPDOOR, RegBlocks.STEEL_BARS);
 
             putAfter(event, Items.TUFF, RegBlocks.CHERT);
             putAfter(event, RegBlocks.CHERT,
-                    RegBlocks.CHERT_STAIR,
+                    RegBlocks.CHERT_STAIRS,
                     RegBlocks.CHERT_SLAB,
                     RegBlocks.CHERT_WALL);
             putAfter(event, RegBlocks.CHERT_WALL, RegBlocks.POLISHED_CHERT);
             putAfter(event, RegBlocks.POLISHED_CHERT,
-                    RegBlocks.POLISHED_CHERT_STAIR,
+                    RegBlocks.POLISHED_CHERT_STAIRS,
                     RegBlocks.POLISHED_CHERT_SLAB,
                     RegBlocks.POLISHED_CHERT_WALL);
             putAfter(event, RegBlocks.POLISHED_CHERT_WALL, RegBlocks.CHERT_BRICKS);
             putAfter(event, RegBlocks.CHERT_BRICKS,
-                    RegBlocks.CHERT_BRICKS_STAIR,
+                    RegBlocks.CHERT_BRICKS_STAIRS,
                     RegBlocks.CHERT_BRICKS_SLAB,
                     RegBlocks.CHERT_BRICKS_WALL);
             putAfter(event, RegBlocks.CHERT_BRICKS_WALL, RegBlocks.CHERT_PILLAR);
             putAfter(event, RegBlocks.CHERT_PILLAR, RegBlocks.RHYOLITE);
             putAfter(event, RegBlocks.RHYOLITE,
-                    RegBlocks.RHYOLITE_STAIR,
+                    RegBlocks.RHYOLITE_STAIRS,
                     RegBlocks.RHYOLITE_SLAB,
                     RegBlocks.RHYOLITE_WALL);
             putAfter(event, RegBlocks.RHYOLITE_WALL, RegBlocks.POLISHED_RHYOLITE);
             putAfter(event, RegBlocks.POLISHED_RHYOLITE,
-                    RegBlocks.POLISHED_RHYOLITE_STAIR,
+                    RegBlocks.POLISHED_RHYOLITE_STAIRS,
                     RegBlocks.POLISHED_RHYOLITE_SLAB,
                     RegBlocks.POLISHED_RHYOLITE_WALL);
             putAfter(event, RegBlocks.POLISHED_RHYOLITE_WALL, RegBlocks.RHYOLITE_BRICKS);
             putAfter(event, RegBlocks.RHYOLITE_BRICKS,
-                    RegBlocks.RHYOLITE_BRICKS_STAIR,
+                    RegBlocks.RHYOLITE_BRICKS_STAIRS,
                     RegBlocks.RHYOLITE_BRICKS_SLAB,
                     RegBlocks.RHYOLITE_BRICKS_WALL);
             putAfter(event, RegBlocks.RHYOLITE_BRICKS_WALL, RegBlocks.RHYOLITE_PILLAR);
@@ -483,7 +487,7 @@ public class BuildTabSubscriber {
             putAfter(event, Items.SPIDER_EYE, RegItems.ENRICHED_EYE);
         }
 
-        if (ModList.get().isLoaded("farmersdelight") && tab.location().equals(FD_TAB)) {
+        if (ModList.FARMERSDELIGHT.isLoaded() && tab.location().equals(FD_TAB)) {
             putAfter(event, ModItems.FLINT_KNIFE.get(), FDRegistry.TIN_KNIFE);
             putAfter(event, FDRegistry.TIN_KNIFE.get(), FDRegistry.LIVINGSTONE_KNIFE);
             putAfter(event, FDRegistry.TIN_KNIFE.get(), FDRegistry.CASSITERITE_KNIFE);
@@ -494,7 +498,7 @@ public class BuildTabSubscriber {
             putAfter(event, ModItems.NETHERITE_KNIFE.get(), FDRegistry.AETHERSTEEL_KNIFE);
         }
 
-        if (ModList.get().isLoaded("create") && tab.location().equals(CREATE_TAB)) {
+        if (ModList.CREATE.isLoaded() && tab.location().equals(CREATE_TAB)) {
             putAfter(event, AllItems.CRUSHED_TIN, RegItems.CRUSHED_TUNGSTEN, RegItems.CRUSHED_AETHERSTEEL);
         }
     }

@@ -139,6 +139,7 @@ public class GENBlockTags extends BlockTagsProvider {
 
         tag(BlockTags.MINEABLE_WITH_PICKAXE).addAll(blocks);
 
+        tag(BlockTags.MINEABLE_WITH_HOE).addTag(OrevolutionTags.Blocks.PLANT_ORES);
 
         tag(OrevolutionTags.Blocks.UNCOMMON_DUPLICATE_CHANCE)
                 .addTags(

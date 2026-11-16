@@ -2,6 +2,7 @@ package net.bexla.orevolution.init;
 
 import com.teamabnormals.blueprint.core.util.registry.BlockSubRegistryHelper;
 import net.bexla.orevolution.Orevolution;
+import net.bexla.orevolution.content.data.ModList;
 import net.bexla.orevolution.content.data.utility.OrevolutionUtils;
 import net.bexla.orevolution.content.interfaces.IGlowAnimation;
 import net.bexla.orevolution.content.types.block.*;
@@ -16,7 +17,6 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.registries.DeferredBlock;
 
 import java.util.Objects;
@@ -48,8 +48,8 @@ public class RegBlocks {
         return cropSize(16.0D, height, 16.0D);
     }
 
-    public static final DeferredBlock<Block> NETHER_XP_ORE = reg("nether_experience_ore", () -> new DropExperienceBlock(ModList.get().isLoaded("create") ? ConstantInt.of(0) : UniformInt.of(5, 12), BlockBehaviour.Properties.ofFullCopy(Blocks.NETHER_QUARTZ_ORE)));
-    public static final DeferredBlock<Block> END_XP_ORE = reg("end_experience_ore", () -> new DropExperienceBlock(ModList.get().isLoaded("create") ? ConstantInt.of(0) : UniformInt.of(12, 30), BlockBehaviour.Properties.ofFullCopy(Blocks.NETHER_QUARTZ_ORE).sound(SoundType.STONE).strength(5.0F, 4.0F)));
+    public static final DeferredBlock<Block> NETHER_XP_ORE = reg("nether_experience_ore", () -> new DropExperienceBlock(ModList.CREATE.isLoaded() ? ConstantInt.of(0) : UniformInt.of(5, 12), BlockBehaviour.Properties.ofFullCopy(Blocks.NETHER_QUARTZ_ORE)));
+    public static final DeferredBlock<Block> END_XP_ORE = reg("end_experience_ore", () -> new DropExperienceBlock(ModList.CREATE.isLoaded() ? ConstantInt.of(0) : UniformInt.of(12, 30), BlockBehaviour.Properties.ofFullCopy(Blocks.NETHER_QUARTZ_ORE).sound(SoundType.STONE).strength(5.0F, 4.0F)));
 
     public static final DeferredBlock<Block> RHYOLITE_EMERALD_ORE = reg("rhyolite_emerald_ore", () -> new DropExperienceBlock(UniformInt.of(3, 7), BlockBehaviour.Properties.ofFullCopy(Blocks.EMERALD_ORE)));
     public static final DeferredBlock<Block> RHYOLITE_EMERALD_ORE_CLUMP = reg("rhyolite_emerald_ore_clump", () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.EMERALD_ORE).strength(7.0F, 2.0F)));
@@ -120,11 +120,11 @@ public class RegBlocks {
     public static final DeferredBlock<Block> CHISELED_TUNGSTEN_BLOCK = reg("chiseled_tungsten_block", () -> new Block(BlockBehaviour.Properties.ofFullCopy(TUNGSTEN_BLOCK.get())));
     public static final DeferredBlock<Block> CHISELED_TUNGSTEN_BRICKS = reg("chiseled_tungsten_bricks", () -> new Block(BlockBehaviour.Properties.ofFullCopy(TUNGSTEN_BLOCK.get())));
     public static final DeferredBlock<Block> TUNGSTEN_BARS = reg("tungsten_bars", () -> new IronBarsBlock(BlockBehaviour.Properties.ofFullCopy(TUNGSTEN_BLOCK.get()).noOcclusion()));
-    public static final DeferredBlock<Block> POLISHED_TUNGSTEN_STAIR = reg("polished_tungsten_stair", () -> new StairBlock(POLISHED_TUNGSTEN.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(POLISHED_TUNGSTEN.get())));
+    public static final DeferredBlock<Block> POLISHED_TUNGSTEN_STAIRS = reg("polished_tungsten_stairs", () -> new StairBlock(POLISHED_TUNGSTEN.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(POLISHED_TUNGSTEN.get())));
     public static final DeferredBlock<Block> POLISHED_TUNGSTEN_SLAB = reg("polished_tungsten_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(POLISHED_TUNGSTEN.get())));
-    public static final DeferredBlock<Block> CUT_TUNGSTEN_STAIR = reg("cut_tungsten_stair", () -> new StairBlock(CUT_TUNGSTEN_BLOCK.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(CUT_TUNGSTEN_BLOCK.get())));
+    public static final DeferredBlock<Block> CUT_TUNGSTEN_STAIRS = reg("cut_tungsten_stairs", () -> new StairBlock(CUT_TUNGSTEN_BLOCK.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(CUT_TUNGSTEN_BLOCK.get())));
     public static final DeferredBlock<Block> CUT_TUNGSTEN_SLAB = reg("cut_tungsten_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(CUT_TUNGSTEN_BLOCK.get())));
-    public static final DeferredBlock<Block> TUNGSTEN_BRICKS_STAIR = reg("tungsten_bricks_stair", () -> new StairBlock(TUNGSTEN_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(TUNGSTEN_BRICKS.get())));
+    public static final DeferredBlock<Block> TUNGSTEN_BRICKS_STAIRS = reg("tungsten_bricks_stairs", () -> new StairBlock(TUNGSTEN_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(TUNGSTEN_BRICKS.get())));
     public static final DeferredBlock<Block> TUNGSTEN_BRICKS_SLAB = reg("tungsten_bricks_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(TUNGSTEN_BRICKS.get())));
 
     public static final DeferredBlock<Block> DECAYING_TUNGSTEN_BLOCK = reg("decaying_tungsten_block", () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.DIAMOND_BLOCK)));
@@ -170,7 +170,7 @@ public class RegBlocks {
     public static final DeferredBlock<Block> STEEL_TRAPDOOR = reg("steel_trapdoor", () -> new TrapDoorBlock(BlockSetType.IRON, BlockBehaviour.Properties.ofFullCopy(STEEL_BLOCK.get()).noOcclusion().pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<Block> STEEL_ANVIL = reg("steel_anvil", () -> new SteelAnvilBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.ANVIL).noOcclusion()));
     public static final DeferredBlock<Block> STEEL_GRATE = reg("steel_grate", () -> new WaterloggedTransparentBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_GRATE).mapColor(MapColor.COLOR_BLACK)));
-    public static final DeferredBlock<Block> CUT_STEEL_STAIR = reg("cut_steel_stair", () -> new StairBlock(CUT_STEEL_BLOCK.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(CUT_STEEL_BLOCK.get())));
+    public static final DeferredBlock<Block> CUT_STEEL_STAIRS = reg("cut_steel_stairs", () -> new StairBlock(CUT_STEEL_BLOCK.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(CUT_STEEL_BLOCK.get())));
     public static final DeferredBlock<Block> CUT_STEEL_SLAB = reg("cut_steel_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(CUT_STEEL_BLOCK.get())));
 
     // Livingstone
@@ -186,13 +186,13 @@ public class RegBlocks {
     public static final DeferredBlock<Block> LIVINGSTONE_BLOCK = reg("livingstone_block", () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK)));
     public static final DeferredBlock<Block> POLISHED_LIVINGSTONE = reg("polished_livingstone", () -> new Block(BlockBehaviour.Properties.ofFullCopy(LIVINGSTONE_BLOCK.get())));
     public static final DeferredBlock<Block> LIVINGSTONE_BRICKS = reg("livingstone_bricks", () -> new Block(BlockBehaviour.Properties.ofFullCopy(LIVINGSTONE_BLOCK.get())));
-    public static final DeferredBlock<Block> LIVINGSTONE_STAIR = reg("livingstone_stair", () -> new StairBlock(LIVINGSTONE_BLOCK.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(LIVINGSTONE_BLOCK.get())));
+    public static final DeferredBlock<Block> LIVINGSTONE_STAIRS = reg("livingstone_stairs", () -> new StairBlock(LIVINGSTONE_BLOCK.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(LIVINGSTONE_BLOCK.get())));
     public static final DeferredBlock<Block> LIVINGSTONE_SLAB = reg("livingstone_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(LIVINGSTONE_BLOCK.get())));
     public static final DeferredBlock<Block> LIVINGSTONE_WALL = reg("livingstone_wall", () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(LIVINGSTONE_BLOCK.get())));
-    public static final DeferredBlock<Block> POLISHED_LIVINGSTONE_STAIR = reg("polished_livingstone_stair", () -> new StairBlock(POLISHED_LIVINGSTONE.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(POLISHED_LIVINGSTONE.get())));
+    public static final DeferredBlock<Block> POLISHED_LIVINGSTONE_STAIRS = reg("polished_livingstone_stairs", () -> new StairBlock(POLISHED_LIVINGSTONE.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(POLISHED_LIVINGSTONE.get())));
     public static final DeferredBlock<Block> POLISHED_LIVINGSTONE_SLAB = reg("polished_livingstone_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(POLISHED_LIVINGSTONE.get())));
     public static final DeferredBlock<Block> POLISHED_LIVINGSTONE_WALL = reg("polished_livingstone_wall", () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(POLISHED_LIVINGSTONE.get())));
-    public static final DeferredBlock<Block> LIVINGSTONE_BRICKS_STAIR = reg("livingstone_bricks_stair", () -> new StairBlock(LIVINGSTONE_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(LIVINGSTONE_BRICKS.get())));
+    public static final DeferredBlock<Block> LIVINGSTONE_BRICKS_STAIRS = reg("livingstone_bricks_stairs", () -> new StairBlock(LIVINGSTONE_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(LIVINGSTONE_BRICKS.get())));
     public static final DeferredBlock<Block> LIVINGSTONE_BRICKS_SLAB = reg("livingstone_bricks_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(LIVINGSTONE_BRICKS.get())));
     public static final DeferredBlock<Block> LIVINGSTONE_BRICKS_WALL = reg("livingstone_bricks_wall", () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(LIVINGSTONE_BRICKS.get())));
 
@@ -215,10 +215,10 @@ public class RegBlocks {
     public static final DeferredBlock<Block> POLISHED_CELESTITE = reg("polished_celestite", () -> new AmethystBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.LODESTONE).sound(OrevolutionUtils.CELESTITE_BLOCK).mapColor(MapColor.TERRACOTTA_LIGHT_BLUE).lightLevel(s -> 7)));
     public static final DeferredBlock<Block> CELESTITE_BRICKS = reg("celestite_bricks", () -> new AmethystBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.LODESTONE).sound(OrevolutionUtils.CELESTITE_BLOCK).mapColor(MapColor.TERRACOTTA_LIGHT_BLUE).lightLevel(s -> 7)));
     public static final DeferredBlock<Block> BUDDING_CELESTITE = reg("budding_celestite", () -> new BuddingCelestiteBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_LIGHT_BLUE).randomTicks().lightLevel(IGlowAnimation::glow).strength(1.5F).sound(OrevolutionUtils.CELESTITE_BLOCK).pushReaction(PushReaction.DESTROY)));
-    public static final DeferredBlock<Block> POLISHED_CELESTITE_STAIR = reg("polished_celestite_stair", () -> new AmethystStairBlock(POLISHED_CELESTITE.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(POLISHED_CELESTITE.get())));
+    public static final DeferredBlock<Block> POLISHED_CELESTITE_STAIRS = reg("polished_celestite_stairs", () -> new AmethystStairBlock(POLISHED_CELESTITE.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(POLISHED_CELESTITE.get())));
     public static final DeferredBlock<Block> POLISHED_CELESTITE_SLAB = reg("polished_celestite_slab", () -> new AmethystSlabBlock(BlockBehaviour.Properties.ofFullCopy(POLISHED_CELESTITE.get())));
     public static final DeferredBlock<Block> POLISHED_CELESTITE_WALL = reg("polished_celestite_wall", () -> new AmethystWallBlock(BlockBehaviour.Properties.ofFullCopy(POLISHED_CELESTITE.get())));
-    public static final DeferredBlock<Block> CELESTITE_BRICKS_STAIR = reg("celestite_bricks_stair", () -> new AmethystStairBlock(CELESTITE_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(CELESTITE_BRICKS.get())));
+    public static final DeferredBlock<Block> CELESTITE_BRICKS_STAIRS = reg("celestite_bricks_stairs", () -> new AmethystStairBlock(CELESTITE_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(CELESTITE_BRICKS.get())));
     public static final DeferredBlock<Block> CELESTITE_BRICKS_SLAB = reg("celestite_bricks_slab", () -> new AmethystSlabBlock(BlockBehaviour.Properties.ofFullCopy(CELESTITE_BRICKS.get())));
     public static final DeferredBlock<Block> CELESTITE_BRICKS_WALL = reg("celestite_bricks_wall", () -> new AmethystWallBlock(BlockBehaviour.Properties.ofFullCopy(CELESTITE_BRICKS.get())));
 
@@ -242,10 +242,10 @@ public class RegBlocks {
 
     public static final DeferredBlock<Block> POLISHED_AMETHYST = reg("polished_amethyst", () -> new AmethystBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.AMETHYST_BLOCK)));
     public static final DeferredBlock<Block> AMETHYST_BRICKS = reg("amethyst_bricks", () -> new AmethystBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.AMETHYST_BLOCK)));
-    public static final DeferredBlock<Block> POLISHED_AMETHYST_STAIR = reg("polished_amethyst_stair", () -> new AmethystStairBlock(POLISHED_AMETHYST.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(POLISHED_AMETHYST.get())));
+    public static final DeferredBlock<Block> POLISHED_AMETHYST_STAIRS = reg("polished_amethyst_stairs", () -> new AmethystStairBlock(POLISHED_AMETHYST.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(POLISHED_AMETHYST.get())));
     public static final DeferredBlock<Block> POLISHED_AMETHYST_SLAB = reg("polished_amethyst_slab", () -> new AmethystSlabBlock(BlockBehaviour.Properties.ofFullCopy(POLISHED_AMETHYST.get())));
     public static final DeferredBlock<Block> POLISHED_AMETHYST_WALL = reg("polished_amethyst_wall", () -> new AmethystWallBlock(BlockBehaviour.Properties.ofFullCopy(POLISHED_AMETHYST.get())));
-    public static final DeferredBlock<Block> AMETHYST_BRICKS_STAIR = reg("amethyst_bricks_stair", () -> new AmethystStairBlock(AMETHYST_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(AMETHYST_BRICKS.get())));
+    public static final DeferredBlock<Block> AMETHYST_BRICKS_STAIRS = reg("amethyst_bricks_stairs", () -> new AmethystStairBlock(AMETHYST_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(AMETHYST_BRICKS.get())));
     public static final DeferredBlock<Block> AMETHYST_BRICKS_SLAB = reg("amethyst_bricks_slab", () -> new AmethystSlabBlock(BlockBehaviour.Properties.ofFullCopy(AMETHYST_BRICKS.get())));
     public static final DeferredBlock<Block> AMETHYST_BRICKS_WALL = reg("amethyst_bricks_wall", () -> new AmethystWallBlock(BlockBehaviour.Properties.ofFullCopy(AMETHYST_BRICKS.get())));
 
@@ -254,13 +254,13 @@ public class RegBlocks {
     public static final DeferredBlock<Block> POLISHED_CHERT = reg("polished_chert", () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.ANDESITE)));
     public static final DeferredBlock<Block> CHERT_BRICKS = reg("chert_bricks", () -> new Block(BlockBehaviour.Properties.ofFullCopy(CHERT.get())));
     public static final DeferredBlock<Block> CHERT_PILLAR = reg("chert_pillar", () -> new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.ANDESITE)));
-    public static final DeferredBlock<Block> CHERT_STAIR = reg("chert_stair", () -> new StairBlock(CHERT.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(CHERT.get())));
+    public static final DeferredBlock<Block> CHERT_STAIRS = reg("chert_stairs", () -> new StairBlock(CHERT.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(CHERT.get())));
     public static final DeferredBlock<Block> CHERT_SLAB = reg("chert_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(CHERT.get())));
     public static final DeferredBlock<Block> CHERT_WALL = reg("chert_wall", () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(CHERT.get())));
-    public static final DeferredBlock<Block> POLISHED_CHERT_STAIR = reg("polished_chert_stair", () -> new StairBlock(POLISHED_CHERT.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(POLISHED_CHERT.get())));
+    public static final DeferredBlock<Block> POLISHED_CHERT_STAIRS = reg("polished_chert_stairs", () -> new StairBlock(POLISHED_CHERT.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(POLISHED_CHERT.get())));
     public static final DeferredBlock<Block> POLISHED_CHERT_SLAB = reg("polished_chert_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(POLISHED_CHERT.get())));
     public static final DeferredBlock<Block> POLISHED_CHERT_WALL = reg("polished_chert_wall", () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(POLISHED_CHERT.get())));
-    public static final DeferredBlock<Block> CHERT_BRICKS_STAIR = reg("chert_bricks_stair", () -> new StairBlock(CHERT_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(CHERT_BRICKS.get())));
+    public static final DeferredBlock<Block> CHERT_BRICKS_STAIRS = reg("chert_bricks_stairs", () -> new StairBlock(CHERT_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(CHERT_BRICKS.get())));
     public static final DeferredBlock<Block> CHERT_BRICKS_SLAB = reg("chert_bricks_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(CHERT_BRICKS.get())));
     public static final DeferredBlock<Block> CHERT_BRICKS_WALL = reg("chert_bricks_wall", () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(CHERT_BRICKS.get())));
 
@@ -269,13 +269,13 @@ public class RegBlocks {
     public static final DeferredBlock<Block> POLISHED_RHYOLITE = reg("polished_rhyolite", () -> new Block(BlockBehaviour.Properties.ofFullCopy(RHYOLITE.get())));
     public static final DeferredBlock<Block> RHYOLITE_BRICKS = reg("rhyolite_bricks", () -> new Block(BlockBehaviour.Properties.ofFullCopy(RHYOLITE.get())));
     public static final DeferredBlock<Block> RHYOLITE_PILLAR = reg("rhyolite_pillar", () -> new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(RHYOLITE.get())));
-    public static final DeferredBlock<Block> RHYOLITE_STAIR = reg("rhyolite_stair", () -> new StairBlock(RHYOLITE.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(RHYOLITE.get())));
+    public static final DeferredBlock<Block> RHYOLITE_STAIRS = reg("rhyolite_stairs", () -> new StairBlock(RHYOLITE.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(RHYOLITE.get())));
     public static final DeferredBlock<Block> RHYOLITE_SLAB = reg("rhyolite_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(RHYOLITE.get())));
     public static final DeferredBlock<Block> RHYOLITE_WALL = reg("rhyolite_wall", () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(RHYOLITE.get())));
-    public static final DeferredBlock<Block> POLISHED_RHYOLITE_STAIR = reg("polished_rhyolite_stair", () -> new StairBlock(POLISHED_RHYOLITE.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(POLISHED_RHYOLITE.get())));
+    public static final DeferredBlock<Block> POLISHED_RHYOLITE_STAIRS = reg("polished_rhyolite_stairs", () -> new StairBlock(POLISHED_RHYOLITE.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(POLISHED_RHYOLITE.get())));
     public static final DeferredBlock<Block> POLISHED_RHYOLITE_SLAB = reg("polished_rhyolite_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(POLISHED_RHYOLITE.get())));
     public static final DeferredBlock<Block> POLISHED_RHYOLITE_WALL = reg("polished_rhyolite_wall", () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(POLISHED_RHYOLITE.get())));
-    public static final DeferredBlock<Block> RHYOLITE_BRICKS_STAIR = reg("rhyolite_bricks_stair", () -> new StairBlock(RHYOLITE_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(RHYOLITE_BRICKS.get())));
+    public static final DeferredBlock<Block> RHYOLITE_BRICKS_STAIRS = reg("rhyolite_bricks_stairs", () -> new StairBlock(RHYOLITE_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(RHYOLITE_BRICKS.get())));
     public static final DeferredBlock<Block> RHYOLITE_BRICKS_SLAB = reg("rhyolite_bricks_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(RHYOLITE_BRICKS.get())));
     public static final DeferredBlock<Block> RHYOLITE_BRICKS_WALL = reg("rhyolite_bricks_wall", () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(RHYOLITE_BRICKS.get())));
 
@@ -285,13 +285,13 @@ public class RegBlocks {
     public static final DeferredBlock<Block> AETHERROCK_BRICKS = reg("aetherrock_bricks", () -> new Block(BlockBehaviour.Properties.ofFullCopy(AETHERROCK.get())));
     public static final DeferredBlock<Block> CRACKED_AETHERROCK_BRICKS = reg("cracked_aetherrock_bricks", () -> new Block(BlockBehaviour.Properties.ofFullCopy(AETHERROCK.get())));
     public static final DeferredBlock<Block> AETHERROCK_TILES = reg("aetherrock_tiles", () -> new Block(BlockBehaviour.Properties.ofFullCopy(AETHERROCK.get())));
-    public static final DeferredBlock<Block> AETHERROCK_STAIR = reg("aetherrock_stair", () -> new StairBlock(AETHERROCK.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(AETHERROCK.get())));
+    public static final DeferredBlock<Block> AETHERROCK_STAIRS = reg("aetherrock_stairs", () -> new StairBlock(AETHERROCK.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(AETHERROCK.get())));
     public static final DeferredBlock<Block> AETHERROCK_SLAB = reg("aetherrock_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(AETHERROCK.get())));
     public static final DeferredBlock<Block> AETHERROCK_WALL = reg("aetherrock_wall", () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(AETHERROCK.get())));
-    public static final DeferredBlock<Block> POLISHED_AETHERROCK_STAIR = reg("polished_aetherrock_stair", () -> new StairBlock(POLISHED_AETHERROCK.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(POLISHED_AETHERROCK.get())));
+    public static final DeferredBlock<Block> POLISHED_AETHERROCK_STAIRS = reg("polished_aetherrock_stairs", () -> new StairBlock(POLISHED_AETHERROCK.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(POLISHED_AETHERROCK.get())));
     public static final DeferredBlock<Block> POLISHED_AETHERROCK_SLAB = reg("polished_aetherrock_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(POLISHED_AETHERROCK.get())));
     public static final DeferredBlock<Block> POLISHED_AETHERROCK_WALL = reg("polished_aetherrock_wall", () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(POLISHED_AETHERROCK.get())));
-    public static final DeferredBlock<Block> AETHERROCK_BRICKS_STAIR = reg("aetherrock_bricks_stair", () -> new StairBlock(AETHERROCK_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(AETHERROCK_BRICKS.get())));
+    public static final DeferredBlock<Block> AETHERROCK_BRICKS_STAIRS = reg("aetherrock_bricks_stairs", () -> new StairBlock(AETHERROCK_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(AETHERROCK_BRICKS.get())));
     public static final DeferredBlock<Block> AETHERROCK_BRICKS_SLAB = reg("aetherrock_bricks_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(AETHERROCK_BRICKS.get())));
     public static final DeferredBlock<Block> AETHERROCK_BRICKS_WALL = reg("aetherrock_bricks_wall", () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(AETHERROCK_BRICKS.get())));
 

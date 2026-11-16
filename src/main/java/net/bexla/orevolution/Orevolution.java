@@ -66,7 +66,6 @@ public class Orevolution {
         RegStructureRepaletters.registerRepaletters();
 
         RegFeatures.FEATURES.register(modEventBus);
-
         RegWorldCarvers.WORLD_CARVERS.register(modEventBus);
 
         modEventBus.addListener(this::dataSetup);
@@ -82,7 +81,7 @@ public class Orevolution {
         boolean hasNone = !hasBiolith && !hasTerrablender;
 
         event.enqueueWork(() -> {
-            RegTierCapabilities.miscRegister();
+            RegTierCapabilities.registerTierCapabilities();
 
             FireBlock fire = (FireBlock) Blocks.FIRE;
             fire.setFlammable(RegBlocks.RDX.get(), 15, 100);

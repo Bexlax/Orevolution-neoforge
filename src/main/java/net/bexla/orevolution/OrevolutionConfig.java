@@ -1144,6 +1144,22 @@ public class OrevolutionConfig {
         public final ConfigValue<List<? extends String>> copperTieredItems;
         public final ConfigValue<List<? extends String>> copperHarvestRestrictions;
 
+        public final ConfigValue<Boolean> oxidizingCopperToolPowers;
+        public final ConfigValue<Integer> oxidizingCopperMinBlocksHaste;
+        public final ConfigValue<Integer> oxidizingCopperTimeHaste;
+        public final ConfigValue<Integer> oxidizingCopperMaxHasteAmplifier;
+
+        public final ConfigValue<Boolean> oxidizingCopperWeaponPowers;
+        public final ConfigValue<Integer> oxidizingCopperMaxHitsDamage;
+
+        public final ConfigValue<Boolean> oxidizingCopperArmorPowers;
+        public final ConfigValue<Double> oxidizingCopperExtendPickupRangeAttribute;
+        public final ConfigValue<Double> oxidizingCopperBlockInteractionRangeAttribute;
+
+        public final ConfigValue<Integer> oxidizingCopperMaxUses;
+        public final ConfigValue<List<? extends String>> oxidizingCopperTieredItems;
+        public final ConfigValue<List<? extends String>> oxidizingCopperHarvestRestrictions;
+
         private ModCompat(ModConfigSpec.Builder builder) {
             builder.push("oreganized");
 
@@ -1317,7 +1333,7 @@ public class OrevolutionConfig {
             copperMaxHitsDamage = builder
                     .gameRestart()
                     .translation("orevolution.config.copper_max_hits_damage")
-                    .defineInRange("copper_max_hits_damage", 4, 0, Integer.MAX_VALUE);
+                    .defineInRange("copper_max_hits_damage", 2, 0, Integer.MAX_VALUE);
 
             copperArmorPowers = builder
                     .translation("orevolution.config.copper_armor_powers")
@@ -1355,6 +1371,70 @@ public class OrevolutionConfig {
                     .defineList("copper_tiered_items", List.of(), () -> "", o -> o instanceof String);
 
             builder.pop();
+
+            builder.push("oxidizing_copper");
+
+            oxidizingCopperToolPowers = builder
+                    .translation("orevolution.config.oxidizing_copper_tool_powers")
+                    .define("copper_tool_powers", true);
+            oxidizingCopperMinBlocksHaste = builder
+                    .gameRestart()
+                    .translation("orevolution.config.oxidizing_copper_min_blocks_haste")
+                    .defineInRange("copper_min_blocks_haste", 6, 0, Integer.MAX_VALUE);
+            oxidizingCopperTimeHaste = builder
+                    .gameRestart()
+                    .translation("orevolution.config.oxidizing_copper_time_haste")
+                    .defineInRange("copper_time_haste", 60, 1, Integer.MAX_VALUE);
+            oxidizingCopperMaxHasteAmplifier = builder
+                    .gameRestart()
+                    .translation("orevolution.config.oxidizing_copper_max_haste_amplifier")
+                    .defineInRange("copper_max_haste_amplifier", 2, 0, Integer.MAX_VALUE);
+
+            oxidizingCopperWeaponPowers = builder
+                    .translation("orevolution.config.oxidizing_copper_weapon_powers")
+                    .define("copper_weapon_powers", true);
+            oxidizingCopperMaxHitsDamage = builder
+                    .gameRestart()
+                    .translation("orevolution.config.oxidizing_copper_max_hits_damage")
+                    .defineInRange("copper_max_hits_damage", 2, 0, Integer.MAX_VALUE);
+
+            oxidizingCopperArmorPowers = builder
+                    .translation("orevolution.config.oxidizing_copper_armor_powers")
+                    .define("copper_armor_powers", true);
+            oxidizingCopperExtendPickupRangeAttribute = builder
+                    .gameRestart()
+                    .translation("orevolution.config.oxidizing_copper_extended_pickup_range_attribute")
+                    .defineInRange("copper_extended_pickup_range", 6D, 0D, 255D);
+            oxidizingCopperBlockInteractionRangeAttribute = builder
+                    .gameRestart()
+                    .translation("orevolution.config.oxidizing_copper_block_interaction_range_attribute")
+                    .defineInRange("copper_block_interaction_range", 2D, 0D, 64D);
+
+            oxidizingCopperHarvestRestrictions = builder
+                    .translation("orevolution.config.oxidizing_copper_harvest_restrictions")
+                    .comment("Blocks that OxidizingCopper tools cannot harvest. anything outside of this will be harvested just fine. Supports block IDs and tags prefixed with #")
+                    .defineList("tin_harvest_restrictions", List.of(
+                            "#orevolution:tin_harvest_restriction_defaults",
+                            "#orevolution:iron_harvest_restriction_defaults",
+                            "#orevolution:gold_harvest_restriction_defaults",
+                            "#orevolution:platinum_harvest_restriction_defaults",
+                            "#orevolution:diamond_harvest_restriction_defaults",
+                            "#orevolution:netherite_harvest_restriction_defaults",
+                            "#orevolution:aethersteel_harvest_restriction_defaults"
+                    ), () -> "", o -> o instanceof String);
+
+            oxidizingCopperMaxUses = builder
+                    .translation("orevolution.config.oxidizing_copper_max_uses")
+                    .comment("Modifies the max uses of oxidizingCopper tools and weapons. vanilla is 190, modded is 320")
+                    .defineInRange("copper_max_uses", 320, 0, Integer.MAX_VALUE);
+
+            oxidizingCopperTieredItems = builder
+                    .translation("orevolution.config.oxidizing_copper_tiered_items")
+                    .comment("Items that should follow the OxidizingCopper tiered tools for mining progression. Supports item IDs and tags prefixed with #")
+                    .defineList("copper_tiered_items", List.of(), () -> "", o -> o instanceof String);
+
+            builder.pop();
+
         }
     }
 

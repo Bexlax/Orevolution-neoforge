@@ -21,6 +21,9 @@ Currently adds: Tin, Platinum, Tungsten, Cassiterite, Moonstone, Aethersteel, St
 [[mixins]]
 config="${mod_id}.mixins.json"
 
+[[mixins]]
+config="orevolution.vanillabackport.mixins.json"
+
 [[dependencies.${mod_id}]] #optional
     modId="neoforge" #mandatory
     type="required" #mandatory
@@ -38,7 +41,7 @@ config="${mod_id}.mixins.json"
 [[dependencies.${mod_id}]]
     modId="blueprint"
     type="required"
-    versionRange="[8.1.0,)"
+    versionRange="[8.2.0,)"
     ordering="NONE"
     side="BOTH"
 
@@ -52,6 +55,6 @@ config="${mod_id}.mixins.json"
 [[dependencies.${mod_id}]]
     modId="oreganized"
     type="optional"
-    versionRange="[5.3.0,)"
+    versionRange="[5.4.0,)"
     ordering="AFTER"
     side="BOTH"

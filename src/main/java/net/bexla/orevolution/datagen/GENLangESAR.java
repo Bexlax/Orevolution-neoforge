@@ -6,7 +6,7 @@ import net.bexla.orevolution.init.RegBlocks;
 import net.bexla.orevolution.init.RegItems;
 import net.bexla.orevolution.init.RegMobEffects;
 import net.bexla.orevolution.init.modcompat.FDRegistry;
-import net.bexla.orevolution.init.modcompat.SBRegistry;
+import net.bexla.orevolution.init.modcompat.BackportRegistry;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.item.DyeColor;
@@ -638,66 +638,66 @@ public class GENLangESAR extends LangProvider {
         addBlock(RegBlocks.TIN_BARS, "Barras de estaño");
         addBlock(RegBlocks.PLATINUM_BARS, "Barras de platino");
         addBlock(RegBlocks.POLISHED_AETHERROCK_WALL, "Muro de piedra etérea pulida");
-        addBlock(RegBlocks.POLISHED_AETHERROCK_STAIR, "Escalera de piedra etérea pulida");
+        addBlock(RegBlocks.POLISHED_AETHERROCK_STAIRS, "Escalera de piedra etérea pulida");
         addBlock(RegBlocks.POLISHED_AETHERROCK_SLAB, "Baldosa de piedra etérea pulida");
         addBlock(RegBlocks.AETHERROCK_WALL, "Muro de piedra etérea");
-        addBlock(RegBlocks.AETHERROCK_STAIR, "Escalera de piedra etérea");
+        addBlock(RegBlocks.AETHERROCK_STAIRS, "Escalera de piedra etérea");
         addBlock(RegBlocks.AETHERROCK_SLAB, "Baldosa de piedra etérea");
         addBlock(RegBlocks.AETHERROCK_BRICKS_WALL, "Muro de ladrillos de piedra etérea");
-        addBlock(RegBlocks.AETHERROCK_BRICKS_STAIR, "Escalera de ladrillos de piedra etérea");
+        addBlock(RegBlocks.AETHERROCK_BRICKS_STAIRS, "Escalera de ladrillos de piedra etérea");
         addBlock(RegBlocks.AETHERROCK_BRICKS_SLAB, "Baldosa de ladrillos de piedra etérea");
 
         addBlock(RegBlocks.CHERT_WALL, "Muro de sílice");
-        addBlock(RegBlocks.CHERT_STAIR, "Escalera de sílice");
+        addBlock(RegBlocks.CHERT_STAIRS, "Escalera de sílice");
         addBlock(RegBlocks.CHERT_SLAB, "Baldosa de sílice");
         addBlock(RegBlocks.POLISHED_CHERT_WALL, "Baldosa de sílice pulido");
-        addBlock(RegBlocks.POLISHED_CHERT_STAIR, "Escalera de sílice pulido");
+        addBlock(RegBlocks.POLISHED_CHERT_STAIRS, "Escalera de sílice pulido");
         addBlock(RegBlocks.POLISHED_CHERT_SLAB, "Baldosa de sílice pulido");
         addBlock(RegBlocks.CHERT_BRICKS_WALL, "Muro de ladrillos de sílice");
-        addBlock(RegBlocks.CHERT_BRICKS_STAIR, "Escalera de ladrillos de sílice");
+        addBlock(RegBlocks.CHERT_BRICKS_STAIRS, "Escalera de ladrillos de sílice");
         addBlock(RegBlocks.CHERT_BRICKS_SLAB, "Baldosa de ladrillos de sílice");
 
         addBlock(RegBlocks.RHYOLITE_WALL, "Muro de riolita");
-        addBlock(RegBlocks.RHYOLITE_STAIR, "Escalera de riolita");
+        addBlock(RegBlocks.RHYOLITE_STAIRS, "Escalera de riolita");
         addBlock(RegBlocks.RHYOLITE_SLAB, "Baldosa de riolita");
         addBlock(RegBlocks.POLISHED_RHYOLITE_WALL, "Baldosa de riolita pulida");
-        addBlock(RegBlocks.POLISHED_RHYOLITE_STAIR, "Escalera de riolita pulida");
+        addBlock(RegBlocks.POLISHED_RHYOLITE_STAIRS, "Escalera de riolita pulida");
         addBlock(RegBlocks.POLISHED_RHYOLITE_SLAB, "Baldosa de riolita pulida");
         addBlock(RegBlocks.RHYOLITE_BRICKS_WALL, "Muro de ladrillos de riolita");
-        addBlock(RegBlocks.RHYOLITE_BRICKS_STAIR, "Escalera de ladrillos de riolita");
+        addBlock(RegBlocks.RHYOLITE_BRICKS_STAIRS, "Escalera de ladrillos de riolita");
         addBlock(RegBlocks.RHYOLITE_BRICKS_SLAB, "Baldosa de ladrillos de riolita");
         
         addBlock(RegBlocks.POLISHED_LIVINGSTONE_WALL, "Muro de piedra viva pulida");
-        addBlock(RegBlocks.POLISHED_LIVINGSTONE_STAIR, "Escalera de piedra viva pulida");
+        addBlock(RegBlocks.POLISHED_LIVINGSTONE_STAIRS, "Escalera de piedra viva pulida");
         addBlock(RegBlocks.POLISHED_LIVINGSTONE_SLAB, "Baldosa de piedra viva pulida");
         addBlock(RegBlocks.LIVINGSTONE_BRICKS_WALL, "Muro de ladrillos de piedra viva");
-        addBlock(RegBlocks.LIVINGSTONE_BRICKS_STAIR, "Escalera de ladrillos de piedra viva");
+        addBlock(RegBlocks.LIVINGSTONE_BRICKS_STAIRS, "Escalera de ladrillos de piedra viva");
         addBlock(RegBlocks.LIVINGSTONE_BRICKS_SLAB, "Baldosa de ladrillos de piedra viva");
 
         addBlock(RegBlocks.CUT_STEEL_SLAB, "Baldosa de acero cortado");
-        addBlock(RegBlocks.CUT_STEEL_STAIR, "Escalera de acero cortado");
+        addBlock(RegBlocks.CUT_STEEL_STAIRS, "Escalera de acero cortado");
 
         addBlock(RegBlocks.CUT_TUNGSTEN_SLAB, "Baldosa de tungsteno cortado");
-        addBlock(RegBlocks.CUT_TUNGSTEN_STAIR, "Escalera de tungsteno cortado");
+        addBlock(RegBlocks.CUT_TUNGSTEN_STAIRS, "Escalera de tungsteno cortado");
 
         addBlock(RegBlocks.TUNGSTEN_BRICKS_SLAB, "Baldosa de ladrillos de tungsteno");
-        addBlock(RegBlocks.TUNGSTEN_BRICKS_STAIR, "Escalera de ladrillos de tungsteno");
+        addBlock(RegBlocks.TUNGSTEN_BRICKS_STAIRS, "Escalera de ladrillos de tungsteno");
         
         addBlock(RegBlocks.POLISHED_TUNGSTEN_SLAB, "Baldosa de tungsteno pulido");
-        addBlock(RegBlocks.POLISHED_TUNGSTEN_STAIR, "Escalera de tungsteno pulido");
+        addBlock(RegBlocks.POLISHED_TUNGSTEN_STAIRS, "Escalera de tungsteno pulido");
 
         addBlock(RegBlocks.AMETHYST_BRICKS_WALL, "Muro de ladrillos de amatista");
-        addBlock(RegBlocks.AMETHYST_BRICKS_STAIR, "Escalera de ladrillos de amatista");
+        addBlock(RegBlocks.AMETHYST_BRICKS_STAIRS, "Escalera de ladrillos de amatista");
         addBlock(RegBlocks.AMETHYST_BRICKS_SLAB, "Baldosa de ladrillos de amatista");
         addBlock(RegBlocks.POLISHED_AMETHYST_WALL, "Muro de amatista pulida");
-        addBlock(RegBlocks.POLISHED_AMETHYST_STAIR, "Escalera de amatista pulida");
+        addBlock(RegBlocks.POLISHED_AMETHYST_STAIRS, "Escalera de amatista pulida");
         addBlock(RegBlocks.POLISHED_AMETHYST_SLAB, "Baldosa de amatista pulida");
 
         addBlock(RegBlocks.CELESTITE_BRICKS_WALL, "Muro de ladrillos de celestina");
-        addBlock(RegBlocks.CELESTITE_BRICKS_STAIR, "Escalera de ladrillos de celestina");
+        addBlock(RegBlocks.CELESTITE_BRICKS_STAIRS, "Escalera de ladrillos de celestina");
         addBlock(RegBlocks.CELESTITE_BRICKS_SLAB, "Baldosa de ladrillos de celestina");
         addBlock(RegBlocks.POLISHED_CELESTITE_WALL, "Muro de celestina pulida");
-        addBlock(RegBlocks.POLISHED_CELESTITE_STAIR, "Escalera de celestina pulida");
+        addBlock(RegBlocks.POLISHED_CELESTITE_STAIRS, "Escalera de celestina pulida");
         addBlock(RegBlocks.POLISHED_CELESTITE_SLAB, "Baldosa de celestina pulida");
 
         addBlock(RegBlocks.POLISHED_AMETHYST, "Amatista pulida");
@@ -718,14 +718,14 @@ public class GENLangESAR extends LangProvider {
 
         addBlock(RegBlocks.RDX, "RDX");
 
-        addItem(SBRegistry.AETHERSTEEL_SPEAR, "Lanza de acero etéreo");
-        addItem(SBRegistry.TIN_SPEAR, "Lanza de estaño");
-        addItem(SBRegistry.VERDITE_SPEAR, "Lanza de verdita");
-        addItem(SBRegistry.PLATINUM_SPEAR, "Lanza de platino");
-        addItem(SBRegistry.LIVINGSTONE_SPEAR, "Lanza de piedra viva");
-        addItem(SBRegistry.MOONSTONE_SPEAR, "Lanza de gema lunar");
-        addItem(SBRegistry.CASSITERITE_SPEAR, "Lanza de casiterita");
-        addItem(SBRegistry.TUNGSTEN_SPEAR, "Lanza de tungsteno");
+        addItem(BackportRegistry.AETHERSTEEL_SPEAR, "Lanza de acero etéreo");
+        addItem(BackportRegistry.TIN_SPEAR, "Lanza de estaño");
+        addItem(BackportRegistry.VERDITE_SPEAR, "Lanza de verdita");
+        addItem(BackportRegistry.PLATINUM_SPEAR, "Lanza de platino");
+        addItem(BackportRegistry.LIVINGSTONE_SPEAR, "Lanza de piedra viva");
+        addItem(BackportRegistry.MOONSTONE_SPEAR, "Lanza de gema lunar");
+        addItem(BackportRegistry.CASSITERITE_SPEAR, "Lanza de casiterita");
+        addItem(BackportRegistry.TUNGSTEN_SPEAR, "Lanza de tungsteno");
 
 //        addItem(RegItemsAE.TIN_ARROW, "Flecha revestida en estaño");
 //        addItem(RegItemsAE.PLATINUM_ARROW, "Flecha revestida en platino");

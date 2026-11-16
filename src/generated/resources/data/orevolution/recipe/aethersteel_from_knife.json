@@ -4,7 +4,7 @@
     "item": "orevolution:aethersteel_ingot"
   },
   "base": {
-    "item": "farmersdelight:netherite_knife"
+    "item": "minecraft:netherite_spear"
   },
   "result": {
     "count": 1,

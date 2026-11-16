@@ -6,6 +6,7 @@ import galena.oreganized.electrum.index.ElectrumAttributes;
 import galena.oreganized.electrum.index.ElectrumItems;
 import net.bexla.orevolution.Orevolution;
 import net.bexla.orevolution.OrevolutionConfig;
+import net.bexla.orevolution.content.data.ModList;
 import net.bexla.orevolution.content.data.OrevolutionTiers;
 import net.bexla.orevolution.content.types.menu.SteelAnvilScreen;
 import net.bexla.orevolution.init.RegDataComponents;
@@ -32,7 +33,6 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.event.AnvilUpdateEvent;
@@ -129,7 +129,6 @@ public class MiscSubscriber {
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onItemAttributes(ItemAttributeModifierEvent event) {
-        if(!ModList.get().isLoaded("oreganized")) return;
 
         if(!OrevolutionConfig.MODCOMPAT.kineticDamage.get()) {
             event.removeIf(entry -> {
@@ -160,10 +159,16 @@ public class MiscSubscriber {
             });
         }
 
-        if(!OrevolutionConfig.MODCOMPAT.invincibilityPerArmorPiece.get()) {
+        if(ModList.OARGENTUM.isLoaded() && !OrevolutionConfig.MODCOMPAT.invincibilityPerArmorPiece.get()) {
             event.removeIf(entry -> {
-                for(DeferredItem<ArmorItem> silver : ArgentumItems.silverArmor().toList()){
-                    if(event.getItemStack().getItem() == silver.get()) {
+                List<DeferredItem<ArmorItem>> armor = List.of(
+                        ArgentumItems.SILVER_BOOTS,
+                        ArgentumItems.SILVER_LEGGINGS,
+                        ArgentumItems.SILVER_CHESTPLATE,
+                        ArgentumItems.SILVER_HELMET
+                );
+                for (DeferredItem<ArmorItem> silver : armor) {
+                    if (event.getItemStack().getItem() == silver.get()) {
                         return entry.attribute().equals(ArgentumAttributes.INVINCIBILITY_FRAMES);
                     }
                 }

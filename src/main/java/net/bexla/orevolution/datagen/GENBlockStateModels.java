@@ -119,7 +119,7 @@ public class GENBlockStateModels extends BlockStateModelProvider {
         blockSet(
                 RegBlocks.CUT_STEEL_BLOCK,
                 RegBlocks.CUT_STEEL_SLAB,
-                RegBlocks.CUT_STEEL_STAIR,
+                RegBlocks.CUT_STEEL_STAIRS,
                 null,
                 "decorative"
         );
@@ -133,21 +133,21 @@ public class GENBlockStateModels extends BlockStateModelProvider {
         blockSet(
                 RegBlocks.LIVINGSTONE_BLOCK,
                 RegBlocks.LIVINGSTONE_SLAB,
-                RegBlocks.LIVINGSTONE_STAIR,
+                RegBlocks.LIVINGSTONE_STAIRS,
                 RegBlocks.LIVINGSTONE_WALL,
                 "storage"
         );
         blockSet(
                 RegBlocks.POLISHED_LIVINGSTONE,
                 RegBlocks.POLISHED_LIVINGSTONE_SLAB,
-                RegBlocks.POLISHED_LIVINGSTONE_STAIR,
+                RegBlocks.POLISHED_LIVINGSTONE_STAIRS,
                 RegBlocks.POLISHED_LIVINGSTONE_WALL,
                 "decorative"
         );
         blockSet(
                 RegBlocks.LIVINGSTONE_BRICKS,
                 RegBlocks.LIVINGSTONE_BRICKS_SLAB,
-                RegBlocks.LIVINGSTONE_BRICKS_STAIR,
+                RegBlocks.LIVINGSTONE_BRICKS_STAIRS,
                 RegBlocks.LIVINGSTONE_BRICKS_WALL,
                 "decorative"
         );
@@ -165,7 +165,7 @@ public class GENBlockStateModels extends BlockStateModelProvider {
         blockSet(
                 RegBlocks.TUNGSTEN_BRICKS,
                 RegBlocks.TUNGSTEN_BRICKS_SLAB,
-                RegBlocks.TUNGSTEN_BRICKS_STAIR,
+                RegBlocks.TUNGSTEN_BRICKS_STAIRS,
                 null,
                 "decorative"
         );
@@ -174,7 +174,7 @@ public class GENBlockStateModels extends BlockStateModelProvider {
         blockSet(
                 RegBlocks.POLISHED_TUNGSTEN,
                 RegBlocks.POLISHED_TUNGSTEN_SLAB,
-                RegBlocks.POLISHED_TUNGSTEN_STAIR,
+                RegBlocks.POLISHED_TUNGSTEN_STAIRS,
                 null,
                 "decorative"
         );
@@ -183,7 +183,7 @@ public class GENBlockStateModels extends BlockStateModelProvider {
         blockSet(
                 RegBlocks.CUT_TUNGSTEN_BLOCK,
                 RegBlocks.CUT_TUNGSTEN_SLAB,
-                RegBlocks.CUT_TUNGSTEN_STAIR,
+                RegBlocks.CUT_TUNGSTEN_STAIRS,
                 null,
                 "decorative"
         );
@@ -216,21 +216,21 @@ public class GENBlockStateModels extends BlockStateModelProvider {
         blockSet(
                 RegBlocks.AETHERROCK,
                 RegBlocks.AETHERROCK_SLAB,
-                RegBlocks.AETHERROCK_STAIR,
+                RegBlocks.AETHERROCK_STAIRS,
                 RegBlocks.AETHERROCK_WALL,
                 "decorative"
         );
         blockSet(
                 RegBlocks.POLISHED_AETHERROCK,
                 RegBlocks.POLISHED_AETHERROCK_SLAB,
-                RegBlocks.POLISHED_AETHERROCK_STAIR,
+                RegBlocks.POLISHED_AETHERROCK_STAIRS,
                 RegBlocks.POLISHED_AETHERROCK_WALL,
                 "decorative"
         );
         blockSet(
                 RegBlocks.AETHERROCK_BRICKS,
                 RegBlocks.AETHERROCK_BRICKS_SLAB,
-                RegBlocks.AETHERROCK_BRICKS_STAIR,
+                RegBlocks.AETHERROCK_BRICKS_STAIRS,
                 RegBlocks.AETHERROCK_BRICKS_WALL,
                 "decorative"
         );
@@ -243,21 +243,21 @@ public class GENBlockStateModels extends BlockStateModelProvider {
         blockSet(
                 RegBlocks.RHYOLITE,
                 RegBlocks.RHYOLITE_SLAB,
-                RegBlocks.RHYOLITE_STAIR,
+                RegBlocks.RHYOLITE_STAIRS,
                 RegBlocks.RHYOLITE_WALL,
                 "decorative"
         );
         blockSet(
                 RegBlocks.POLISHED_RHYOLITE,
                 RegBlocks.POLISHED_RHYOLITE_SLAB,
-                RegBlocks.POLISHED_RHYOLITE_STAIR,
+                RegBlocks.POLISHED_RHYOLITE_STAIRS,
                 RegBlocks.POLISHED_RHYOLITE_WALL,
                 "decorative"
         );
         blockSet(
                 RegBlocks.RHYOLITE_BRICKS,
                 RegBlocks.RHYOLITE_BRICKS_SLAB,
-                RegBlocks.RHYOLITE_BRICKS_STAIR,
+                RegBlocks.RHYOLITE_BRICKS_STAIRS,
                 RegBlocks.RHYOLITE_BRICKS_WALL,
                 "decorative"
         );
@@ -273,14 +273,14 @@ public class GENBlockStateModels extends BlockStateModelProvider {
         blockSet(
                 RegBlocks.POLISHED_CELESTITE,
                 RegBlocks.POLISHED_CELESTITE_SLAB,
-                RegBlocks.POLISHED_CELESTITE_STAIR,
+                RegBlocks.POLISHED_CELESTITE_STAIRS,
                 RegBlocks.POLISHED_CELESTITE_WALL,
                 "decorative"
         );
         blockSet(
                 RegBlocks.CELESTITE_BRICKS,
                 RegBlocks.CELESTITE_BRICKS_SLAB,
-                RegBlocks.CELESTITE_BRICKS_STAIR,
+                RegBlocks.CELESTITE_BRICKS_STAIRS,
                 RegBlocks.CELESTITE_BRICKS_WALL,
                 "decorative"
         );
@@ -292,21 +292,21 @@ public class GENBlockStateModels extends BlockStateModelProvider {
         blockSet(
                 RegBlocks.CHERT,
                 RegBlocks.CHERT_SLAB,
-                RegBlocks.CHERT_STAIR,
+                RegBlocks.CHERT_STAIRS,
                 RegBlocks.CHERT_WALL,
                 "decorative"
         );
         blockSet(
                 RegBlocks.POLISHED_CHERT,
                 RegBlocks.POLISHED_CHERT_SLAB,
-                RegBlocks.POLISHED_CHERT_STAIR,
+                RegBlocks.POLISHED_CHERT_STAIRS,
                 RegBlocks.POLISHED_CHERT_WALL,
                 "decorative"
         );
         blockSet(
                 RegBlocks.CHERT_BRICKS,
                 RegBlocks.CHERT_BRICKS_SLAB,
-                RegBlocks.CHERT_BRICKS_STAIR,
+                RegBlocks.CHERT_BRICKS_STAIRS,
                 RegBlocks.CHERT_BRICKS_WALL,
                 "decorative"
         );
@@ -329,14 +329,14 @@ public class GENBlockStateModels extends BlockStateModelProvider {
         blockSet(
                 RegBlocks.POLISHED_AMETHYST,
                 RegBlocks.POLISHED_AMETHYST_SLAB,
-                RegBlocks.POLISHED_AMETHYST_STAIR,
+                RegBlocks.POLISHED_AMETHYST_STAIRS,
                 RegBlocks.POLISHED_AMETHYST_WALL,
                 "decorative"
         );
         blockSet(
                 RegBlocks.AMETHYST_BRICKS,
                 RegBlocks.AMETHYST_BRICKS_SLAB,
-                RegBlocks.AMETHYST_BRICKS_STAIR,
+                RegBlocks.AMETHYST_BRICKS_STAIRS,
                 RegBlocks.AMETHYST_BRICKS_WALL,
                 "decorative"
         );

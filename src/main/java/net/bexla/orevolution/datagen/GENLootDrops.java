@@ -133,17 +133,17 @@ public class GENLootDrops extends LootTableProvider {
             this.add(RegBlocks.SMALL_CELESTITE_BUD.get(), createSilkTouchOnlyTable(RegBlocks.SMALL_CELESTITE_BUD.get()));
             this.add(RegBlocks.BUDDING_CELESTITE.get(), noDrop());
 
-            dropSelf(RegBlocks.AETHERROCK_STAIR.get());
+            dropSelf(RegBlocks.AETHERROCK_STAIRS.get());
             dropSelf(RegBlocks.AETHERROCK_WALL.get());
             slab(RegBlocks.AETHERROCK_SLAB);
-            dropSelf(RegBlocks.POLISHED_AETHERROCK_STAIR.get());
+            dropSelf(RegBlocks.POLISHED_AETHERROCK_STAIRS.get());
             dropSelf(RegBlocks.POLISHED_AETHERROCK_WALL.get());
             slab(RegBlocks.POLISHED_AETHERROCK_SLAB);
-            dropSelf(RegBlocks.AETHERROCK_BRICKS_STAIR.get());
+            dropSelf(RegBlocks.AETHERROCK_BRICKS_STAIRS.get());
             dropSelf(RegBlocks.AETHERROCK_BRICKS_WALL.get());
             slab(RegBlocks.AETHERROCK_BRICKS_SLAB);
 
-//            dropSelf(RegBlocks.CUT_NICKEL_STAIR.get());
+//            dropSelf(RegBlocks.CUT_NICKEL_STAIRS.get());
 //            dropSelf(RegBlocks.CUT_NICKEL_WALL.get());
 //            slab(RegBlocks.CUT_NICKEL_SLAB);
 //            dropSelf(RegBlocks.NICKEL_BARS.get());
@@ -153,64 +153,64 @@ public class GENLootDrops extends LootTableProvider {
 //            dropSelf(RegBlocks.NICKEL_BULB.get());
 //            dropSelf(RegBlocks.CUT_NICKEL.get());
 
-            dropSelf(RegBlocks.AETHERROCK_STAIR.get());
+            dropSelf(RegBlocks.AETHERROCK_STAIRS.get());
             dropSelf(RegBlocks.AETHERROCK_WALL.get());
             slab(RegBlocks.AETHERROCK_SLAB);
 
-            dropSelf(RegBlocks.CHERT_STAIR.get());
+            dropSelf(RegBlocks.CHERT_STAIRS.get());
             dropSelf(RegBlocks.CHERT_WALL.get());
             slab(RegBlocks.CHERT_SLAB);
-            dropSelf(RegBlocks.POLISHED_CHERT_STAIR.get());
+            dropSelf(RegBlocks.POLISHED_CHERT_STAIRS.get());
             dropSelf(RegBlocks.POLISHED_CHERT_WALL.get());
             slab(RegBlocks.POLISHED_CHERT_SLAB);
-            dropSelf(RegBlocks.CHERT_BRICKS_STAIR.get());
+            dropSelf(RegBlocks.CHERT_BRICKS_STAIRS.get());
             dropSelf(RegBlocks.CHERT_BRICKS_WALL.get());
             slab(RegBlocks.CHERT_BRICKS_SLAB);
 
-            dropSelf(RegBlocks.RHYOLITE_STAIR.get());
+            dropSelf(RegBlocks.RHYOLITE_STAIRS.get());
             dropSelf(RegBlocks.RHYOLITE_WALL.get());
             slab(RegBlocks.RHYOLITE_SLAB);
-            dropSelf(RegBlocks.POLISHED_RHYOLITE_STAIR.get());
+            dropSelf(RegBlocks.POLISHED_RHYOLITE_STAIRS.get());
             dropSelf(RegBlocks.POLISHED_RHYOLITE_WALL.get());
             slab(RegBlocks.POLISHED_RHYOLITE_SLAB);
-            dropSelf(RegBlocks.RHYOLITE_BRICKS_STAIR.get());
+            dropSelf(RegBlocks.RHYOLITE_BRICKS_STAIRS.get());
             dropSelf(RegBlocks.RHYOLITE_BRICKS_WALL.get());
             slab(RegBlocks.RHYOLITE_BRICKS_SLAB);
 
-            dropSelf(RegBlocks.LIVINGSTONE_STAIR.get());
+            dropSelf(RegBlocks.LIVINGSTONE_STAIRS.get());
             dropSelf(RegBlocks.LIVINGSTONE_WALL.get());
             slab(RegBlocks.LIVINGSTONE_SLAB);
-            dropSelf(RegBlocks.POLISHED_LIVINGSTONE_STAIR.get());
+            dropSelf(RegBlocks.POLISHED_LIVINGSTONE_STAIRS.get());
             dropSelf(RegBlocks.POLISHED_LIVINGSTONE_WALL.get());
             slab(RegBlocks.POLISHED_LIVINGSTONE_SLAB);
-            dropSelf(RegBlocks.LIVINGSTONE_BRICKS_STAIR.get());
+            dropSelf(RegBlocks.LIVINGSTONE_BRICKS_STAIRS.get());
             dropSelf(RegBlocks.LIVINGSTONE_BRICKS_WALL.get());
             slab(RegBlocks.LIVINGSTONE_BRICKS_SLAB);
 
-            dropSelf(RegBlocks.POLISHED_CELESTITE_STAIR.get());
+            dropSelf(RegBlocks.POLISHED_CELESTITE_STAIRS.get());
             dropSelf(RegBlocks.POLISHED_CELESTITE_WALL.get());
             slab(RegBlocks.POLISHED_CELESTITE_SLAB);
-            dropSelf(RegBlocks.CELESTITE_BRICKS_STAIR.get());
+            dropSelf(RegBlocks.CELESTITE_BRICKS_STAIRS.get());
             dropSelf(RegBlocks.CELESTITE_BRICKS_WALL.get());
             slab(RegBlocks.CELESTITE_BRICKS_SLAB);
 
-            dropSelf(RegBlocks.POLISHED_AMETHYST_STAIR.get());
+            dropSelf(RegBlocks.POLISHED_AMETHYST_STAIRS.get());
             dropSelf(RegBlocks.POLISHED_AMETHYST_WALL.get());
             slab(RegBlocks.POLISHED_AMETHYST_SLAB);
-            dropSelf(RegBlocks.AMETHYST_BRICKS_STAIR.get());
+            dropSelf(RegBlocks.AMETHYST_BRICKS_STAIRS.get());
             dropSelf(RegBlocks.AMETHYST_BRICKS_WALL.get());
             slab(RegBlocks.AMETHYST_BRICKS_SLAB);
 
-            dropSelf(RegBlocks.CUT_STEEL_STAIR.get());
+            dropSelf(RegBlocks.CUT_STEEL_STAIRS.get());
             slab(RegBlocks.CUT_STEEL_SLAB);
 
-            dropSelf(RegBlocks.TUNGSTEN_BRICKS_STAIR.get());
+            dropSelf(RegBlocks.TUNGSTEN_BRICKS_STAIRS.get());
             slab(RegBlocks.TUNGSTEN_BRICKS_SLAB);
 
-            dropSelf(RegBlocks.POLISHED_TUNGSTEN_STAIR.get());
+            dropSelf(RegBlocks.POLISHED_TUNGSTEN_STAIRS.get());
             slab(RegBlocks.POLISHED_TUNGSTEN_SLAB);
 
-            dropSelf(RegBlocks.CUT_TUNGSTEN_STAIR.get());
+            dropSelf(RegBlocks.CUT_TUNGSTEN_STAIRS.get());
             slab(RegBlocks.CUT_TUNGSTEN_SLAB);
 
             dropSelf(RegBlocks.MOONSTONE.get());

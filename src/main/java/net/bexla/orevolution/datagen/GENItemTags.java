@@ -110,19 +110,14 @@ public class GENItemTags extends BlueprintItemTagsProvider {
                 RegItems.AETHERSTEEL_HOE.get()
         );
 
-        tag(OrevolutionTags.Items.TOOL_POWERS)
-                .addTags(
-                        ItemTags.AXES,
-                        ItemTags.PICKAXES,
-                        ItemTags.SHOVELS,
-                        ItemTags.HOES
-                )
-                .addOptionalTag(ResourceLocation.fromNamespaceAndPath("farmersdelight", "tools/knives"))
-                .addOptionalTag(ResourceLocation.fromNamespaceAndPath("c", "tools/knives"));
         tag(OrevolutionTags.Items.WEAPON_POWERS)
                 .addTags(
-                        ItemTags.SWORDS
+                        ItemTags.SWORD_ENCHANTABLE
                 ).addOptionalTag(ResourceLocation.withDefaultNamespace("spears"));
+        tag(OrevolutionTags.Items.TOOL_POWERS)
+                .addTags(
+                        Tags.Items.TOOLS
+                ).remove(OrevolutionTags.Items.WEAPON_POWERS);
 
         tag(Tags.Items.SEEDS)
                 .add(

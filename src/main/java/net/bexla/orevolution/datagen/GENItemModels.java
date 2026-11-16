@@ -5,7 +5,7 @@ import net.bexla.orevolution.content.types.providers.ItemModelProvider;
 import net.bexla.orevolution.init.RegBlocks;
 import net.bexla.orevolution.init.RegItems;
 import net.bexla.orevolution.init.modcompat.FDRegistry;
-import net.bexla.orevolution.init.modcompat.SBRegistry;
+import net.bexla.orevolution.init.modcompat.BackportRegistry;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.ItemLike;
@@ -54,14 +54,14 @@ public class GENItemModels extends ItemModelProvider {
 //        compat(ModCompat.archery(), RegItemsAE.AETHERSTEEL_ARROW);
 //        bowItem(RegItemsAE.AETHERSTEEL_BOW);
 
-        spearItem(SBRegistry.TIN_SPEAR);
-        spearItem(SBRegistry.CASSITERITE_SPEAR);
-        spearItem(SBRegistry.TUNGSTEN_SPEAR);
-        spearItem(SBRegistry.PLATINUM_SPEAR);
-        spearItem(SBRegistry.MOONSTONE_SPEAR);
-        spearItem(SBRegistry.AETHERSTEEL_SPEAR);
-        spearItem(SBRegistry.LIVINGSTONE_SPEAR);
-        spearItem(SBRegistry.VERDITE_SPEAR);
+        spearItem(BackportRegistry.TIN_SPEAR);
+        spearItem(BackportRegistry.CASSITERITE_SPEAR);
+        spearItem(BackportRegistry.TUNGSTEN_SPEAR);
+        spearItem(BackportRegistry.PLATINUM_SPEAR);
+        spearItem(BackportRegistry.MOONSTONE_SPEAR);
+        spearItem(BackportRegistry.AETHERSTEEL_SPEAR);
+        spearItem(BackportRegistry.LIVINGSTONE_SPEAR);
+        spearItem(BackportRegistry.VERDITE_SPEAR);
 
         String fd = "farmersdelight";
 
@@ -269,7 +269,7 @@ public class GENItemModels extends ItemModelProvider {
         block(RegBlocks.CUT_STEEL_BLOCK);
         block(RegBlocks.STEEL_PILLAR);
         block(RegBlocks.CUT_STEEL_SLAB);
-        block(RegBlocks.CUT_STEEL_STAIR);
+        block(RegBlocks.CUT_STEEL_STAIRS);
         block(RegBlocks.STEEL_GRATE);
         trapdoorItem(RegBlocks.STEEL_TRAPDOOR);
 
@@ -291,15 +291,15 @@ public class GENItemModels extends ItemModelProvider {
         block(RegBlocks.TUNGSTEN_BLOCK);
         block(RegBlocks.POLISHED_TUNGSTEN);
         block(RegBlocks.POLISHED_TUNGSTEN_SLAB);
-        block(RegBlocks.POLISHED_TUNGSTEN_STAIR);
+        block(RegBlocks.POLISHED_TUNGSTEN_STAIRS);
         block(RegBlocks.CUT_TUNGSTEN_BLOCK);
         block(RegBlocks.CUT_TUNGSTEN_SLAB);
-        block(RegBlocks.CUT_TUNGSTEN_STAIR);
+        block(RegBlocks.CUT_TUNGSTEN_STAIRS);
         block(RegBlocks.CHISELED_TUNGSTEN_BRICKS);
         block(RegBlocks.CHISELED_TUNGSTEN_BLOCK);
         block(RegBlocks.TUNGSTEN_BRICKS);
         block(RegBlocks.TUNGSTEN_BRICKS_SLAB);
-        block(RegBlocks.TUNGSTEN_BRICKS_STAIR);
+        block(RegBlocks.TUNGSTEN_BRICKS_STAIRS);
 
         block(RegBlocks.DECAYING_TUNGSTEN_BLOCK);
         block(RegBlocks.POLISHED_DECAYING_TUNGSTEN);
@@ -338,13 +338,13 @@ public class GENItemModels extends ItemModelProvider {
         block(RegBlocks.CRACKED_AETHERROCK_BRICKS);
         wall(RegBlocks.AETHERROCK_WALL, RegBlocks.AETHERROCK);
         block(RegBlocks.AETHERROCK_SLAB);
-        block(RegBlocks.AETHERROCK_STAIR);
+        block(RegBlocks.AETHERROCK_STAIRS);
         wall(RegBlocks.POLISHED_AETHERROCK_WALL, RegBlocks.POLISHED_AETHERROCK);
         block(RegBlocks.POLISHED_AETHERROCK_SLAB);
-        block(RegBlocks.POLISHED_AETHERROCK_STAIR);
+        block(RegBlocks.POLISHED_AETHERROCK_STAIRS);
         wall(RegBlocks.AETHERROCK_BRICKS_WALL, RegBlocks.AETHERROCK_BRICKS);
         block(RegBlocks.AETHERROCK_BRICKS_SLAB);
-        block(RegBlocks.AETHERROCK_BRICKS_STAIR);
+        block(RegBlocks.AETHERROCK_BRICKS_STAIRS);
 
         block(RegBlocks.CHERT);
         block(RegBlocks.CHERT_BRICKS);
@@ -352,23 +352,23 @@ public class GENItemModels extends ItemModelProvider {
         block(RegBlocks.CHERT_PILLAR);
         wall(RegBlocks.CHERT_WALL, RegBlocks.CHERT);
         block(RegBlocks.CHERT_SLAB);
-        block(RegBlocks.CHERT_STAIR);
+        block(RegBlocks.CHERT_STAIRS);
         wall(RegBlocks.POLISHED_CHERT_WALL, RegBlocks.POLISHED_CHERT);
         block(RegBlocks.POLISHED_CHERT_SLAB);
-        block(RegBlocks.POLISHED_CHERT_STAIR);
+        block(RegBlocks.POLISHED_CHERT_STAIRS);
         wall(RegBlocks.CHERT_BRICKS_WALL, RegBlocks.CHERT_BRICKS);
         block(RegBlocks.CHERT_BRICKS_SLAB);
-        block(RegBlocks.CHERT_BRICKS_STAIR);
+        block(RegBlocks.CHERT_BRICKS_STAIRS);
 
         wall(RegBlocks.RHYOLITE_WALL, RegBlocks.RHYOLITE);
         block(RegBlocks.RHYOLITE_SLAB);
-        block(RegBlocks.RHYOLITE_STAIR);
+        block(RegBlocks.RHYOLITE_STAIRS);
         wall(RegBlocks.POLISHED_RHYOLITE_WALL, RegBlocks.POLISHED_RHYOLITE);
         block(RegBlocks.POLISHED_RHYOLITE_SLAB);
-        block(RegBlocks.POLISHED_RHYOLITE_STAIR);
+        block(RegBlocks.POLISHED_RHYOLITE_STAIRS);
         wall(RegBlocks.RHYOLITE_BRICKS_WALL, RegBlocks.RHYOLITE_BRICKS);
         block(RegBlocks.RHYOLITE_BRICKS_SLAB);
-        block(RegBlocks.RHYOLITE_BRICKS_STAIR);
+        block(RegBlocks.RHYOLITE_BRICKS_STAIRS);
         block(RegBlocks.RHYOLITE_BRICKS);
         block(RegBlocks.RHYOLITE);
         block(RegBlocks.RHYOLITE_PILLAR);
@@ -387,31 +387,31 @@ public class GENItemModels extends ItemModelProvider {
         block(RegBlocks.CELESTITE_BRICKS);
         wall(RegBlocks.POLISHED_CELESTITE_WALL, RegBlocks.POLISHED_CELESTITE);
         block(RegBlocks.POLISHED_CELESTITE_SLAB);
-        block(RegBlocks.POLISHED_CELESTITE_STAIR);
+        block(RegBlocks.POLISHED_CELESTITE_STAIRS);
         wall(RegBlocks.CELESTITE_BRICKS_WALL, RegBlocks.CELESTITE_BRICKS);
         block(RegBlocks.CELESTITE_BRICKS_SLAB);
-        block(RegBlocks.CELESTITE_BRICKS_STAIR);
+        block(RegBlocks.CELESTITE_BRICKS_STAIRS);
 
         block(RegBlocks.POLISHED_AMETHYST);
         block(RegBlocks.AMETHYST_BRICKS);
         wall(RegBlocks.POLISHED_AMETHYST_WALL, RegBlocks.POLISHED_AMETHYST);
         block(RegBlocks.POLISHED_AMETHYST_SLAB);
-        block(RegBlocks.POLISHED_AMETHYST_STAIR);
+        block(RegBlocks.POLISHED_AMETHYST_STAIRS);
         wall(RegBlocks.AMETHYST_BRICKS_WALL, RegBlocks.AMETHYST_BRICKS);
         block(RegBlocks.AMETHYST_BRICKS_SLAB);
-        block(RegBlocks.AMETHYST_BRICKS_STAIR);
+        block(RegBlocks.AMETHYST_BRICKS_STAIRS);
 
         block(RegBlocks.LIVINGSTONE_BLOCK);
         block(RegBlocks.LIVINGSTONE_BRICKS);
         block(RegBlocks.POLISHED_LIVINGSTONE);
         wall(RegBlocks.LIVINGSTONE_WALL, RegBlocks.LIVINGSTONE_BLOCK);
         block(RegBlocks.LIVINGSTONE_SLAB);
-        block(RegBlocks.LIVINGSTONE_STAIR);
+        block(RegBlocks.LIVINGSTONE_STAIRS);
         wall(RegBlocks.POLISHED_LIVINGSTONE_WALL, RegBlocks.POLISHED_LIVINGSTONE);
         block(RegBlocks.POLISHED_LIVINGSTONE_SLAB);
-        block(RegBlocks.POLISHED_LIVINGSTONE_STAIR);
+        block(RegBlocks.POLISHED_LIVINGSTONE_STAIRS);
         wall(RegBlocks.LIVINGSTONE_BRICKS_WALL, RegBlocks.LIVINGSTONE_BRICKS);
         block(RegBlocks.LIVINGSTONE_BRICKS_SLAB);
-        block(RegBlocks.LIVINGSTONE_BRICKS_STAIR);
+        block(RegBlocks.LIVINGSTONE_BRICKS_STAIRS);
     }
 }
