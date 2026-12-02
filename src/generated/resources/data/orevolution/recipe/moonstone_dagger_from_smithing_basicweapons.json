@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": {
+    "item": "orevolution:moonstone"
+  },
+  "base": {
+    "item": "basicweapons:platinum_dagger"
+  },
+  "result": {
+    "count": 1,
+    "id": "basicweapons:moonstone_dagger"
+  },
+  "template": {
+    "item": "orevolution:basic_smithing_template"
+  }
+}

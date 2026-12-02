@@ -94,8 +94,6 @@ public class OrevolutionToolPowersSubscriber {
                     evt.isCriticalHit()
             ));
         }
-
-        OrevolutionUtils.displayDebug(player, "new crit: " + evt.getDamageMultiplier() + ", vanilla crit: " + evt.getVanillaMultiplier());
     }
 
     @SubscribeEvent

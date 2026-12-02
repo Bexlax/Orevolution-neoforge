@@ -71,8 +71,7 @@ public interface IConditional {
         return new IConditional() {
             @Override
             public boolean shouldActivate(ItemStack stack, BlockState state, Level level, LivingEntity player, LivingEntity target) {
-                if (target == null)
-                    return false;
+                if (target == null) return false;
 
                 float hp = target.getHealth() / target.getMaxHealth();
                 return lowerThanPercent ? hp <= percentage : hp >= percentage;
@@ -81,6 +80,24 @@ public interface IConditional {
             @Override
             public MutableComponent value() {
                 return Component.translatable("condition.orevolution.target_hp_percent."
+                        + (lowerThanPercent? "lower_than" : "higher_than"), (int)(percentage * 100) + "%");
+            }
+        };
+    }
+
+    static IConditional playerHPPercentage(float percentage, boolean lowerThanPercent) {
+        return new IConditional() {
+            @Override
+            public boolean shouldActivate(ItemStack stack, BlockState state, Level level, LivingEntity player, LivingEntity target) {
+                if(player == null) return false;
+
+                float hp = player.getHealth() / player.getMaxHealth();
+                return lowerThanPercent ? hp <= percentage : hp >= percentage;
+            }
+
+            @Override
+            public MutableComponent value() {
+                return Component.translatable("condition.orevolution.player_hp_percent."
                         + (lowerThanPercent? "lower_than" : "higher_than"), (int)(percentage * 100) + "%");
             }
         };

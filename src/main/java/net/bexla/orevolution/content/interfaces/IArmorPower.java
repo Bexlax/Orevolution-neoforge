@@ -71,6 +71,14 @@ public interface IArmorPower {
     default boolean onDeath(LivingEntity wearer, DamageSource source) {return false;}
 
     /**
+     * Called when the wearer is about to receive damage.
+     * @param wearer The entity being attacked.
+     * @param source The source of damage.
+     * @param amount Amount of damage received.
+     */
+    default float onIncodingDamage(LivingEntity wearer, DamageSource source, float amount) {return amount;}
+
+    /**
      * Called when the wearer equips the armor, useful for handling Attributes.
      * @param wearer The entity that equipped the armor.
      */

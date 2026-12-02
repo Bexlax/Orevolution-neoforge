@@ -214,17 +214,17 @@ public class RegItems {
     public static final DeferredItem<Item> TUNGSTEN_SHOVEL = registerShovel("tungsten", OrevolutionTiers.ToolTiers.TUNGSTEN, new Item.Properties().fireResistant());
     public static final DeferredItem<Item> TUNGSTEN_HOE = registerHoe("tungsten", OrevolutionTiers.ToolTiers.TUNGSTEN, new Item.Properties().fireResistant());
 
-    public static final DeferredItem<Item> AETHERSTEEL_HELMET = HELPER.createItem("aethersteel_helmet", () -> new ArmorItem(OrevolutionTiers.ArmorMaterials.AETHERSTEEL, ArmorItem.Type.HELMET, new Item.Properties().durability(ArmorItem.Type.HELMET.getDurability(42)).stacksTo(1)));
-    public static final DeferredItem<Item> AETHERSTEEL_CHESTPLATE = HELPER.createItem("aethersteel_chestplate", () -> new AethersteelChestplateItem(OrevolutionTiers.ArmorMaterials.AETHERSTEEL, ArmorItem.Type.CHESTPLATE, new Item.Properties().durability(ArmorItem.Type.CHESTPLATE.getDurability(42)).stacksTo(1)));
-    public static final DeferredItem<Item> AETHERSTEEL_LEGGINGS = HELPER.createItem("aethersteel_leggings", () -> new ArmorItem(OrevolutionTiers.ArmorMaterials.AETHERSTEEL, ArmorItem.Type.LEGGINGS, new Item.Properties().durability(ArmorItem.Type.LEGGINGS.getDurability(42)).stacksTo(1)));
-    public static final DeferredItem<Item> AETHERSTEEL_BOOTS = HELPER.createItem("aethersteel_boots", () -> new ArmorItem(OrevolutionTiers.ArmorMaterials.AETHERSTEEL, ArmorItem.Type.BOOTS, new Item.Properties().durability(ArmorItem.Type.BOOTS.getDurability(42)).stacksTo(1)));
+    public static final DeferredItem<Item> AETHERSTEEL_HELMET = HELPER.createItem("aethersteel_helmet", () -> new ArmorItem(OrevolutionTiers.ArmorMaterials.AETHERSTEEL, ArmorItem.Type.HELMET, new Item.Properties().durability(ArmorItem.Type.HELMET.getDurability(42)).stacksTo(1).fireResistant()));
+    public static final DeferredItem<Item> AETHERSTEEL_CHESTPLATE = HELPER.createItem("aethersteel_chestplate", () -> new AethersteelChestplateItem(OrevolutionTiers.ArmorMaterials.AETHERSTEEL, ArmorItem.Type.CHESTPLATE, new Item.Properties().durability(ArmorItem.Type.CHESTPLATE.getDurability(42)).stacksTo(1).fireResistant()));
+    public static final DeferredItem<Item> AETHERSTEEL_LEGGINGS = HELPER.createItem("aethersteel_leggings", () -> new ArmorItem(OrevolutionTiers.ArmorMaterials.AETHERSTEEL, ArmorItem.Type.LEGGINGS, new Item.Properties().durability(ArmorItem.Type.LEGGINGS.getDurability(42)).stacksTo(1).fireResistant()));
+    public static final DeferredItem<Item> AETHERSTEEL_BOOTS = HELPER.createItem("aethersteel_boots", () -> new ArmorItem(OrevolutionTiers.ArmorMaterials.AETHERSTEEL, ArmorItem.Type.BOOTS, new Item.Properties().durability(ArmorItem.Type.BOOTS.getDurability(42)).stacksTo(1).fireResistant()));
 
-    public static final DeferredItem<Item> AETHERSTEEL_SHIELD = HELPER.createItem("aethersteel_shield", () -> new ShieldItem(new Item.Properties().durability(841)));
-    public static final DeferredItem<Item> AETHERSTEEL_SWORD = registerSword("aethersteel", OrevolutionTiers.ToolTiers.AETHERSTEEL, new Item.Properties());
-    public static final DeferredItem<Item> AETHERSTEEL_PICKAXE = registerPickaxe("aethersteel", OrevolutionTiers.ToolTiers.AETHERSTEEL, new Item.Properties());
-    public static final DeferredItem<Item> AETHERSTEEL_AXE = registerAxe("aethersteel", OrevolutionTiers.ToolTiers.AETHERSTEEL, 5F, new Item.Properties());
-    public static final DeferredItem<Item> AETHERSTEEL_SHOVEL = registerShovel("aethersteel", OrevolutionTiers.ToolTiers.AETHERSTEEL, new Item.Properties());
-    public static final DeferredItem<Item> AETHERSTEEL_HOE = registerHoe("aethersteel", OrevolutionTiers.ToolTiers.AETHERSTEEL, new Item.Properties());
+    public static final DeferredItem<Item> AETHERSTEEL_SHIELD = HELPER.createItem("aethersteel_shield", () -> new ShieldItem(new Item.Properties().durability(841).fireResistant()));
+    public static final DeferredItem<Item> AETHERSTEEL_SWORD = registerSword("aethersteel", OrevolutionTiers.ToolTiers.AETHERSTEEL, new Item.Properties().fireResistant());
+    public static final DeferredItem<Item> AETHERSTEEL_PICKAXE = registerPickaxe("aethersteel", OrevolutionTiers.ToolTiers.AETHERSTEEL, new Item.Properties().fireResistant());
+    public static final DeferredItem<Item> AETHERSTEEL_AXE = registerAxe("aethersteel", OrevolutionTiers.ToolTiers.AETHERSTEEL, 5F, new Item.Properties().fireResistant());
+    public static final DeferredItem<Item> AETHERSTEEL_SHOVEL = registerShovel("aethersteel", OrevolutionTiers.ToolTiers.AETHERSTEEL, new Item.Properties().fireResistant());
+    public static final DeferredItem<Item> AETHERSTEEL_HOE = registerHoe("aethersteel", OrevolutionTiers.ToolTiers.AETHERSTEEL, new Item.Properties().fireResistant());
     
     public static final DeferredItem<Item> LIVINGSTONE_HELMET = HELPER.createItem("livingstone_helmet", () -> new ArmorItem(OrevolutionTiers.ArmorMaterials.LIVINGSTONE, ArmorItem.Type.HELMET, new Item.Properties().durability(ArmorItem.Type.HELMET.getDurability(13)).stacksTo(1)));
     public static final DeferredItem<Item> LIVINGSTONE_CHESTPLATE = HELPER.createItem("livingstone_chestplate", () -> new LivingstoneChestplateItem(OrevolutionTiers.ArmorMaterials.LIVINGSTONE, ArmorItem.Type.CHESTPLATE, new Item.Properties().durability(ArmorItem.Type.CHESTPLATE.getDurability(13)).stacksTo(1)));

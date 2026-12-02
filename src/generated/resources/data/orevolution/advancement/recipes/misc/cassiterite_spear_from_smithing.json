@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_cassiterite": {
+    "has_basic_template": {
       "conditions": {
         "items": [
           {
-            "items": "#c:ingots/cassiterite"
+            "items": "orevolution:basic_smithing_template"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_cassiterite"
+      "has_basic_template"
     ]
   ],
   "rewards": {

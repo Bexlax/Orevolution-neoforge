@@ -32,8 +32,8 @@ public class ToolCauseEffectOnHit extends ToolPowerMobEffects {
     public float onHitEntity(ItemStack stack, LivingEntity target, LivingEntity attacker, DamageSource source, float dmgAmount) {
         if(!getCondition(stack, null, attacker.level(), attacker, target)) return super.onHitEntity(stack, target, attacker, source, dmgAmount);
 
-        if(this.effectTarget != null) {
-            for(Holder<MobEffect> p : this.effectTarget) {
+        if(!this.effectsTarget.isEmpty()) {
+            for(Holder<MobEffect> p : this.effectsTarget) {
                 MobEffectInstance instance = new MobEffectInstance(p, this.duration, this.amplifier);
 
                 if(target.hasEffect(p)) {
@@ -53,8 +53,8 @@ public class ToolCauseEffectOnHit extends ToolPowerMobEffects {
             }
         }
 
-        if(this.effectAttacker != null) {
-            for(Holder<MobEffect> p : this.effectAttacker) {
+        if(!this.effectsAttacker.isEmpty()) {
+            for(Holder<MobEffect> p : this.effectsAttacker) {
                 MobEffectInstance instance = new MobEffectInstance(p, this.duration, this.amplifier);
 
                 if(attacker.hasEffect(p)) {

@@ -35,7 +35,7 @@ public class ToolGrantEffect extends ToolPowerMobEffects {
         if(onlyOnHand && !inHand) return;
 
         if (entity instanceof LivingEntity livingEntity && getCondition(stack, null, level, living, null)) {
-            for(Holder<MobEffect> p : this.effectAttacker) {
+            for(Holder<MobEffect> p : this.effectsAttacker) {
                 livingEntity.addEffect(new MobEffectInstance(p, 20, 0, false, false));
             }
         }

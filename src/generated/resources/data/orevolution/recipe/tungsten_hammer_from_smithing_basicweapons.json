@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": {
+    "tag": "c:ingots/tungsten"
+  },
+  "base": {
+    "item": "basicweapons:golden_hammer"
+  },
+  "result": {
+    "count": 1,
+    "id": "basicweapons:tungsten_hammer"
+  },
+  "template": {
+    "item": "orevolution:basic_smithing_template"
+  }
+}

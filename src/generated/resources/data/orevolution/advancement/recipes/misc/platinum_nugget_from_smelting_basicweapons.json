@@ -1,0 +1,87 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_platinum_club": {
+      "conditions": {
+        "items": [
+          {
+            "items": "basicweapons:platinum_club"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_platinum_dagger": {
+      "conditions": {
+        "items": [
+          {
+            "items": "basicweapons:platinum_dagger"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_platinum_glaive": {
+      "conditions": {
+        "items": [
+          {
+            "items": "basicweapons:platinum_glaive"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_platinum_hammer": {
+      "conditions": {
+        "items": [
+          {
+            "items": "basicweapons:platinum_hammer"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_platinum_quarterstaff": {
+      "conditions": {
+        "items": [
+          {
+            "items": "basicweapons:platinum_quarterstaff"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_platinum_spear": {
+      "conditions": {
+        "items": [
+          {
+            "items": "basicweapons:platinum_spear"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "orevolution:platinum_nugget_from_smelting_basicweapons"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_platinum_club",
+      "has_platinum_hammer",
+      "has_platinum_dagger",
+      "has_platinum_quarterstaff",
+      "has_platinum_spear",
+      "has_platinum_glaive"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "orevolution:platinum_nugget_from_smelting_basicweapons"
+    ]
+  }
+}

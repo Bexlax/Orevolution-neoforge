@@ -55,9 +55,7 @@ public final class TierModifiers {
     public static void registerDefaults(Tier tier, Holder<ArmorMaterial> material, Enum<?> groupID, Supplier<Integer> supplier, Supplier<? extends List<? extends String>> blocks, Supplier<? extends List<? extends String>> items) {
         registerGroupID(groupID, tier);
         if(material != null) registerGroupID(groupID, material);
-        registerDurability(tier, supplier);
-        registerRule(tier, IProgressRule.incorrectList(blocks));
-        registerAdditionalTieredItems(tier, items);
+        registerDefaults(tier, supplier, blocks, items);
     }
 
     public static void registerDefaults(Tier tier, Supplier<Integer> supplier, Supplier<? extends List<? extends String>> blocks, Supplier<? extends List<? extends String>> items) {

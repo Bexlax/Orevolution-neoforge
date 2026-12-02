@@ -1,23 +1,34 @@
 package net.bexla.orevolution.events;
 
+import com.teamabnormals.caverns_and_chasms.common.item.SanguineArmorItem;
+import com.teamabnormals.caverns_and_chasms.common.item.copper.CopperArmorItem;
+import com.teamabnormals.caverns_and_chasms.common.item.necromium.NecromiumArmorItem;
+import com.teamabnormals.caverns_and_chasms.core.registry.CCAttributes;
+import com.teamabnormals.caverns_and_chasms.core.registry.CCItems;
 import galena.oreganized.argentum.index.ArgentumAttributes;
 import galena.oreganized.argentum.index.ArgentumItems;
 import galena.oreganized.electrum.index.ElectrumAttributes;
 import galena.oreganized.electrum.index.ElectrumItems;
 import net.bexla.orevolution.Orevolution;
 import net.bexla.orevolution.OrevolutionConfig;
+import net.bexla.orevolution.content.data.Corrode;
 import net.bexla.orevolution.content.data.ModList;
 import net.bexla.orevolution.content.data.OrevolutionTiers;
 import net.bexla.orevolution.content.types.menu.SteelAnvilScreen;
+import net.bexla.orevolution.content.types.packets.AvoidDeathEffectPayload;
 import net.bexla.orevolution.init.RegDataComponents;
 import net.bexla.orevolution.init.RegItems;
 import net.bexla.orevolution.init.RegMenus;
+import net.bexla.orevolution.init.RegMobEffects;
+import net.minecraft.client.Minecraft;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Unit;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
@@ -31,21 +42,26 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.event.AnvilUpdateEvent;
 import net.neoforged.neoforge.event.ItemAttributeModifierEvent;
-import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
-import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
-import net.neoforged.neoforge.event.entity.living.LivingShieldBlockEvent;
+import net.neoforged.neoforge.event.entity.living.*;
 import net.neoforged.neoforge.event.entity.player.PlayerContainerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.datamaps.DataMapType;
+import net.neoforged.neoforge.registries.datamaps.RegisterDataMapTypesEvent;
 
 import java.util.Iterator;
 import java.util.List;
+
+import static net.bexla.orevolution.Orevolution.lc;
 
 @EventBusSubscriber(modid = Orevolution.MODID)
 public class MiscSubscriber {
@@ -130,33 +146,35 @@ public class MiscSubscriber {
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onItemAttributes(ItemAttributeModifierEvent event) {
 
-        if(!OrevolutionConfig.MODCOMPAT.kineticDamage.get()) {
-            event.removeIf(entry -> {
-                List<DeferredItem<Item>> tools = List.of(
-                        ElectrumItems.ELECTRUM_SWORD,
-                        ElectrumItems.ELECTRUM_PICKAXE,
-                        ElectrumItems.ELECTRUM_AXE,
-                        ElectrumItems.ELECTRUM_SHOVEL,
-                        ElectrumItems.ELECTRUM_HOE
-                );
-                for(DeferredItem<Item> electrum : tools){
-                    if(event.getItemStack().getItem() == electrum.get()) {
-                        return entry.attribute().equals(ElectrumAttributes.KINETIC_DAMAGE);
+        if(ModList.OELECTRUM.isLoaded()) {
+            if (!OrevolutionConfig.MODCOMPAT.kineticDamage.get()) {
+                event.removeIf(entry -> {
+                    List<DeferredItem<Item>> tools = List.of(
+                            ElectrumItems.ELECTRUM_SWORD,
+                            ElectrumItems.ELECTRUM_PICKAXE,
+                            ElectrumItems.ELECTRUM_AXE,
+                            ElectrumItems.ELECTRUM_SHOVEL,
+                            ElectrumItems.ELECTRUM_HOE
+                    );
+                    for (DeferredItem<Item> electrum : tools) {
+                        if (event.getItemStack().getItem() == electrum.get()) {
+                            return entry.attribute().equals(ElectrumAttributes.KINETIC_DAMAGE);
+                        }
                     }
-                }
-                return false;
-            });
-        }
+                    return false;
+                });
+            }
 
-        if(!OrevolutionConfig.MODCOMPAT.speedPerArmorPiece.get()) {
-            event.removeIf(entry -> {
-                for(DeferredItem<ArmorItem> electrum : ElectrumItems.electrumArmor().toList()){
-                    if(event.getItemStack().getItem() == electrum.get()) {
-                        return entry.attribute().equals(Attributes.MOVEMENT_SPEED);
+            if (!OrevolutionConfig.MODCOMPAT.speedPerArmorPiece.get()) {
+                event.removeIf(entry -> {
+                    for (DeferredItem<ArmorItem> electrum : ElectrumItems.electrumArmor().toList()) {
+                        if (event.getItemStack().getItem() == electrum.get()) {
+                            return entry.attribute().equals(Attributes.MOVEMENT_SPEED);
+                        }
                     }
-                }
-                return false;
-            });
+                    return false;
+                });
+            }
         }
 
         if(ModList.OARGENTUM.isLoaded() && !OrevolutionConfig.MODCOMPAT.invincibilityPerArmorPiece.get()) {
@@ -172,6 +190,91 @@ public class MiscSubscriber {
                         return entry.attribute().equals(ArgentumAttributes.INVINCIBILITY_FRAMES);
                     }
                 }
+                return false;
+            });
+        }
+
+        if(ModList.CAVERNSANDCHASMS.isLoaded()) {
+            event.removeIf(entry -> {
+                if(!OrevolutionConfig.MODCOMPAT.goldExperienceBoost.get()) {
+                    List<Item> gold = List.of(
+                            Items.GOLDEN_SWORD,
+                            Items.GOLDEN_PICKAXE,
+                            Items.GOLDEN_AXE,
+                            Items.GOLDEN_SHOVEL,
+                            Items.GOLDEN_HOE
+                    );
+                    for (Item item : gold) {
+                        if (event.getItemStack().getItem() == item) {
+                            return entry.attribute().equals(CCAttributes.EXPERIENCE_BOOST);
+                        }
+                    }
+                }
+
+                if(!OrevolutionConfig.MODCOMPAT.silverMagicDamage.get()) {
+                    List<DeferredItem<Item>> silver = List.of(
+                            CCItems.SILVER_SWORD,
+                            CCItems.SILVER_PICKAXE,
+                            CCItems.SILVER_AXE,
+                            CCItems.SILVER_SHOVEL,
+                            CCItems.SILVER_HOE
+                    );
+                    for (DeferredItem<Item> item : silver) {
+                        if (event.getItemStack().getItem() == item.get()) {
+                            return entry.attribute().equals(CCAttributes.MAGIC_DAMAGE);
+                        }
+                    }
+                }
+
+                if(!OrevolutionConfig.MODCOMPAT.silverMagicProtection.get()) {
+                    List<DeferredItem<Item>> silver = List.of(
+                            CCItems.SILVER_HELMET,
+                            CCItems.SILVER_CHESTPLATE,
+                            CCItems.SILVER_LEGGINGS,
+                            CCItems.SILVER_BOOTS
+                    );
+                    for (DeferredItem<Item> item : silver) {
+                        if (event.getItemStack().getItem() == item.get()) {
+                            return entry.attribute().equals(CCAttributes.MAGIC_PROTECTION);
+                        }
+                    }
+                }
+
+                if(!OrevolutionConfig.MODCOMPAT.necromiumSlowness.get()) {
+                    List<DeferredItem<Item>> necromium = List.of(
+                            CCItems.NECROMIUM_SWORD,
+                            CCItems.NECROMIUM_PICKAXE,
+                            CCItems.NECROMIUM_AXE,
+                            CCItems.NECROMIUM_SHOVEL,
+                            CCItems.NECROMIUM_HOE
+                    );
+                    for (DeferredItem<Item> item : necromium) {
+                        if (event.getItemStack().getItem() == item.get()) {
+                            return entry.attribute().equals(CCAttributes.SLOWNESS_INFLICTION);
+                        }
+                    }
+                }
+
+                if(event.getItemStack().getItem() instanceof CopperArmorItem && !OrevolutionConfig.MODCOMPAT.slownessPerArmorPiece.get()) {
+                    List<DeferredItem<Item>> copper = List.of(
+                            CCItems.COPPER_HELMET,
+                            CCItems.COPPER_CHESTPLATE,
+                            CCItems.COPPER_LEGGINGS,
+                            CCItems.COPPER_BOOTS
+                    );
+                    for (DeferredItem<Item> item : copper) {
+                        if (event.getItemStack().getItem() == item.get()) {
+                            return entry.attribute().equals(Attributes.MOVEMENT_SPEED);
+                        }
+                    }
+                }
+
+                if(event.getItemStack().getItem() instanceof SanguineArmorItem && !OrevolutionConfig.MODCOMPAT.lifestealPerArmorPiece.get())
+                    return entry.attribute().equals(CCAttributes.LIFESTEAL);
+
+                if(event.getItemStack().getItem() instanceof NecromiumArmorItem && !OrevolutionConfig.MODCOMPAT.slownessRetributionPerArmorPiece.get())
+                    return entry.attribute().equals(CCAttributes.SLOWNESS_RETRIBUTION);
+
                 return false;
             });
         }
@@ -275,14 +378,12 @@ public class MiscSubscriber {
     private static boolean hasFullAethersteelSet(Player player) {
         int armorPieces = 0;
 
-        // Main inventory
         for (ItemStack stack : player.getInventory().items) {
             if (isAethersteelArmor(stack)) {
                 armorPieces++;
             }
         }
 
-        // Armor slots
         for (ItemStack stack : player.getInventory().armor) {
             if (isAethersteelArmor(stack)) {
                 armorPieces++;
@@ -307,6 +408,65 @@ public class MiscSubscriber {
     public static void onAnvilUpdate(AnvilUpdateEvent event) {
         if(event.getRight().is(RegItems.TUNGSTEN_INGOT))
             event.setCost(event.getCost());
+    }
+
+    @SubscribeEvent
+    public static void onIncomingDamage(LivingIncomingDamageEvent event) {
+        if(event.getEntity().hasEffect(RegMobEffects.INVULNERABLE)) {
+            event.setAmount(0);
+            event.setCanceled(true);
+        }
+    }
+
+    public static final DataMapType<Block, Corrode> CORRODIBLES = DataMapType.builder(
+            lc("corrodibles"),
+            Registries.BLOCK,
+            Corrode.CODEC
+    ).build();
+
+    @SubscribeEvent
+    private static void registerDataMapTypes(RegisterDataMapTypesEvent event) {
+        event.register(CORRODIBLES);
+    }
+
+    @SubscribeEvent
+    public static void registerPayloadHandlers(RegisterPayloadHandlersEvent event) {
+        PayloadRegistrar registrar = event.registrar("1");
+
+        registrar.playToClient(
+                AvoidDeathEffectPayload.TYPE,
+                AvoidDeathEffectPayload.STREAM_CODEC,
+                (d, s) -> {
+                    Minecraft minecraft = Minecraft.getInstance();
+                    Level level = minecraft.level;
+                    if (level == null) return;
+
+                    Entity entity = level.getEntity(d.entityId());
+                    if (entity == null) return;
+
+                    level.playLocalSound(
+                            entity.getX(),
+                            entity.getY(),
+                            entity.getZ(),
+                            SoundEvents.ELDER_GUARDIAN_CURSE,
+                            entity.getSoundSource(),
+                            6F,
+                            1.5F,
+                            false
+                    );
+
+                    level.playLocalSound(
+                            entity.getX(),
+                            entity.getY(),
+                            entity.getZ(),
+                            SoundEvents.ELDER_GUARDIAN_HURT,
+                            entity.getSoundSource(),
+                            6F,
+                            1.5F,
+                            false
+                    );
+                }
+        );
     }
 
         /*@SubscribeEvent

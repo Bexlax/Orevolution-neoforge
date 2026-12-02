@@ -3,6 +3,7 @@ package net.bexla.orevolution.datagen;
 import com.teamabnormals.blueprint.core.data.server.tags.BlueprintItemTagsProvider;
 import com.teamabnormals.blueprint.core.util.TagUtil;
 import net.bexla.orevolution.Orevolution;
+import net.bexla.orevolution.content.data.ModList;
 import net.bexla.orevolution.content.data.utility.OrevolutionTags;
 import net.bexla.orevolution.init.RegItems;
 import net.minecraft.core.HolderLookup;
@@ -13,6 +14,7 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
+import net.neoforged.neoforge.client.model.generators.ModelFile;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import org.jetbrains.annotations.NotNull;
@@ -30,6 +32,13 @@ public class GENItemTags extends BlueprintItemTagsProvider {
     @Override
     public @NotNull String getName() {
         return "Orevolution Item Tags";
+    }
+
+    private void basicWeapon(String tier) {
+        for(String type : new String[] {"club", "dagger", "glaive", "hammer", "quarterstaff", "spear"}) {
+            tag(TagUtil.itemTag(ModList.BASICWEAPONS.getId(), "tools/" + (!type.equals("quarterstaff") ? type : "quarterstave") + "s"))
+                    .addOptional(ResourceLocation.fromNamespaceAndPath(ModList.BASICWEAPONS.getId(), tier + "_" + type));
+        }
     }
 
     @Override
@@ -110,10 +119,19 @@ public class GENItemTags extends BlueprintItemTagsProvider {
                 RegItems.AETHERSTEEL_HOE.get()
         );
 
+        basicWeapon("tin");
+        basicWeapon("cassiterite");
+        basicWeapon("tungsten");
+        basicWeapon("platinum");
+        basicWeapon("moonstone");
+        basicWeapon("aethersteel");
+        basicWeapon("livingstone");
+        basicWeapon("verdite");
+
         tag(OrevolutionTags.Items.WEAPON_POWERS)
-                .addTags(
-                        ItemTags.SWORD_ENCHANTABLE
-                ).addOptionalTag(ResourceLocation.withDefaultNamespace("spears"));
+                .addTags(ItemTags.SWORD_ENCHANTABLE)
+                .addOptionalTag(ResourceLocation.withDefaultNamespace("spears"))
+                .addOptionalTag(ResourceLocation.fromNamespaceAndPath(ModList.BASICWEAPONS.getId(), "basic_weapon"));
         tag(OrevolutionTags.Items.TOOL_POWERS)
                 .addTags(
                         Tags.Items.TOOLS

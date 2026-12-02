@@ -18,11 +18,13 @@ Orevolution expands Minecraft's main progression with four new ores, two (option
 Currently adds: Tin, Platinum, Tungsten, Cassiterite, Moonstone, Aethersteel, Steel, Bronze, Livingstone and Verdite
 '''
 
+enumExtensions = "META-INF/enumextensions.json"
+
 [[mixins]]
 config="${mod_id}.mixins.json"
 
 [[mixins]]
-config="orevolution.vanillabackport.mixins.json"
+config="orevolution.compatibility.mixins.json"
 
 [[dependencies.${mod_id}]] #optional
     modId="neoforge" #mandatory
@@ -57,4 +59,11 @@ config="orevolution.vanillabackport.mixins.json"
     type="optional"
     versionRange="[5.4.0,)"
     ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="clutternomore"
+    type="optional"
+    versionRange="[3.1.3+1.21.1,)"
+    ordering="BEFORE"
     side="BOTH"

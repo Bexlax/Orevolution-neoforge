@@ -31,5 +31,5 @@ public class ComposterBlockMixin {
         ItemEntity itemEntity = new ItemEntity(level, vec3.x(), vec3.y(), vec3.z(), new ItemStack(RegItems.DEAD_SEED.get()));
         itemEntity.setDefaultPickUpDelay();
         level.addFreshEntity(itemEntity);
-}
+    }
 }

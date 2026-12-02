@@ -1,6 +1,7 @@
 plugins {
     id 'java-library'
     id 'maven-publish'
+    id 'idea'
     id 'net.neoforged.gradle.userdev' version '7.1.27'
 }
 
@@ -19,11 +20,11 @@ sourceSets.main.resources {
     srcDir('src/generated/resources')
 
     exclude("**/*.bbmodel")
-    exclude("src/generated/**/.cache")
+    exclude("**/.cache/**")
 }
 
 base {
-    archivesName = mod_id + "-" + minecraft_version
+    archivesName = "Orevolution-" + minecraft_version
 }
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
@@ -66,8 +67,9 @@ runs {
                 '--output', file('src/generated/resources/').getAbsolutePath(),
                 '--existing', file('src/main/resources/').getAbsolutePath()
 
-        programArguments.addAll '--existing-mod', 'spears'
-        programArguments.addAll '--existing-mod', 'vanillabackport'
+        arguments.addAll '--existing-mod', 'spears'
+        arguments.addAll '--existing-mod', 'vanillabackport'
+        arguments.addAll '--existing-mod', 'basicweapons'
 
         runtimeClasspath.from(configurations.datagenRuntime)
     }
@@ -115,22 +117,31 @@ dependencies {
     implementation "curse.maven:terrablender-neoforge-${terrablender_id}"
     implementation "curse.maven:geckolib-${geckolib_id}"
 
-    implementation "dev.galena:oreganized-${minecraft_version}:5.4.4"
+    compileOnly "curse.maven:clutternomore-1339454:9491575"
+
+    localRuntime "curse.maven:almostunified-633823:8127603"
+
+    compileOnly "curse.maven:basicweapons-917144:9031477"
+    datagenRuntime "curse.maven:basicweapons-917144:9031477"
+
+    compileOnly "curse.maven:oooh-pinky-porty-1649140:8855709"
+    implementation "dev.galena:oreganized-${minecraft_version}:${oreganized_ver}"
 
     compileOnly "curse.maven:vanillabackport-417430:9318571"
     compileOnly "curse.maven:platform-997634:9318519"
 
-    implementation "curse.maven:backported-spears-${backported_spears_id}"
+    compileOnly "curse.maven:backported-spears-${backported_spears_id}"
+    datagenRuntime "curse.maven:backported-spears-${backported_spears_id}"
 
-    implementation "curse.maven:caverns-and-chasms-438005:8891838"
-    implementation("com.teamabnormals:gallery:${minecraft_version}-2.0.0")
+    compileOnly "curse.maven:caverns-and-chasms-438005:8891838"
+    compileOnly("com.teamabnormals:gallery:${minecraft_version}-2.0.0")
 
     implementation "maven.modrinth:shield-expansion:${shieldexp_id}"
 
     compileOnly "curse.maven:copper-age-backport-${copper_age_backport_id}"
     compileOnly "curse.maven:copper-age-backport-duplicate-armor-material-fix-1664466:8710995"
 
-    implementation "curse.maven:the-silver-age-${the_silver_age_id}"
+    compileOnly "curse.maven:the-silver-age-${the_silver_age_id}"
     implementation "curse.maven:architectury-api-419699:8492726"
 
     implementation "maven.modrinth:farmers-delight:${farmersdelight_ver}"
@@ -138,8 +149,8 @@ dependencies {
     runtimeOnly "maven.modrinth:BVzZfTc1:CfQJbv1u"
     runtimeOnly "maven.modrinth:4I1XuqiY:bRlX1x4e"
 
-    runtimeOnly "curse.maven:ftb-ultimine-forge-386134:8231400"
-    runtimeOnly "curse.maven:ftb-library-forge-404465:9008089"
+    localRuntime "curse.maven:ftb-ultimine-forge-386134:8231400"
+    localRuntime "curse.maven:ftb-library-forge-404465:9008089"
 
     implementation("com.simibubi.create:create-${minecraft_version}:${create_version}:slim") { transitive = false }
     implementation("net.createmod.ponder:ponder-neoforge:${ponder_version}+mc${minecraft_version}")
@@ -149,7 +160,7 @@ dependencies {
     implementation "com.possible-triangle:multikulti-core-neoforge:${minecraft_version}-2.0.1"
     implementation "com.possible-triangle:multikulti-datagen-neoforge:${minecraft_version}-2.0.1"
 
-    implementation "maven.modrinth:sodium:mc${minecraft_version}-0.6.13-neoforge"
+    implementation "maven.modrinth:sodium:mc${minecraft_version}-${sodium_ver}"
 
     compileOnly("mezz.jei:jei-${minecraft_version}-neoforge-api:19.21.0.247")
     runtimeOnly("mezz.jei:jei-${minecraft_version}-neoforge:19.21.0.247")

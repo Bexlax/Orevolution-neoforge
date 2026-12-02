@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_steel": {
+    "has_basic_template": {
       "conditions": {
         "items": [
           {
-            "items": "#c:ingots/steel"
+            "items": "orevolution:basic_smithing_template"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_steel"
+      "has_basic_template"
     ]
   ],
   "rewards": {

@@ -23,6 +23,6 @@ public class ArmorGrantEffects extends ArmorPowerMobEffects {
     public void onTickWhileWorn(ItemStack helmet, LivingEntity wearer, EquipmentSlot slot) {
         if(!condition(helmet, wearer.level(), wearer, null)) return;
 
-        applyAllEffects(wearer, null);
+        applyAllEffects(wearer);
     }
 }

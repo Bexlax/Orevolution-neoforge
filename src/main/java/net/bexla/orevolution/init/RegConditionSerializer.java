@@ -32,9 +32,6 @@ public class RegConditionSerializer {
         public static final ConfigValueCondition GENERATE_TIN =
                 config(OrevolutionConfig.COMMON.generateTinOre, "generate_tin");
 
-//        public static final ConfigValueCondition GENERATE_NICKEL =
-//                config(OrevolutionConfig.COMMON.generateNickelOre, "generate_nickel");
-
         public static final ConfigValueCondition GENERATE_CELESTITE_GEODE =
                 config(OrevolutionConfig.COMMON.generateCelestite, "generate_celestite");
 

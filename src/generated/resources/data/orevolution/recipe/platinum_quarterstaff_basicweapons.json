@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "minecraft:stick"
+    },
+    "B": {
+      "tag": "c:ingots/platinum"
+    }
+  },
+  "pattern": [
+    "  B",
+    " A ",
+    "B  "
+  ],
+  "result": {
+    "count": 1,
+    "id": "basicweapons:platinum_quarterstaff"
+  }
+}

@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_moonstone": {
+    "has_basic_template": {
       "conditions": {
         "items": [
           {
-            "items": "orevolution:moonstone"
+            "items": "orevolution:basic_smithing_template"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_moonstone"
+      "has_basic_template"
     ]
   ],
   "rewards": {

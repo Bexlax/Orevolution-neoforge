@@ -1,5 +1,6 @@
 package net.bexla.orevolution.content.data.powers.tools;
 
+import net.bexla.orevolution.content.data.utility.DuplicationUtils;
 import net.bexla.orevolution.content.data.utility.OrevolutionTags;
 import net.bexla.orevolution.content.interfaces.IConditional;
 import net.bexla.orevolution.content.types.power.tool.OrevolutionToolPower;
@@ -13,7 +14,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.common.Tags;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public class ToolIncreaseDrops extends OrevolutionToolPower {
@@ -58,30 +58,19 @@ public class ToolIncreaseDrops extends OrevolutionToolPower {
         if (!state.requiresCorrectToolForDrops() || stack.isCorrectToolForDrops(state)) {
             double chance = baseChance;
 
-            if (state.is(OrevolutionTags.Blocks.NEVER_DUPLICATE_CHANCE)) {
+            if (DuplicationUtils.hasDuplicationType(DuplicationUtils.Type.NEVER, state)) {
                 chance = 0;
-            } else if (state.is(OrevolutionTags.Blocks.DOUBLE_DUPLICATE_CHANCE)) {
+            } else if (DuplicationUtils.hasDuplicationType(DuplicationUtils.Type.DOUBLE, state)) {
                 chance = baseChance * 2;
-            } else if (state.is(OrevolutionTags.Blocks.RARE_DUPLICATE_CHANCE)) {
+            } else if (DuplicationUtils.hasDuplicationType(DuplicationUtils.Type.RARE, state)) {
                 chance = baseChance / 15;
-            } else if (state.is(Tags.Blocks.ORES)) {
+            } else if (DuplicationUtils.hasDuplicationType(DuplicationUtils.Type.ORES, state)) {
                 chance = baseChance / 5;
-            } else if (state.is(OrevolutionTags.Blocks.UNCOMMON_DUPLICATE_CHANCE)) {
+            } else if (DuplicationUtils.hasDuplicationType(DuplicationUtils.Type.UNCOMMON, state)) {
                 chance = baseChance / 2;
             }
 
-            if (Math.random() < chance && extraDrops > 0) {
-                List<ItemEntity> additionalDrops = new ArrayList<>();
-
-                for (ItemEntity drop : drops) {
-                    for (int i = 0; i < extraDrops; i++) {
-                        ItemEntity duplicate = new ItemEntity(level, drop.getX(), drop.getY(), drop.getZ(), drop.getItem().copy());
-                        additionalDrops.add(duplicate);
-                    }
-                }
-
-                drops.addAll(additionalDrops);
-            }
+            DuplicationUtils.addDrops(level, drops, chance, extraDrops);
         }
 
         return super.onMineBlock(stack, level, pos, entity, state, drops);

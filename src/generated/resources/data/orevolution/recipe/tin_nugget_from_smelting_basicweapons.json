@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "ingredient": [
+    {
+      "item": "basicweapons:tin_club"
+    },
+    {
+      "item": "basicweapons:tin_hammer"
+    },
+    {
+      "item": "basicweapons:tin_dagger"
+    },
+    {
+      "item": "basicweapons:tin_quarterstaff"
+    },
+    {
+      "item": "basicweapons:tin_spear"
+    },
+    {
+      "item": "basicweapons:tin_glaive"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "orevolution:tin_nugget"
+  }
+}

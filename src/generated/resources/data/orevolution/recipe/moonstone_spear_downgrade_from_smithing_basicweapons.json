@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "caverns_and_chasms"
+      }
+    }
+  ],
+  "type": "minecraft:smithing_transform",
+  "addition": {
+    "tag": "c:ingots/platinum"
+  },
+  "base": {
+    "item": "basicweapons:moonstone_spear"
+  },
+  "result": {
+    "count": 1,
+    "id": "basicweapons:platinum_spear"
+  },
+  "template": {
+    "item": "orevolution:downgrade_smithing_template"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "values": [
+    {
+      "id": "basicweapons:tin_spear",
+      "required": false
+    },
+    {
+      "id": "basicweapons:cassiterite_spear",
+      "required": false
+    },
+    {
+      "id": "basicweapons:tungsten_spear",
+      "required": false
+    },
+    {
+      "id": "basicweapons:platinum_spear",
+      "required": false
+    },
+    {
+      "id": "basicweapons:moonstone_spear",
+      "required": false
+    },
+    {
+      "id": "basicweapons:aethersteel_spear",
+      "required": false
+    },
+    {
+      "id": "basicweapons:livingstone_spear",
+      "required": false
+    },
+    {
+      "id": "basicweapons:verdite_spear",
+      "required": false
+    }
+  ]
+}

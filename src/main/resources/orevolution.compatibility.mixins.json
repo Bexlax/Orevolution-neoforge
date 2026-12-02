@@ -1,0 +1,19 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "net.bexla.orevolution.mixins.compat",
+  "plugin": "net.bexla.orevolution.content.types.MixinCompatibilityPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "NearestAttackableTargetGoalMixin",
+    "TargetGoalAccessor",
+    "TargetGoalMixin",
+    "WeaponRegistryMixin"
+  ],
+  "client": [
+    "SpearRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

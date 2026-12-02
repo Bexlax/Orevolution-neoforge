@@ -7,8 +7,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.*;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
@@ -54,24 +53,25 @@ public class GENBlockTags extends BlockTagsProvider {
         tag(BlockTags.CLIMBABLE)
                 .add(RegBlocks.VINNELIO.get(), RegBlocks.VINNELIO_PLANT.get());
 
-        tag(BlockTags.WALLS)
-                .add(
-                        RegBlocks.POLISHED_AETHERROCK_WALL.get(),
-                        RegBlocks.POLISHED_CHERT_WALL.get(),
-                        RegBlocks.CELESTITE_BRICKS_WALL.get(),
-                        RegBlocks.POLISHED_CELESTITE_WALL.get(),
-                        RegBlocks.AMETHYST_BRICKS_WALL.get(),
-                        RegBlocks.POLISHED_AMETHYST_WALL.get(),
-                        RegBlocks.LIVINGSTONE_WALL.get(),
-                        RegBlocks.AETHERROCK_WALL.get(),
-                        RegBlocks.AETHERROCK_BRICKS_WALL.get(),
-                        RegBlocks.RHYOLITE_WALL.get(),
-                        RegBlocks.RHYOLITE_BRICKS_WALL.get(),
-                        RegBlocks.LIVINGSTONE_BRICKS_WALL.get(),
-                        RegBlocks.POLISHED_LIVINGSTONE_WALL.get(),
-                        RegBlocks.CHERT_WALL.get(),
-                        RegBlocks.CHERT_WALL.get()
-                );
+        List<ResourceKey<Block>> walls = new ArrayList<>();
+        List<ResourceKey<Block>> stairs = new ArrayList<>();
+        List<ResourceKey<Block>> slabs = new ArrayList<>();
+
+        for (DeferredHolder<Block, ? extends Block> block : RegBlocks.HELPER.getDeferredRegister().getEntries()) {
+            if(block.get() instanceof WallBlock)
+                walls.add(block.getKey());
+
+            if(block.get() instanceof StairBlock)
+                stairs.add(block.getKey());
+
+            if(block.get() instanceof SlabBlock)
+                slabs.add(block.getKey());
+        }
+
+        tag(BlockTags.WALLS).addAll(walls);
+        tag(BlockTags.STAIRS).addAll(stairs);
+        tag(BlockTags.SLABS).addAll(slabs);
+
         tag(BlockTags.DOORS).add(RegBlocks.STEEL_DOOR.get());
         tag(BlockTags.TRAPDOORS).add(RegBlocks.STEEL_TRAPDOOR.get());
 

@@ -3,6 +3,7 @@ package net.bexla.orevolution.content.data.powers.tools;
 import net.bexla.orevolution.content.data.utility.Operator;
 import net.bexla.orevolution.content.interfaces.IConditional;
 import net.bexla.orevolution.content.types.power.tool.OrevolutionToolPower;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -17,7 +18,7 @@ public class ToolModifyMiningSpeed extends OrevolutionToolPower {
     }
 
     public ToolModifyMiningSpeed(String tooltipId, IConditional conditional, Operator operator, float modifier) {
-        this(tooltipId, conditional, (stack, state, speed) -> operator.apply(speed, modifier), operator.format(modifier));
+        this(tooltipId, conditional, (player, stack, state, speed) -> operator.apply(speed, modifier), operator.format(modifier));
     }
 
     @Override
@@ -28,7 +29,7 @@ public class ToolModifyMiningSpeed extends OrevolutionToolPower {
     }
 
     @Override
-    public float setDestroySpeed(ItemStack stack, BlockState state, float defaultSpeed) {
-        return getCondition(stack, state, null, null, null)? modifier.modify(stack, state, defaultSpeed) : super.setDestroySpeed(stack, state, defaultSpeed);
+    public float setDestroySpeed(Player player, ItemStack stack, BlockState state, float defaultSpeed) {
+        return getCondition(stack, state, null, null, null)? modifier.modify(player, stack, state, defaultSpeed) : super.setDestroySpeed(player, stack, state, defaultSpeed);
     }
 }

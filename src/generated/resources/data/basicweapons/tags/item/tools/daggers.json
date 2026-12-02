@@ -1,0 +1,36 @@
+{
+  "values": [
+    {
+      "id": "basicweapons:tin_dagger",
+      "required": false
+    },
+    {
+      "id": "basicweapons:cassiterite_dagger",
+      "required": false
+    },
+    {
+      "id": "basicweapons:tungsten_dagger",
+      "required": false
+    },
+    {
+      "id": "basicweapons:platinum_dagger",
+      "required": false
+    },
+    {
+      "id": "basicweapons:moonstone_dagger",
+      "required": false
+    },
+    {
+      "id": "basicweapons:aethersteel_dagger",
+      "required": false
+    },
+    {
+      "id": "basicweapons:livingstone_dagger",
+      "required": false
+    },
+    {
+      "id": "basicweapons:verdite_dagger",
+      "required": false
+    }
+  ]
+}

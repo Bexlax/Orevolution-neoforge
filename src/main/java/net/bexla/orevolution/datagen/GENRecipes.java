@@ -41,6 +41,7 @@ import org.infernalstudios.shieldexp.init.ItemsInit;
 import org.jetbrains.annotations.NotNull;
 import vectorwing.farmersdelight.common.registry.ModItems;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
@@ -596,7 +597,7 @@ public class GENRecipes extends BlueprintRecipeProvider {
                 .define('B', RegItems.CELESTITE_SHARD)
                 .define('C', Tags.Items.INGOTS_COPPER)
                 .define('D', OrevolutionTags.Items.TIN_NUGGETS)
-                .unlockedBy("has_celestite_shards", has(RegItems.CELESTITE_SHARD)).save(consumer);
+                .unlockedBy("has_celestite_shards", has(RegItems.CELESTITE_SHARD)).save(consumer.withConditions(CC));
 
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, RegItems.AETHERSTEEL_TEMPLATE.get(), 2)
                 .pattern("ACA")
@@ -792,117 +793,117 @@ public class GENRecipes extends BlueprintRecipeProvider {
                 .save(consumer, lc("bronze_totem_amethyst"));
 
         BuiltInRegistries.ITEM.getOptional(ResourceLocation.withDefaultNamespace("iron_spear")).ifPresent(spear -> {
-            doubleSmithing(spear, OrevolutionTags.Items.PLATINUM_INGOTS, Tags.Items.INGOTS_IRON, BackportRegistry.PLATINUM_SPEAR.get(), "platinum", "iron", consumer);
-            doubleSmithing(BackportRegistry.TIN_SPEAR.get(), Tags.Items.INGOTS_IRON, OrevolutionTags.Items.TIN_INGOTS, spear, "iron", "tin", consumer);
+            doubleSmithing(spear, OrevolutionTags.Items.PLATINUM_INGOTS, Tags.Items.INGOTS_IRON, BackportRegistry.PLATINUM_SPEAR.get(), "platinum", consumer);
+            doubleSmithing(BackportRegistry.TIN_SPEAR.get(), Tags.Items.INGOTS_IRON, OrevolutionTags.Items.TIN_INGOTS, spear, "tin", consumer);
         });
 
         BuiltInRegistries.ITEM.getOptional(ResourceLocation.withDefaultNamespace("golden_spear")).ifPresent(spear -> {
-            doubleSmithing(spear, OrevolutionTags.Items.TUNGSTEN_INGOTS, Tags.Items.INGOTS_GOLD, BackportRegistry.TUNGSTEN_SPEAR.get(), "tungsten", "gold", consumer);
+            doubleSmithing(spear, OrevolutionTags.Items.TUNGSTEN_INGOTS, Tags.Items.INGOTS_GOLD, BackportRegistry.TUNGSTEN_SPEAR.get(), "tungsten", consumer);
         });
 
         BuiltInRegistries.ITEM.getOptional(ResourceLocation.withDefaultNamespace("diamond_spear")).ifPresent(spear -> {
-            doubleSmithing(BackportRegistry.PLATINUM_SPEAR.get(), Items.DIAMOND, OrevolutionTags.Items.PLATINUM_INGOTS, spear, "platinum", consumer);
+            doubleSmithing(BackportRegistry.PLATINUM_SPEAR.get(), Items.DIAMOND, OrevolutionTags.Items.PLATINUM_INGOTS, spear, consumer);
         });
 
         BuiltInRegistries.ITEM.getOptional(ResourceLocation.withDefaultNamespace("netherite_spear")).ifPresent(spear -> {
             smithingAether(spear, FDRegistry.AETHERSTEEL_KNIFE.get()).save(consumer, lc("aethersteel_from_spear"));
         });
 
-        doubleSmithing(ModItems.IRON_KNIFE.get(), OrevolutionTags.Items.PLATINUM_INGOTS, Tags.Items.INGOTS_IRON, FDRegistry.PLATINUM_KNIFE.get(), "platinum", "iron", consumer);
-        doubleSmithing(Items.IRON_SWORD, OrevolutionTags.Items.PLATINUM_INGOTS, Tags.Items.INGOTS_IRON, RegItems.PLATINUM_SWORD, "platinum", "iron", consumer);
-        doubleSmithing(Items.IRON_PICKAXE, OrevolutionTags.Items.PLATINUM_INGOTS, Tags.Items.INGOTS_IRON, RegItems.PLATINUM_PICKAXE, "platinum", "iron", consumer);
-        doubleSmithing(Items.IRON_SHOVEL, OrevolutionTags.Items.PLATINUM_INGOTS, Tags.Items.INGOTS_IRON, RegItems.PLATINUM_SHOVEL, "platinum", "iron", consumer);
-        doubleSmithing(Items.IRON_HOE, OrevolutionTags.Items.PLATINUM_INGOTS, Tags.Items.INGOTS_IRON, RegItems.PLATINUM_HOE, "platinum", "iron", consumer);
-        doubleSmithing(Items.IRON_AXE, OrevolutionTags.Items.PLATINUM_INGOTS, Tags.Items.INGOTS_IRON, RegItems.PLATINUM_AXE, "platinum", "iron", consumer);
-        doubleSmithing(Items.IRON_HELMET, OrevolutionTags.Items.PLATINUM_INGOTS, Tags.Items.INGOTS_IRON, RegItems.PLATINUM_HELMET, "platinum", "iron", consumer);
-        doubleSmithing(Items.IRON_CHESTPLATE, OrevolutionTags.Items.PLATINUM_INGOTS, Tags.Items.INGOTS_IRON, RegItems.PLATINUM_CHESTPLATE, "platinum", "iron", consumer);
-        doubleSmithing(Items.IRON_LEGGINGS, OrevolutionTags.Items.PLATINUM_INGOTS, Tags.Items.INGOTS_IRON, RegItems.PLATINUM_LEGGINGS, "platinum", "iron", consumer);
-        doubleSmithing(Items.IRON_BOOTS, OrevolutionTags.Items.PLATINUM_INGOTS, Tags.Items.INGOTS_IRON, RegItems.PLATINUM_BOOTS, "platinum", "iron", consumer);
+        doubleSmithing(ModItems.IRON_KNIFE.get(), OrevolutionTags.Items.PLATINUM_INGOTS, Tags.Items.INGOTS_IRON, FDRegistry.PLATINUM_KNIFE.get(), "platinum", consumer);
+        doubleSmithing(Items.IRON_SWORD, OrevolutionTags.Items.PLATINUM_INGOTS, Tags.Items.INGOTS_IRON, RegItems.PLATINUM_SWORD, "platinum", consumer);
+        doubleSmithing(Items.IRON_PICKAXE, OrevolutionTags.Items.PLATINUM_INGOTS, Tags.Items.INGOTS_IRON, RegItems.PLATINUM_PICKAXE, "platinum", consumer);
+        doubleSmithing(Items.IRON_SHOVEL, OrevolutionTags.Items.PLATINUM_INGOTS, Tags.Items.INGOTS_IRON, RegItems.PLATINUM_SHOVEL, "platinum", consumer);
+        doubleSmithing(Items.IRON_HOE, OrevolutionTags.Items.PLATINUM_INGOTS, Tags.Items.INGOTS_IRON, RegItems.PLATINUM_HOE, "platinum", consumer);
+        doubleSmithing(Items.IRON_AXE, OrevolutionTags.Items.PLATINUM_INGOTS, Tags.Items.INGOTS_IRON, RegItems.PLATINUM_AXE, "platinum", consumer);
+        doubleSmithing(Items.IRON_HELMET, OrevolutionTags.Items.PLATINUM_INGOTS, Tags.Items.INGOTS_IRON, RegItems.PLATINUM_HELMET, "platinum", consumer);
+        doubleSmithing(Items.IRON_CHESTPLATE, OrevolutionTags.Items.PLATINUM_INGOTS, Tags.Items.INGOTS_IRON, RegItems.PLATINUM_CHESTPLATE, "platinum", consumer);
+        doubleSmithing(Items.IRON_LEGGINGS, OrevolutionTags.Items.PLATINUM_INGOTS, Tags.Items.INGOTS_IRON, RegItems.PLATINUM_LEGGINGS, "platinum", consumer);
+        doubleSmithing(Items.IRON_BOOTS, OrevolutionTags.Items.PLATINUM_INGOTS, Tags.Items.INGOTS_IRON, RegItems.PLATINUM_BOOTS, "platinum", consumer);
 
-        doubleSmithing(FDRegistry.TIN_KNIFE.get(), Tags.Items.INGOTS_IRON, OrevolutionTags.Items.TIN_INGOTS, ModItems.IRON_KNIFE.get(), "iron", "tin", consumer);
-        doubleSmithing(RegItems.TIN_SWORD, Tags.Items.INGOTS_IRON, OrevolutionTags.Items.TIN_INGOTS, Items.IRON_SWORD, "iron", "tin", consumer);
-        doubleSmithing(RegItems.TIN_PICKAXE, Tags.Items.INGOTS_IRON, OrevolutionTags.Items.TIN_INGOTS, Items.IRON_PICKAXE, "iron", "tin", consumer);
-        doubleSmithing(RegItems.TIN_SHOVEL, Tags.Items.INGOTS_IRON, OrevolutionTags.Items.TIN_INGOTS, Items.IRON_SHOVEL, "iron", "tin", consumer);
-        doubleSmithing(RegItems.TIN_HOE, Tags.Items.INGOTS_IRON, OrevolutionTags.Items.TIN_INGOTS, Items.IRON_HOE, "iron", "tin", consumer);
-        doubleSmithing(RegItems.TIN_AXE, Tags.Items.INGOTS_IRON, OrevolutionTags.Items.TIN_INGOTS, Items.IRON_AXE, "iron", "tin", consumer);
-        doubleSmithing(Items.CHAINMAIL_HELMET, Tags.Items.INGOTS_IRON, OrevolutionTags.Items.TIN_INGOTS, Items.IRON_HELMET, "iron", "tin", consumer);
-        doubleSmithing(Items.CHAINMAIL_CHESTPLATE, Tags.Items.INGOTS_IRON, OrevolutionTags.Items.TIN_INGOTS, Items.IRON_CHESTPLATE, "iron", "tin", consumer);
-        doubleSmithing(Items.CHAINMAIL_LEGGINGS, Tags.Items.INGOTS_IRON, OrevolutionTags.Items.TIN_INGOTS, Items.IRON_LEGGINGS, "iron", "tin", consumer);
-        doubleSmithing(Items.CHAINMAIL_BOOTS, Tags.Items.INGOTS_IRON, OrevolutionTags.Items.TIN_INGOTS, Items.IRON_BOOTS, "iron", "tin", consumer);
+        doubleSmithing(FDRegistry.TIN_KNIFE.get(), Tags.Items.INGOTS_IRON, OrevolutionTags.Items.TIN_INGOTS, ModItems.IRON_KNIFE.get(), "iron", consumer);
+        doubleSmithing(RegItems.TIN_SWORD, Tags.Items.INGOTS_IRON, OrevolutionTags.Items.TIN_INGOTS, Items.IRON_SWORD, "iron", consumer);
+        doubleSmithing(RegItems.TIN_PICKAXE, Tags.Items.INGOTS_IRON, OrevolutionTags.Items.TIN_INGOTS, Items.IRON_PICKAXE, "iron", consumer);
+        doubleSmithing(RegItems.TIN_SHOVEL, Tags.Items.INGOTS_IRON, OrevolutionTags.Items.TIN_INGOTS, Items.IRON_SHOVEL, "iron", consumer);
+        doubleSmithing(RegItems.TIN_HOE, Tags.Items.INGOTS_IRON, OrevolutionTags.Items.TIN_INGOTS, Items.IRON_HOE, "iron", consumer);
+        doubleSmithing(RegItems.TIN_AXE, Tags.Items.INGOTS_IRON, OrevolutionTags.Items.TIN_INGOTS, Items.IRON_AXE, "iron", consumer);
+        doubleSmithing(Items.CHAINMAIL_HELMET, Tags.Items.INGOTS_IRON, OrevolutionTags.Items.TIN_INGOTS, Items.IRON_HELMET, "iron", consumer);
+        doubleSmithing(Items.CHAINMAIL_CHESTPLATE, Tags.Items.INGOTS_IRON, OrevolutionTags.Items.TIN_INGOTS, Items.IRON_CHESTPLATE, "iron", consumer);
+        doubleSmithing(Items.CHAINMAIL_LEGGINGS, Tags.Items.INGOTS_IRON, OrevolutionTags.Items.TIN_INGOTS, Items.IRON_LEGGINGS, "iron", consumer);
+        doubleSmithing(Items.CHAINMAIL_BOOTS, Tags.Items.INGOTS_IRON, OrevolutionTags.Items.TIN_INGOTS, Items.IRON_BOOTS, "iron", consumer);
 
-        doubleSmithing(BackportRegistry.TIN_SPEAR.get(), OrevolutionTags.Items.CASSITERITE_INGOTS, OrevolutionTags.Items.TIN_INGOTS, BackportRegistry.CASSITERITE_SPEAR.get(), "cassiterite", "tin", consumer);
-        doubleSmithing(FDRegistry.TIN_KNIFE.get(), OrevolutionTags.Items.CASSITERITE_INGOTS, OrevolutionTags.Items.TIN_INGOTS , FDRegistry.CASSITERITE_KNIFE.get(), "cassiterite", "tin", consumer);
-        doubleSmithing(RegItems.TIN_SWORD, OrevolutionTags.Items.CASSITERITE_INGOTS, OrevolutionTags.Items.TIN_INGOTS , RegItems.CASSITERITE_SWORD, "cassiterite", "tin", consumer);
-        doubleSmithing(RegItems.TIN_PICKAXE, OrevolutionTags.Items.CASSITERITE_INGOTS, OrevolutionTags.Items.TIN_INGOTS , RegItems.CASSITERITE_PICKAXE, "cassiterite", "tin", consumer);
-        doubleSmithing(RegItems.TIN_SHOVEL, OrevolutionTags.Items.CASSITERITE_INGOTS, OrevolutionTags.Items.TIN_INGOTS , RegItems.CASSITERITE_SHOVEL, "cassiterite", "tin", consumer);
-        doubleSmithing(RegItems.TIN_HOE, OrevolutionTags.Items.CASSITERITE_INGOTS, OrevolutionTags.Items.TIN_INGOTS , RegItems.CASSITERITE_HOE, "cassiterite", "tin", consumer);
-        doubleSmithing(RegItems.TIN_AXE, OrevolutionTags.Items.CASSITERITE_INGOTS, OrevolutionTags.Items.TIN_INGOTS , RegItems.CASSITERITE_AXE, "cassiterite", "tin", consumer);
-        doubleSmithing(RegItems.TIN_HELMET, OrevolutionTags.Items.CASSITERITE_INGOTS, OrevolutionTags.Items.TIN_INGOTS , RegItems.CASSITERITE_HELMET, "cassiterite", "tin", consumer);
-        doubleSmithing(RegItems.TIN_CHESTPLATE, OrevolutionTags.Items.CASSITERITE_INGOTS, OrevolutionTags.Items.TIN_INGOTS , RegItems.CASSITERITE_CHESTPLATE, "cassiterite", "tin", consumer);
-        doubleSmithing(RegItems.TIN_LEGGINGS, OrevolutionTags.Items.CASSITERITE_INGOTS, OrevolutionTags.Items.TIN_INGOTS , RegItems.CASSITERITE_LEGGINGS, "cassiterite", "tin", consumer);
-        doubleSmithing(RegItems.TIN_BOOTS, OrevolutionTags.Items.CASSITERITE_INGOTS, OrevolutionTags.Items.TIN_INGOTS , RegItems.CASSITERITE_BOOTS, "cassiterite", "tin", consumer);
+        doubleSmithing(BackportRegistry.TIN_SPEAR.get(), OrevolutionTags.Items.CASSITERITE_INGOTS, OrevolutionTags.Items.TIN_INGOTS, BackportRegistry.CASSITERITE_SPEAR.get(), "cassiterite", consumer);
+        doubleSmithing(FDRegistry.TIN_KNIFE.get(), OrevolutionTags.Items.CASSITERITE_INGOTS, OrevolutionTags.Items.TIN_INGOTS , FDRegistry.CASSITERITE_KNIFE.get(), "cassiterite", consumer);
+        doubleSmithing(RegItems.TIN_SWORD, OrevolutionTags.Items.CASSITERITE_INGOTS, OrevolutionTags.Items.TIN_INGOTS , RegItems.CASSITERITE_SWORD, "cassiterite", consumer);
+        doubleSmithing(RegItems.TIN_PICKAXE, OrevolutionTags.Items.CASSITERITE_INGOTS, OrevolutionTags.Items.TIN_INGOTS , RegItems.CASSITERITE_PICKAXE, "cassiterite", consumer);
+        doubleSmithing(RegItems.TIN_SHOVEL, OrevolutionTags.Items.CASSITERITE_INGOTS, OrevolutionTags.Items.TIN_INGOTS , RegItems.CASSITERITE_SHOVEL, "cassiterite", consumer);
+        doubleSmithing(RegItems.TIN_HOE, OrevolutionTags.Items.CASSITERITE_INGOTS, OrevolutionTags.Items.TIN_INGOTS , RegItems.CASSITERITE_HOE, "cassiterite", consumer);
+        doubleSmithing(RegItems.TIN_AXE, OrevolutionTags.Items.CASSITERITE_INGOTS, OrevolutionTags.Items.TIN_INGOTS , RegItems.CASSITERITE_AXE, "cassiterite", consumer);
+        doubleSmithing(RegItems.TIN_HELMET, OrevolutionTags.Items.CASSITERITE_INGOTS, OrevolutionTags.Items.TIN_INGOTS , RegItems.CASSITERITE_HELMET, "cassiterite", consumer);
+        doubleSmithing(RegItems.TIN_CHESTPLATE, OrevolutionTags.Items.CASSITERITE_INGOTS, OrevolutionTags.Items.TIN_INGOTS , RegItems.CASSITERITE_CHESTPLATE, "cassiterite", consumer);
+        doubleSmithing(RegItems.TIN_LEGGINGS, OrevolutionTags.Items.CASSITERITE_INGOTS, OrevolutionTags.Items.TIN_INGOTS , RegItems.CASSITERITE_LEGGINGS, "cassiterite", consumer);
+        doubleSmithing(RegItems.TIN_BOOTS, OrevolutionTags.Items.CASSITERITE_INGOTS, OrevolutionTags.Items.TIN_INGOTS , RegItems.CASSITERITE_BOOTS, "cassiterite", consumer);
 
-        doubleSmithing(FDRegistry.PLATINUM_KNIFE.get(), Items.DIAMOND, OrevolutionTags.Items.PLATINUM_INGOTS, ModItems.DIAMOND_KNIFE.get(), "platinum", consumer);
-        doubleSmithing(RegItems.PLATINUM_SWORD, Items.DIAMOND, OrevolutionTags.Items.PLATINUM_INGOTS, Items.DIAMOND_SWORD, "platinum", consumer);
-        doubleSmithing(RegItems.PLATINUM_PICKAXE, Items.DIAMOND, OrevolutionTags.Items.PLATINUM_INGOTS, Items.DIAMOND_PICKAXE, "platinum", consumer);
-        doubleSmithing(RegItems.PLATINUM_SHOVEL, Items.DIAMOND, OrevolutionTags.Items.PLATINUM_INGOTS, Items.DIAMOND_SHOVEL, "platinum", consumer);
-        doubleSmithing(RegItems.PLATINUM_HOE, Items.DIAMOND, OrevolutionTags.Items.PLATINUM_INGOTS, Items.DIAMOND_HOE, "platinum", consumer);
-        doubleSmithing(RegItems.PLATINUM_AXE, Items.DIAMOND, OrevolutionTags.Items.PLATINUM_INGOTS, Items.DIAMOND_AXE, "platinum", consumer);
-        doubleSmithing(RegItems.PLATINUM_HELMET, Items.DIAMOND, OrevolutionTags.Items.PLATINUM_INGOTS, Items.DIAMOND_HELMET, "platinum", consumer);
-        doubleSmithing(RegItems.PLATINUM_CHESTPLATE, Items.DIAMOND, OrevolutionTags.Items.PLATINUM_INGOTS, Items.DIAMOND_CHESTPLATE, "platinum", consumer);
-        doubleSmithing(RegItems.PLATINUM_LEGGINGS, Items.DIAMOND, OrevolutionTags.Items.PLATINUM_INGOTS, Items.DIAMOND_LEGGINGS, "platinum", consumer);
-        doubleSmithing(RegItems.PLATINUM_BOOTS, Items.DIAMOND, OrevolutionTags.Items.PLATINUM_INGOTS, Items.DIAMOND_BOOTS, "platinum", consumer);
+        doubleSmithing(FDRegistry.PLATINUM_KNIFE.get(), Items.DIAMOND, OrevolutionTags.Items.PLATINUM_INGOTS, ModItems.DIAMOND_KNIFE.get(), consumer);
+        doubleSmithing(RegItems.PLATINUM_SWORD, Items.DIAMOND, OrevolutionTags.Items.PLATINUM_INGOTS, Items.DIAMOND_SWORD, consumer);
+        doubleSmithing(RegItems.PLATINUM_PICKAXE, Items.DIAMOND, OrevolutionTags.Items.PLATINUM_INGOTS, Items.DIAMOND_PICKAXE, consumer);
+        doubleSmithing(RegItems.PLATINUM_SHOVEL, Items.DIAMOND, OrevolutionTags.Items.PLATINUM_INGOTS, Items.DIAMOND_SHOVEL, consumer);
+        doubleSmithing(RegItems.PLATINUM_HOE, Items.DIAMOND, OrevolutionTags.Items.PLATINUM_INGOTS, Items.DIAMOND_HOE, consumer);
+        doubleSmithing(RegItems.PLATINUM_AXE, Items.DIAMOND, OrevolutionTags.Items.PLATINUM_INGOTS, Items.DIAMOND_AXE, consumer);
+        doubleSmithing(RegItems.PLATINUM_HELMET, Items.DIAMOND, OrevolutionTags.Items.PLATINUM_INGOTS, Items.DIAMOND_HELMET, consumer);
+        doubleSmithing(RegItems.PLATINUM_CHESTPLATE, Items.DIAMOND, OrevolutionTags.Items.PLATINUM_INGOTS, Items.DIAMOND_CHESTPLATE, consumer);
+        doubleSmithing(RegItems.PLATINUM_LEGGINGS, Items.DIAMOND, OrevolutionTags.Items.PLATINUM_INGOTS, Items.DIAMOND_LEGGINGS, consumer);
+        doubleSmithing(RegItems.PLATINUM_BOOTS, Items.DIAMOND, OrevolutionTags.Items.PLATINUM_INGOTS, Items.DIAMOND_BOOTS, consumer);
 
-        doubleSmithing(RegItems.STEEL_HEAVY_SHIELD, OrevolutionTags.Items.STEEL_INGOTS, Tags.Items.INGOTS_IRON, ItemsInit.IRON_SHIELD.get(), "steel", "iron", consumer);
-        doubleSmithing(Items.IRON_SWORD, OrevolutionTags.Items.STEEL_INGOTS, Tags.Items.INGOTS_IRON, RegItems.STEEL_HEAVYWORK_SWORD, "steel", "iron", consumer);
-        doubleSmithing(Items.IRON_PICKAXE, OrevolutionTags.Items.STEEL_INGOTS, Tags.Items.INGOTS_IRON, RegItems.STEEL_HEAVYWORK_PICKAXE, "steel", "iron", consumer);
-        doubleSmithing(Items.IRON_AXE, OrevolutionTags.Items.STEEL_INGOTS, Tags.Items.INGOTS_IRON, RegItems.STEEL_HEAVYWORK_AXE, "steel", "iron", consumer);
-        doubleSmithing(Items.IRON_SHOVEL, OrevolutionTags.Items.STEEL_INGOTS, Tags.Items.INGOTS_IRON, RegItems.STEEL_HEAVYWORK_SHOVEL, "steel", "iron", consumer);
-        doubleSmithing(Items.IRON_HOE, OrevolutionTags.Items.STEEL_INGOTS, Tags.Items.INGOTS_IRON, RegItems.STEEL_HEAVYWORK_HOE, "steel", "iron", consumer);
-        doubleSmithing(Items.ANVIL, OrevolutionTags.Items.STEEL_INGOTS, Tags.Items.INGOTS_IRON, RegBlocks.STEEL_ANVIL.get().asItem(), "steel", "iron", consumer);
+        doubleSmithing(RegItems.STEEL_HEAVY_SHIELD, OrevolutionTags.Items.STEEL_INGOTS, Tags.Items.INGOTS_IRON, ItemsInit.IRON_SHIELD.get(), "steel", consumer);
+        doubleSmithing(Items.IRON_SWORD, OrevolutionTags.Items.STEEL_INGOTS, Tags.Items.INGOTS_IRON, RegItems.STEEL_HEAVYWORK_SWORD, "steel", consumer);
+        doubleSmithing(Items.IRON_PICKAXE, OrevolutionTags.Items.STEEL_INGOTS, Tags.Items.INGOTS_IRON, RegItems.STEEL_HEAVYWORK_PICKAXE, "steel", consumer);
+        doubleSmithing(Items.IRON_AXE, OrevolutionTags.Items.STEEL_INGOTS, Tags.Items.INGOTS_IRON, RegItems.STEEL_HEAVYWORK_AXE, "steel", consumer);
+        doubleSmithing(Items.IRON_SHOVEL, OrevolutionTags.Items.STEEL_INGOTS, Tags.Items.INGOTS_IRON, RegItems.STEEL_HEAVYWORK_SHOVEL, "steel", consumer);
+        doubleSmithing(Items.IRON_HOE, OrevolutionTags.Items.STEEL_INGOTS, Tags.Items.INGOTS_IRON, RegItems.STEEL_HEAVYWORK_HOE, "steel", consumer);
+        doubleSmithing(Items.ANVIL, OrevolutionTags.Items.STEEL_INGOTS, Tags.Items.INGOTS_IRON, RegBlocks.STEEL_ANVIL.get().asItem(), "steel", consumer);
 
         doubleSmithing(Items.LEATHER_HELMET, OrevolutionTags.Items.BRONZE_INGOTS, Items.LEATHER, RegItems.BRONZE_DIVING_HELMET, "bronze", consumer);
         doubleSmithing(Items.LEATHER_CHESTPLATE, OrevolutionTags.Items.BRONZE_INGOTS, Items.LEATHER, RegItems.BRONZE_DIVING_CHESTPLATE, "bronze", consumer);
         doubleSmithing(Items.LEATHER_LEGGINGS, OrevolutionTags.Items.BRONZE_INGOTS, Items.LEATHER, RegItems.BRONZE_DIVING_LEGGINGS, "bronze", consumer);
         doubleSmithing(Items.LEATHER_BOOTS, OrevolutionTags.Items.BRONZE_INGOTS, Items.LEATHER, RegItems.BRONZE_DIVING_BOOTS, "bronze", consumer);
 
-        doubleSmithing(RegItems.TIN_HELMET, OrevolutionTags.Items.BRONZE_INGOTS, OrevolutionTags.Items.TIN_INGOTS , RegItems.BRONZE_HELMET, "bronze", "tin", consumer);
-        doubleSmithing(RegItems.TIN_CHESTPLATE, OrevolutionTags.Items.BRONZE_INGOTS, OrevolutionTags.Items.TIN_INGOTS , RegItems.BRONZE_CHESTPLATE, "bronze", "tin", consumer);
-        doubleSmithing(RegItems.TIN_LEGGINGS, OrevolutionTags.Items.BRONZE_INGOTS, OrevolutionTags.Items.TIN_INGOTS , RegItems.BRONZE_LEGGINGS, "bronze", "tin", consumer);
-        doubleSmithing(RegItems.TIN_BOOTS, OrevolutionTags.Items.BRONZE_INGOTS, OrevolutionTags.Items.TIN_INGOTS , RegItems.BRONZE_BOOTS, "bronze", "tin", consumer);
+        doubleSmithing(RegItems.TIN_HELMET, OrevolutionTags.Items.BRONZE_INGOTS, OrevolutionTags.Items.TIN_INGOTS , RegItems.BRONZE_HELMET, "bronze", consumer);
+        doubleSmithing(RegItems.TIN_CHESTPLATE, OrevolutionTags.Items.BRONZE_INGOTS, OrevolutionTags.Items.TIN_INGOTS , RegItems.BRONZE_CHESTPLATE, "bronze", consumer);
+        doubleSmithing(RegItems.TIN_LEGGINGS, OrevolutionTags.Items.BRONZE_INGOTS, OrevolutionTags.Items.TIN_INGOTS , RegItems.BRONZE_LEGGINGS, "bronze", consumer);
+        doubleSmithing(RegItems.TIN_BOOTS, OrevolutionTags.Items.BRONZE_INGOTS, OrevolutionTags.Items.TIN_INGOTS , RegItems.BRONZE_BOOTS, "bronze", consumer);
 
-        doubleSmithing(BackportRegistry.PLATINUM_SPEAR.get(), RegBlocks.MOONSTONE, OrevolutionTags.Items.PLATINUM_INGOTS, BackportRegistry.MOONSTONE_SPEAR.get(), "platinum", consumer);
-        doubleSmithing(FDRegistry.PLATINUM_KNIFE.get(), RegBlocks.MOONSTONE, OrevolutionTags.Items.PLATINUM_INGOTS, FDRegistry.MOONSTONE_KNIFE.get(), "platinum", consumer);
-        doubleSmithing(RegItems.PLATINUM_SHIELD.get(), RegBlocks.MOONSTONE, OrevolutionTags.Items.PLATINUM_INGOTS, RegItems.MOONSTONE_SHIELD, "platinum", consumer);
-        doubleSmithing(RegItems.PLATINUM_SWORD, RegBlocks.MOONSTONE, OrevolutionTags.Items.PLATINUM_INGOTS, RegItems.MOONSTONE_SWORD, "platinum", consumer);
-        doubleSmithing(RegItems.PLATINUM_PICKAXE, RegBlocks.MOONSTONE, OrevolutionTags.Items.PLATINUM_INGOTS, RegItems.MOONSTONE_PICKAXE, "platinum", consumer);
-        doubleSmithing(RegItems.PLATINUM_SHOVEL, RegBlocks.MOONSTONE, OrevolutionTags.Items.PLATINUM_INGOTS, RegItems.MOONSTONE_SHOVEL, "platinum", consumer);
-        doubleSmithing(RegItems.PLATINUM_HOE, RegBlocks.MOONSTONE, OrevolutionTags.Items.PLATINUM_INGOTS, RegItems.MOONSTONE_HOE, "platinum", consumer);
-        doubleSmithing(RegItems.PLATINUM_AXE, RegBlocks.MOONSTONE, OrevolutionTags.Items.PLATINUM_INGOTS, RegItems.MOONSTONE_AXE, "platinum", consumer);
-        doubleSmithing(RegItems.PLATINUM_HELMET, RegBlocks.MOONSTONE, OrevolutionTags.Items.PLATINUM_INGOTS, RegItems.MOONSTONE_HELMET, "platinum", consumer);
-        doubleSmithing(RegItems.PLATINUM_CHESTPLATE, RegBlocks.MOONSTONE, OrevolutionTags.Items.PLATINUM_INGOTS, RegItems.MOONSTONE_CHESTPLATE, "platinum", consumer);
-        doubleSmithing(RegItems.PLATINUM_LEGGINGS, RegBlocks.MOONSTONE, OrevolutionTags.Items.PLATINUM_INGOTS, RegItems.MOONSTONE_LEGGINGS, "platinum", consumer);
-        doubleSmithing(RegItems.PLATINUM_BOOTS, RegBlocks.MOONSTONE, OrevolutionTags.Items.PLATINUM_INGOTS, RegItems.MOONSTONE_BOOTS, "platinum", consumer);
+        doubleSmithing(BackportRegistry.PLATINUM_SPEAR.get(), RegBlocks.MOONSTONE, OrevolutionTags.Items.PLATINUM_INGOTS, BackportRegistry.MOONSTONE_SPEAR.get(), consumer);
+        doubleSmithing(FDRegistry.PLATINUM_KNIFE.get(), RegBlocks.MOONSTONE, OrevolutionTags.Items.PLATINUM_INGOTS, FDRegistry.MOONSTONE_KNIFE.get(), consumer);
+        doubleSmithing(RegItems.PLATINUM_SHIELD.get(), RegBlocks.MOONSTONE, OrevolutionTags.Items.PLATINUM_INGOTS, RegItems.MOONSTONE_SHIELD, consumer);
+        doubleSmithing(RegItems.PLATINUM_SWORD, RegBlocks.MOONSTONE, OrevolutionTags.Items.PLATINUM_INGOTS, RegItems.MOONSTONE_SWORD, consumer);
+        doubleSmithing(RegItems.PLATINUM_PICKAXE, RegBlocks.MOONSTONE, OrevolutionTags.Items.PLATINUM_INGOTS, RegItems.MOONSTONE_PICKAXE, consumer);
+        doubleSmithing(RegItems.PLATINUM_SHOVEL, RegBlocks.MOONSTONE, OrevolutionTags.Items.PLATINUM_INGOTS, RegItems.MOONSTONE_SHOVEL, consumer);
+        doubleSmithing(RegItems.PLATINUM_HOE, RegBlocks.MOONSTONE, OrevolutionTags.Items.PLATINUM_INGOTS, RegItems.MOONSTONE_HOE, consumer);
+        doubleSmithing(RegItems.PLATINUM_AXE, RegBlocks.MOONSTONE, OrevolutionTags.Items.PLATINUM_INGOTS, RegItems.MOONSTONE_AXE, consumer);
+        doubleSmithing(RegItems.PLATINUM_HELMET, RegBlocks.MOONSTONE, OrevolutionTags.Items.PLATINUM_INGOTS, RegItems.MOONSTONE_HELMET, consumer);
+        doubleSmithing(RegItems.PLATINUM_CHESTPLATE, RegBlocks.MOONSTONE, OrevolutionTags.Items.PLATINUM_INGOTS, RegItems.MOONSTONE_CHESTPLATE, consumer);
+        doubleSmithing(RegItems.PLATINUM_LEGGINGS, RegBlocks.MOONSTONE, OrevolutionTags.Items.PLATINUM_INGOTS, RegItems.MOONSTONE_LEGGINGS, consumer);
+        doubleSmithing(RegItems.PLATINUM_BOOTS, RegBlocks.MOONSTONE, OrevolutionTags.Items.PLATINUM_INGOTS, RegItems.MOONSTONE_BOOTS, consumer);
 
-        doubleSmithing(ModItems.GOLDEN_KNIFE.get(), OrevolutionTags.Items.TUNGSTEN_INGOTS, Tags.Items.INGOTS_GOLD, FDRegistry.TUNGSTEN_KNIFE.get(), "tungsten", "gold", consumer);
-        doubleSmithing(ItemsInit.GOLDEN_SHIELD.get(), OrevolutionTags.Items.TUNGSTEN_INGOTS, Tags.Items.INGOTS_GOLD, RegItems.TUNGSTEN_SHIELD.get(), "tungsten", "gold", consumer);
-        doubleSmithing(Items.GOLDEN_SWORD, OrevolutionTags.Items.TUNGSTEN_INGOTS, Tags.Items.INGOTS_GOLD, RegItems.TUNGSTEN_SWORD, "tungsten", "gold", consumer);
-        doubleSmithing(Items.GOLDEN_PICKAXE, OrevolutionTags.Items.TUNGSTEN_INGOTS, Tags.Items.INGOTS_GOLD, RegItems.TUNGSTEN_PICKAXE, "tungsten", "gold", consumer);
-        doubleSmithing(Items.GOLDEN_SHOVEL, OrevolutionTags.Items.TUNGSTEN_INGOTS, Tags.Items.INGOTS_GOLD, RegItems.TUNGSTEN_SHOVEL, "tungsten", "gold", consumer);
-        doubleSmithing(Items.GOLDEN_HOE, OrevolutionTags.Items.TUNGSTEN_INGOTS, Tags.Items.INGOTS_GOLD, RegItems.TUNGSTEN_HOE, "tungsten", "gold", consumer);
-        doubleSmithing(Items.GOLDEN_AXE, OrevolutionTags.Items.TUNGSTEN_INGOTS, Tags.Items.INGOTS_GOLD, RegItems.TUNGSTEN_AXE, "tungsten", "gold", consumer);
-        doubleSmithing(Items.GOLDEN_HELMET, OrevolutionTags.Items.TUNGSTEN_INGOTS, Tags.Items.INGOTS_GOLD, RegItems.TUNGSTEN_HELMET, "tungsten", "gold", consumer);
-        doubleSmithing(Items.GOLDEN_CHESTPLATE, OrevolutionTags.Items.TUNGSTEN_INGOTS, Tags.Items.INGOTS_GOLD, RegItems.TUNGSTEN_CHESTPLATE, "tungsten", "gold", consumer);
-        doubleSmithing(Items.GOLDEN_LEGGINGS, OrevolutionTags.Items.TUNGSTEN_INGOTS, Tags.Items.INGOTS_GOLD, RegItems.TUNGSTEN_LEGGINGS, "tungsten", "gold", consumer);
-        doubleSmithing(Items.GOLDEN_BOOTS, OrevolutionTags.Items.TUNGSTEN_INGOTS, Tags.Items.INGOTS_GOLD, RegItems.TUNGSTEN_BOOTS, "tungsten", "gold", consumer);
+        doubleSmithing(ModItems.GOLDEN_KNIFE.get(), OrevolutionTags.Items.TUNGSTEN_INGOTS, Tags.Items.INGOTS_GOLD, FDRegistry.TUNGSTEN_KNIFE.get(), "tungsten", consumer);
+        doubleSmithing(ItemsInit.GOLDEN_SHIELD.get(), OrevolutionTags.Items.TUNGSTEN_INGOTS, Tags.Items.INGOTS_GOLD, RegItems.TUNGSTEN_SHIELD.get(), "tungsten", consumer);
+        doubleSmithing(Items.GOLDEN_SWORD, OrevolutionTags.Items.TUNGSTEN_INGOTS, Tags.Items.INGOTS_GOLD, RegItems.TUNGSTEN_SWORD, "tungsten", consumer);
+        doubleSmithing(Items.GOLDEN_PICKAXE, OrevolutionTags.Items.TUNGSTEN_INGOTS, Tags.Items.INGOTS_GOLD, RegItems.TUNGSTEN_PICKAXE, "tungsten", consumer);
+        doubleSmithing(Items.GOLDEN_SHOVEL, OrevolutionTags.Items.TUNGSTEN_INGOTS, Tags.Items.INGOTS_GOLD, RegItems.TUNGSTEN_SHOVEL, "tungsten", consumer);
+        doubleSmithing(Items.GOLDEN_HOE, OrevolutionTags.Items.TUNGSTEN_INGOTS, Tags.Items.INGOTS_GOLD, RegItems.TUNGSTEN_HOE, "tungsten", consumer);
+        doubleSmithing(Items.GOLDEN_AXE, OrevolutionTags.Items.TUNGSTEN_INGOTS, Tags.Items.INGOTS_GOLD, RegItems.TUNGSTEN_AXE, "tungsten", consumer);
+        doubleSmithing(Items.GOLDEN_HELMET, OrevolutionTags.Items.TUNGSTEN_INGOTS, Tags.Items.INGOTS_GOLD, RegItems.TUNGSTEN_HELMET, "tungsten", consumer);
+        doubleSmithing(Items.GOLDEN_CHESTPLATE, OrevolutionTags.Items.TUNGSTEN_INGOTS, Tags.Items.INGOTS_GOLD, RegItems.TUNGSTEN_CHESTPLATE, "tungsten", consumer);
+        doubleSmithing(Items.GOLDEN_LEGGINGS, OrevolutionTags.Items.TUNGSTEN_INGOTS, Tags.Items.INGOTS_GOLD, RegItems.TUNGSTEN_LEGGINGS, "tungsten", consumer);
+        doubleSmithing(Items.GOLDEN_BOOTS, OrevolutionTags.Items.TUNGSTEN_INGOTS, Tags.Items.INGOTS_GOLD, RegItems.TUNGSTEN_BOOTS, "tungsten", consumer);
 
-        smithingAether(ModItems.NETHERITE_KNIFE.get(), FDRegistry.AETHERSTEEL_KNIFE.get()).save(consumer, lc("aethersteel_from_knife"));
-        smithingAether(ItemsInit.NETHERITE_SHIELD.get(), RegItems.AETHERSTEEL_SHIELD).save(consumer, lc("aethersteel_from_shield"));
-        smithingAether(Items.NETHERITE_SWORD, RegItems.AETHERSTEEL_SWORD).save(consumer, lc("aethersteel_from_sword"));
-        smithingAether(Items.NETHERITE_PICKAXE, RegItems.AETHERSTEEL_PICKAXE).save(consumer, lc("aethersteel_from_pickaxe"));
-        smithingAether(Items.NETHERITE_AXE, RegItems.AETHERSTEEL_AXE).save(consumer, lc("aethersteel_from_axe"));
-        smithingAether(Items.NETHERITE_SHOVEL, RegItems.AETHERSTEEL_SHOVEL).save(consumer, lc("aethersteel_from_shovel"));
-        smithingAether(Items.NETHERITE_HOE, RegItems.AETHERSTEEL_HOE).save(consumer, lc("aethersteel_from_hoe"));
+        smithingAether(ModItems.NETHERITE_KNIFE.get(), FDRegistry.AETHERSTEEL_KNIFE.get()).save(consumer, lc("aethersteel_knife_from_smithing"));
+        smithingAether(ItemsInit.NETHERITE_SHIELD.get(), RegItems.AETHERSTEEL_SHIELD).save(consumer, lc("aethersteel_shield_from_smithing"));
+        smithingAether(Items.NETHERITE_SWORD, RegItems.AETHERSTEEL_SWORD).save(consumer, lc("aethersteel_sword_from_smithing"));
+        smithingAether(Items.NETHERITE_PICKAXE, RegItems.AETHERSTEEL_PICKAXE).save(consumer, lc("aethersteel_pickaxe_from_smithing"));
+        smithingAether(Items.NETHERITE_AXE, RegItems.AETHERSTEEL_AXE).save(consumer, lc("aethersteel_axe_from_smithing"));
+        smithingAether(Items.NETHERITE_SHOVEL, RegItems.AETHERSTEEL_SHOVEL).save(consumer, lc("aethersteel_shovel_from_smithing"));
+        smithingAether(Items.NETHERITE_HOE, RegItems.AETHERSTEEL_HOE).save(consumer, lc("aethersteel_hoe_from_smithing"));
         smithingAether(Items.NETHERITE_HELMET, RegItems.AETHERSTEEL_HELMET).save(consumer, lc("aethersteel_helmet_from_smithing"));
         smithingAether(Items.NETHERITE_CHESTPLATE, RegItems.AETHERSTEEL_CHESTPLATE).save(consumer, lc("aethersteel_chestplate_from_smithing"));
         smithingAether(Items.NETHERITE_LEGGINGS, RegItems.AETHERSTEEL_LEGGINGS).save(consumer, lc("aethersteel_leggings_from_smithing"));
@@ -1031,6 +1032,19 @@ public class GENRecipes extends BlueprintRecipeProvider {
                 .require(OrevolutionTags.Items.TIN_INGOTS)
                 .requiresHeat(HeatCondition.HEATED)
                 .build(consumer.withConditions(RegConditionSerializer.Conditions.ALLOW_BRONZE_ALLOY));
+
+        basicWeapon("tin", Ingredient.of(OrevolutionTags.Items.TIN_INGOTS), RegItems.TIN_NUGGET, RegItems.TIN_INGOT, false, consumer);
+        basicWeapon("cassiterite", Ingredient.of(OrevolutionTags.Items.CASSITERITE_INGOTS), RegItems.CASSITERITE_NUGGET, RegItems.CASSITERITE_INGOT, false, consumer);
+        basicWeapon("tungsten", Ingredient.of(OrevolutionTags.Items.TUNGSTEN_INGOTS), RegItems.TUNGSTEN_NUGGET, RegItems.TUNGSTEN_INGOT, false, consumer);
+        basicWeapon("platinum", Ingredient.of(OrevolutionTags.Items.PLATINUM_INGOTS), RegItems.PLATINUM_NUGGET, RegItems.PLATINUM_INGOT, false, consumer);
+        basicWeapon("moonstone", Ingredient.of(RegBlocks.MOONSTONE), null, RegBlocks.MOONSTONE, false, consumer);
+        basicWeapon("livingstone", Ingredient.of(OrevolutionTags.Items.LIVINGSTONE_BLOCKS), RegItems.LIVINGSTONE_SHARD, RegBlocks.LIVINGSTONE_BLOCK, true, consumer);
+        basicWeapon("verdite", Ingredient.of(OrevolutionTags.Items.VERDITE_INGOTS), RegItems.VERDITE_NUGGET, RegItems.VERDITE_INGOT, false, consumer);
+
+        basicWeapon("aethersteel", "netherite", Ingredient.of(OrevolutionTags.Items.AETHERSTEEL_OR_ENDERITE), Ingredient.of(Tags.Items.INGOTS_NETHERITE), consumer);
+        basicWeapon("moonstone", "platinum", Ingredient.of(RegBlocks.MOONSTONE), Ingredient.of(OrevolutionTags.Items.PLATINUM_INGOTS), consumer);
+        basicWeapon("tungsten", "golden", Ingredient.of(OrevolutionTags.Items.TUNGSTEN_INGOTS), Ingredient.of(Tags.Items.INGOTS_GOLD), consumer);
+        basicWeapon("steel", "iron", Ingredient.of(OrevolutionTags.Items.STEEL_INGOTS), Ingredient.of(Tags.Items.INGOTS_IRON), consumer);
     }
 
     public void ore(ItemLike result, Ingredient ingredients, int time, float xp, String group, RecipeOutput consumer) {
@@ -1038,6 +1052,109 @@ public class GENRecipes extends BlueprintRecipeProvider {
         oreBlastingRecipe(result, ingredients, time / 2, xp, group, consumer);
     }
 
+    public List<Item> getBasicWeapons(String tier) {
+        List<Item> items = new ArrayList<>(List.of());
+        for (String type : new String[]{"club", "dagger", "quarterstaff", "spear", "hammer", "glaive"}) {
+            items.add(BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(ModList.BASICWEAPONS.getId(), tier + "_" + type)));
+        }
+        return items;
+    }
+
+    public void basicWeapon(String tier, String previousTier, Ingredient item, Ingredient downgradeItem, RecipeOutput consumer) {
+        for(int i = 0; i < getBasicWeapons(tier).size(); i++) {
+            if(tier.equals("aethersteel")) {
+                smithingAether(getBasicWeapons(previousTier).get(i), getBasicWeapons(tier).get(i)).save(consumer, lc(getItemName(getBasicWeapons(tier).get(i)) + "_from_smithing_basicweapons"));
+
+                continue;
+            }
+            doubleSmithing(getBasicWeapons(previousTier).get(i), item, downgradeItem, getBasicWeapons(tier).get(i), tier, consumer, "_basicweapons");
+        }
+    }
+
+    public void basicWeapon(String tier, Ingredient item, ItemLike nugget, ItemLike has, boolean useNuggetStick, RecipeOutput consumer) {
+        Item club = getBasicWeapons(tier).get(0);
+        Item dagger = getBasicWeapons(tier).get(1);
+        Item quartertsaff = getBasicWeapons(tier).get(2);
+        Item spear = getBasicWeapons(tier).get(3);
+        Item hammer = getBasicWeapons(tier).get(4);
+        Item glaive = getBasicWeapons(tier).get(5);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, glaive)
+                .pattern(" BB")
+                .pattern("BA ")
+                .pattern("A  ")
+                .define('A', useNuggetStick? nugget : Items.STICK)
+                .define('B', item)
+                .unlockedBy("has_" + tier, has(has)).save(consumer, lc(tier + "_glaive_basicweapons"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, club)
+                .pattern(" B")
+                .pattern("B ")
+                .pattern("A ")
+                .define('A', useNuggetStick? nugget : Items.STICK)
+                .define('B', item)
+                .unlockedBy("has_" + tier, has(has)).save(consumer, lc(tier + "_club_variant_basicweapons"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, club)
+                .pattern("B ")
+                .pattern(" B")
+                .pattern(" A")
+                .define('A', useNuggetStick? nugget : Items.STICK)
+                .define('B', item)
+                .unlockedBy("has_" + tier, has(has)).save(consumer, lc(tier + "_club_basicweapons"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, dagger)
+                .pattern("B")
+                .pattern("A")
+                .define('A', useNuggetStick? nugget : Items.STICK)
+                .define('B', item)
+                .unlockedBy("has_" + tier, has(has)).save(consumer, lc(tier + "_dagger_basicweapons"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, quartertsaff)
+                .pattern("  B")
+                .pattern(" A ")
+                .pattern("B  ")
+                .define('A', useNuggetStick? nugget : Items.STICK)
+                .define('B', item)
+                .unlockedBy("has_" + tier, has(has)).save(consumer, lc(tier + "_quarterstaff_basicweapons"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, spear)
+                .pattern("  B")
+                .pattern(" A ")
+                .pattern("A  ")
+                .define('A', useNuggetStick? nugget : Items.STICK)
+                .define('B', item)
+                .unlockedBy("has_" + tier, has(has)).save(consumer, lc(tier + "_spear_basicweapons"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, hammer)
+                .pattern("BBB")
+                .pattern("BAB")
+                .pattern(" A ")
+                .define('A', useNuggetStick? nugget : Items.STICK)
+                .define('B', item)
+                .unlockedBy("has_" + tier, has(has)).save(consumer, lc(tier + "_hammer_basicweapons"));
+
+        if(nugget != null && !useNuggetStick) {
+            Ingredient smeltable = Ingredient.of(club, hammer, dagger, quartertsaff, spear, glaive);
+
+            SimpleCookingRecipeBuilder.smelting(smeltable, RecipeCategory.MISC, nugget, 0.1F, 200)
+                    .unlockedBy(getHasName(club), has(club))
+                    .unlockedBy(getHasName(hammer), has(hammer))
+                    .unlockedBy(getHasName(dagger), has(dagger))
+                    .unlockedBy(getHasName(quartertsaff), has(quartertsaff))
+                    .unlockedBy(getHasName(spear), has(spear))
+                    .unlockedBy(getHasName(glaive), has(glaive))
+                    .save(consumer, lc(getSmeltingRecipeName(nugget) + "_basicweapons"));
+            SimpleCookingRecipeBuilder.blasting(smeltable, RecipeCategory.MISC, nugget, 0.1F, 200)
+                    .unlockedBy(getHasName(club), has(club))
+                    .unlockedBy(getHasName(hammer), has(hammer))
+                    .unlockedBy(getHasName(dagger), has(dagger))
+                    .unlockedBy(getHasName(quartertsaff), has(quartertsaff))
+                    .unlockedBy(getHasName(spear), has(spear))
+                    .unlockedBy(getHasName(glaive), has(glaive))
+                    .save(consumer, lc(getBlastingRecipeName(nugget) + "_basicweapons"));
+        }
+    }
 
     public <R extends StandardProcessingRecipe<?>> StandardProcessingRecipe.Builder<R> processing(StandardProcessingRecipe.Factory<R> factory, String id) {
         return new StandardProcessingRecipe.Builder<>(factory, lc(id));
@@ -1259,41 +1376,34 @@ public class GENRecipes extends BlueprintRecipeProvider {
     }
 
     public void doubleSmithing(ItemLike input, ItemLike material, ItemLike downgradeMaterial, ItemLike result, RecipeOutput consumer) {
-        basicSmithing(input, material, result).save(consumer, lc(getItemName(result) + "_from_smithing"));
-        basicDowngrade(result, downgradeMaterial, input).save(consumer, lc(getItemName(result) + "_downgrade_from_smithing"));
+        doubleSmithing(input, Ingredient.of(material), Ingredient.of(downgradeMaterial), result, getHasName(material), consumer, "");
     }
 
-    public void doubleSmithing(ItemLike input, TagKey<Item> material, TagKey<Item> downgradeMaterial, ItemLike result, String has, String hasDowngrade, RecipeOutput consumer) {
-        basicSmithing(input, material, result, has).save(consumer, lc(getItemName(result) + "_from_smithing"));
-        basicDowngrade(result, downgradeMaterial, input, hasDowngrade).save(consumer, lc(getItemName(result) + "_downgrade_from_smithing"));
+    public void doubleSmithing(ItemLike input, TagKey<Item> material, TagKey<Item> downgradeMaterial, ItemLike result, String has, RecipeOutput consumer) {
+        doubleSmithing(input, Ingredient.of(material), Ingredient.of(downgradeMaterial), result, has, consumer, "");
     }
 
-    public void doubleSmithing(ItemLike input, ItemLike material, TagKey<Item> downgradeMaterial, ItemLike result, String hasDowngrade, RecipeOutput consumer) {
-        basicSmithing(input, material, result).save(consumer, lc(getItemName(result) + "_from_smithing"));
-        basicDowngrade(result, downgradeMaterial, input, hasDowngrade).save(consumer, lc(getItemName(result) + "_downgrade_from_smithing"));
+    public void doubleSmithing(ItemLike input, ItemLike material, TagKey<Item> downgradeMaterial, ItemLike result, RecipeOutput consumer) {
+        doubleSmithing(input, Ingredient.of(material), Ingredient.of(downgradeMaterial), result, getHasName(material), consumer, "");
     }
 
     public void doubleSmithing(ItemLike input, TagKey<Item> material, ItemLike downgradeMaterial, ItemLike result, String has, RecipeOutput consumer) {
-        basicSmithing(input, material, result, has).save(consumer, lc(getItemName(result) + "_from_smithing"));
-        basicDowngrade(result, downgradeMaterial, input).save(consumer, lc(getItemName(result) + "_downgrade_from_smithing"));
+        doubleSmithing(input, Ingredient.of(material), Ingredient.of(downgradeMaterial), result, has, consumer, "");
     }
 
-    public SmithingTransformRecipeBuilder basicSmithing(ItemLike input, TagKey<Item> material, ItemLike result, String has) {
-        return SmithingTransformRecipeBuilder.smithing(Ingredient.of(RegItems.BASIC_TEMPLATE), Ingredient.of(input), Ingredient.of(material), RecipeCategory.MISC, result.asItem())
-                .unlocks("has_" + has, has(material));
+    public void doubleSmithing(ItemLike input, Ingredient material, Ingredient downgradeMaterial, ItemLike result, String has, RecipeOutput consumer, String saveID) {
+        basicSmithing(input, material, result, has).save(consumer, lc(getItemName(result) + "_from_smithing" + saveID));
+        basicDowngrade(result, downgradeMaterial, input, has + "_downgrade").save(consumer.withConditions(new NotCondition(CC)), lc(getItemName(result) + "_downgrade_from_smithing" + saveID));
     }
 
-    public SmithingTransformRecipeBuilder basicSmithing(ItemLike input, ItemLike material, ItemLike result) {
-        return smithingRecipe(input, material, RegItems.BASIC_TEMPLATE, result);
+    public SmithingTransformRecipeBuilder basicSmithing(ItemLike input, Ingredient material, ItemLike result, String has) {
+        return SmithingTransformRecipeBuilder.smithing(Ingredient.of(RegItems.BASIC_TEMPLATE), Ingredient.of(input), material, RecipeCategory.MISC, result.asItem())
+                .unlocks("has_basic_template", has(RegItems.BASIC_TEMPLATE));
     }
 
-    public SmithingTransformRecipeBuilder basicDowngrade(ItemLike input, TagKey<Item> material, ItemLike result, String has) {
-        return SmithingTransformRecipeBuilder.smithing(Ingredient.of(RegItems.DOWNGRADE_TEMPLATE), Ingredient.of(input), Ingredient.of(material), RecipeCategory.MISC, result.asItem())
-                .unlocks("has_" + has, has(material));
-    }
-
-    public SmithingTransformRecipeBuilder basicDowngrade(ItemLike input, ItemLike material, ItemLike result) {
-        return smithingRecipe(input, material, RegItems.DOWNGRADE_TEMPLATE, result);
+    public SmithingTransformRecipeBuilder basicDowngrade(ItemLike input, Ingredient material, ItemLike result, String has) {
+        return SmithingTransformRecipeBuilder.smithing(Ingredient.of(RegItems.DOWNGRADE_TEMPLATE), Ingredient.of(input), material, RecipeCategory.MISC, result.asItem())
+                .unlocks("has_downgrade_template", has(RegItems.DOWNGRADE_TEMPLATE));
     }
 
     private void makeToolsExtra(ItemLike sword, ItemLike pickaxe, ItemLike axe, ItemLike shovel, ItemLike hoe, ItemLike knife, ItemLike shield, ItemLike SPEAR_OVERHERE_JUSTDIEALREADY, ItemLike itemIn, ItemLike itemInS, RecipeOutput consumer) {
@@ -1504,5 +1614,5 @@ public class GENRecipes extends BlueprintRecipeProvider {
     public static final ModLoadedCondition SB = new ModLoadedCondition(ModList.SPEARS.getId());
     public static final ModLoadedCondition VB = new ModLoadedCondition(ModList.VANILLABACKPORT.getId());
 
-
+    public static final ModLoadedCondition CC = new ModLoadedCondition(ModList.CAVERNSANDCHASMS.getId());
 }

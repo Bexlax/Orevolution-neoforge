@@ -3,9 +3,12 @@ package net.bexla.orevolution.init;
 import com.blackgear.vanillabackport.common.registries.items.ModToolMaterials;
 import com.github.smallinger.copperagebackport.item.armor.CopperArmorMaterial;
 import com.github.smallinger.copperagebackport.item.tools.CopperTier;
+import com.jerrylu086.oooh_pinky.OoohPinky;
+import com.jerrylu086.oooh_pinky.items.tiers.ModItemTier;
 import com.phantomwing.thesilverage.armor.ModArmorMaterials;
 import com.phantomwing.thesilverage.tool.ModTiers;
 import com.teamabnormals.caverns_and_chasms.core.other.CCTiers;
+import com.teamabnormals.caverns_and_chasms.core.registry.CCAttributes;
 import galena.oreganized.argentum.index.ArgentumAttributes;
 import galena.oreganized.argentum.index.ArgentumItems;
 import galena.oreganized.electrum.index.ElectrumItems;
@@ -18,7 +21,9 @@ import net.bexla.orevolution.content.data.powers.tools.*;
 import net.bexla.orevolution.content.data.utility.Operator;
 import net.bexla.orevolution.content.data.utility.OrevolutionTags;
 import net.bexla.orevolution.content.data.utility.OrevolutionUtils;
+import net.bexla.orevolution.content.interfaces.IArmorPower;
 import net.bexla.orevolution.content.interfaces.IConditional;
+import net.bexla.orevolution.content.interfaces.IToolPower;
 import net.bexla.orevolution.content.types.ArmorPowerRegistry;
 import net.bexla.orevolution.content.types.ItemPowerRegistry;
 import net.bexla.orevolution.content.types.TierModifiers;
@@ -32,9 +37,11 @@ import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ArmorMaterials;
 import net.minecraft.world.item.Tiers;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import static net.bexla.orevolution.Orevolution.lc;
@@ -144,19 +151,24 @@ public class RegTierCapabilities {
                 )
         );
 
+        IArmorPower aethersteel = new OrevolutionArmorPower("aethersteel", IConditional.always()); // Power is handled in net.bexla.orevolution.events.MiscSubscriber
+        List<IArmorPower> aethersteelPowers = new ArrayList<>(List.of(
+                new ArmorReduceDamageType("diamond_armor", IConditional.always(), OrevolutionTags.Misc.IS_KINETIC, OrevolutionConfig.POWERS.aethersteelResidualDamage.get()),
+                new ArmorGrantEffects("armor_wearer_grants", IConditional.always(), 80, OrevolutionConfig.POWERS.aethersteelHealthBoostAmplifier.get(), MobEffects.HEALTH_BOOST),
+                aethersteel
+        ));
+
+        aethersteelPowers.removeIf(d -> d.equals(aethersteel) && !OrevolutionConfig.POWERS.aethersteelKeepOnDeath.get());
+
         TierModifiers.getMaterialFromGroup(TierGroups.AETHERSTEEL).forEach(d ->
                 ArmorPowerRegistry.register(OrevolutionConfig.POWERS.aethersteelArmorPowers, d,
-                        new ArmorMultiPower(List.of(
-                                new ArmorReduceDamageType("diamond_armor", IConditional.always(), OrevolutionTags.Misc.IS_KINETIC, OrevolutionConfig.POWERS.aethersteelResidualDamage.get()),
-                                new ArmorGrantEffects("armor_wearer_grants", IConditional.always(), 80, OrevolutionConfig.POWERS.aethersteelHealthBoostAmplifier.get(), MobEffects.HEALTH_BOOST),
-                                new OrevolutionArmorPower("aethersteel", IConditional.always()) // Power is handled in net.bexla.orevolution.events.MiscSubscriber
-                        ))
+                        new ArmorMultiPower(aethersteelPowers)
                 )
         );
 
         ArmorPowerRegistry.register(OrevolutionConfig.POWERS.livingstoneArmorPowers, OrevolutionTiers.ArmorMaterials.LIVINGSTONE,
                 new ArmorMultiPower(List.of(
-                        new ArmorRegeneration("regenerates_daylight", IConditional.isReceivingDayLight(),
+                        new ArmorRestauration("regenerates_daylight", IConditional.isReceivingDayLight(),
                                 OrevolutionConfig.POWERS.livingstoneArmorDuraRegenPerTick.get(), OrevolutionConfig.POWERS.livingstoneArmorDuraRegenCooldown.get()),
                         new ArmorGrantEffects("armor_wearer_grants_daylight", IConditional.isReceivingDayLight(),
                                 60, OrevolutionConfig.POWERS.livingstoneRegenerationAmplifier.get(), MobEffects.REGENERATION)
@@ -164,7 +176,7 @@ public class RegTierCapabilities {
         );
         ArmorPowerRegistry.register(OrevolutionConfig.POWERS.verditeArmorPowers, OrevolutionTiers.ArmorMaterials.VERDITE,
                 new ArmorMultiPower(List.of(
-                        new ArmorRegeneration("regenerates_daylight", IConditional.isReceivingDayLight(),
+                        new ArmorRestauration("regenerates_daylight", IConditional.isReceivingDayLight(),
                                 OrevolutionConfig.POWERS.verditeDuraRegenPerTick.get(), OrevolutionConfig.POWERS.verditeDuraRegenCooldown.get()),
                         new ArmorGrantEffects("armor_wearer_grants_daylight", IConditional.isReceivingDayLight(),
                                 OrevolutionConfig.POWERS.verditeRegenerationTime.get(), OrevolutionConfig.POWERS.verditeRegenerationAmplifier.get(), MobEffects.REGENERATION)
@@ -225,20 +237,99 @@ public class RegTierCapabilities {
                 )
         );
 
-        TierModifiers.getMaterialFromGroup(TierGroups.OXIDIZING_COPPER).forEach(d ->
-                ArmorPowerRegistry.register(OrevolutionConfig.MODCOMPAT.oxidizingCopperArmorPowers, d,
+        TierModifiers.getMaterialFromGroup(TierGroups.EXPOSED_COPPER).forEach(d ->
+                ArmorPowerRegistry.register(OrevolutionConfig.MODCOMPAT.exposedCopperArmorPowers, d,
                         new ArmorMultiPower(List.of(
                                 new ArmorExtendPickUp("armor_extended_pickup", IConditional.always(),
-                                        OrevolutionConfig.MODCOMPAT.oxidizingCopperExtendPickupRangeAttribute.get()),
+                                        OrevolutionConfig.MODCOMPAT.exposedCopperExtendPickupRangeAttribute.get()),
                                 new ArmorModifyAttribute("attribute_increase", IConditional.always(),
                                         Attributes.BLOCK_INTERACTION_RANGE,
                                         lc("oxidizing_copper_reach_orevolution"),
-                                        OrevolutionConfig.MODCOMPAT.oxidizingCopperBlockInteractionRangeAttribute.get(),
+                                        OrevolutionConfig.MODCOMPAT.exposedCopperBlockInteractionRangeAttribute.get(),
                                         AttributeModifier.Operation.ADD_VALUE
                                 )
                         ))
                 )
         );
+
+        TierModifiers.getMaterialFromGroup(TierGroups.WEATHERED_COPPER).forEach(d ->
+                ArmorPowerRegistry.register(OrevolutionConfig.MODCOMPAT.weatheredCopperArmorPowers, d,
+                        new ArmorMultiPower(List.of(
+                                new ArmorExtendPickUp("armor_extended_pickup", IConditional.always(),
+                                        OrevolutionConfig.MODCOMPAT.weatheredCopperExtendPickupRangeAttribute.get()),
+                                new ArmorModifyAttribute("attribute_increase", IConditional.always(),
+                                        Attributes.BLOCK_INTERACTION_RANGE,
+                                        lc("oxidizing_copper_reach_orevolution"),
+                                        OrevolutionConfig.MODCOMPAT.weatheredCopperBlockInteractionRangeAttribute.get(),
+                                        AttributeModifier.Operation.ADD_VALUE
+                                )
+                        ))
+                )
+        );
+
+        TierModifiers.getMaterialFromGroup(TierGroups.OXIDIZED_COPPER).forEach(d ->
+                ArmorPowerRegistry.register(OrevolutionConfig.MODCOMPAT.oxidizedCopperArmorPowers, d,
+                        new ArmorMultiPower(List.of(
+                                new ArmorExtendPickUp("armor_extended_pickup", IConditional.always(),
+                                        OrevolutionConfig.MODCOMPAT.oxidizedCopperExtendPickupRangeAttribute.get()),
+                                new ArmorModifyAttribute("attribute_increase", IConditional.always(),
+                                        Attributes.BLOCK_INTERACTION_RANGE,
+                                        lc("oxidizing_copper_reach_orevolution"),
+                                        OrevolutionConfig.MODCOMPAT.oxidizedCopperBlockInteractionRangeAttribute.get(),
+                                        AttributeModifier.Operation.ADD_VALUE
+                                )
+                        ))
+                )
+        );
+
+        TierModifiers.getMaterialFromGroup(TierGroups.ROSE_GOLD).forEach(d ->
+                ArmorPowerRegistry.register(OrevolutionConfig.MODCOMPAT.roseGoldArmorPowers, d,
+                        new ArmorMultiPower(List.of(
+                                new ArmorExtendPickUp("armor_extended_pickup", IConditional.always(),
+                                        OrevolutionConfig.MODCOMPAT.roseGoldExtendPickupRangeAttribute.get()),
+                                new ArmorModifyAttribute("attribute_increase", IConditional.always(),
+                                        Attributes.BLOCK_INTERACTION_RANGE,
+                                        lc("rose_gold_reach_orevolution"),
+                                        OrevolutionConfig.MODCOMPAT.roseGoldBlockInteractionRangeAttribute.get(),
+                                        AttributeModifier.Operation.ADD_VALUE
+                                )
+                        ))
+                )
+        );
+
+        if(ModList.CAVERNSANDCHASMS.isLoaded()) {
+            ArmorPowerRegistry.register(OrevolutionConfig.MODCOMPAT.necromiumArmorPowers, CCTiers.CCArmorMaterials.NECROMIUM,
+                    new ArmorMultiPower(List.of(
+                            new ArmorPreventDeath("prevent_death", IConditional.always(), OrevolutionConfig.MODCOMPAT.necromiumSacrificeTime.get(), OrevolutionConfig.MODCOMPAT.necromiumSacrificeAmplifier.get(), RegMobEffects.SACRIFICE,
+                                    OrevolutionConfig.MODCOMPAT.necromiumRecoveredHealth.get().floatValue(), OrevolutionConfig.MODCOMPAT.necromiumInvulnerabilityTime.get(), OrevolutionConfig.MODCOMPAT.necromiumArmorDamagePercent.get()),
+                            new ArmorModifyAttribute("attribute_increase", IConditional.always(),
+                                    CCAttributes.SLOWNESS_RETRIBUTION,
+                                    lc("necromium_slowness_retribution_orevolution"),
+                                    OrevolutionConfig.MODCOMPAT.necromiumSlownessRetributionAttribute.get(),
+                                    AttributeModifier.Operation.ADD_VALUE
+                            )
+                    ))
+            );
+
+            IArmorPower sanguine = new OrevolutionArmorPower("sanguine", IConditional.always(), new Object[] {OrevolutionConfig.MODCOMPAT.sanguineVisibility.get()}); // vagueposting
+            List<IArmorPower> sanguinePowers = new ArrayList<>(List.of(
+                    new ArmorGrantEffects("armor_wearer_grants", IConditional.playerHPPercentage(OrevolutionConfig.MODCOMPAT.sanguinePercentage.get().floatValue(), OrevolutionConfig.MODCOMPAT.sanguinePercentageLowerThan.get()),
+                            OrevolutionConfig.MODCOMPAT.sanguineResistanceTime.get(), OrevolutionConfig.MODCOMPAT.sanguineResistanceAmplifier.get(), MobEffects.DAMAGE_RESISTANCE),
+                    new ArmorModifyAttribute("attribute_increase", IConditional.always(),
+                            CCAttributes.LIFESTEAL,
+                            lc("sanguine_lifesteal_orevolution"),
+                            OrevolutionConfig.MODCOMPAT.sanguineLifestealAttribute.get(),
+                            AttributeModifier.Operation.ADD_VALUE
+                    ),
+                    sanguine
+            ));
+
+            sanguinePowers.removeIf(d -> d.equals(sanguine) && OrevolutionConfig.MODCOMPAT.sanguineVisibility.get() == 1);
+
+            ArmorPowerRegistry.register(OrevolutionConfig.MODCOMPAT.sanguineArmorPowers, CCTiers.CCArmorMaterials.SANGUINE,
+                    new ArmorMultiPower(sanguinePowers)
+            );
+        }
         
         OrevolutionUtils.debug("Registered armor powers");
     }
@@ -321,7 +412,7 @@ public class RegTierCapabilities {
         TierModifiers.getTiersFromGroup(TierGroups.DIAMOND).forEach(d ->
                 ItemPowerRegistry.register(d, OrevolutionConfig.POWERS.diamondToolPowers, OrevolutionConfig.POWERS.diamondWeaponPowers,
                         new ToolModifyMiningSpeed("hardness_speed", IConditional.always(),
-                                (stack, state, s) -> s + state.getBlock().defaultDestroyTime(), "funny value"),
+                                (player, stack, state, s) -> s + state.getBlock().defaultDestroyTime(), "funny value"),
                         new ToolModifyDealtDamage("extra_damage_dealt", IConditional.targetHasArmor(), Operator.ADD, OrevolutionConfig.POWERS.diamondArmoredDamage.get().floatValue())
                 )
         );
@@ -334,17 +425,24 @@ public class RegTierCapabilities {
                 )
         );
 
+        IToolPower aethersteel = new OrevolutionToolPower("aethersteel", IConditional.always()); // Power is handled in net.bexla.orevolution.events.MiscSubscriber
+        List<IToolPower> aethersteelToolPowers = new ArrayList<>(List.of(
+                new ToolAutosmelt("autosmelt", IConditional.oneOf(IConditional.isBlockstateTaggedAs(OrevolutionTags.Blocks.AUTOSMELT))),
+                aethersteel
+        ));
+        List<IToolPower> aethersteelWeaponPowers = new ArrayList<>(List.of(
+                new ToolModifyDealtDamage("extra_damage_dealt", IConditional.targetHPPercentage(OrevolutionConfig.POWERS.aethersteelPercentage.get().floatValue(), OrevolutionConfig.POWERS.aethersteelPercentageLowerThan.get()),
+                        Operator.MULTIPLY_FORMAT_PERCENT, OrevolutionConfig.POWERS.aethersteelDamageMult.get().floatValue()),
+                aethersteel
+        ));
+
+        aethersteelToolPowers.removeIf(d -> d.equals(aethersteel) && !OrevolutionConfig.POWERS.aethersteelKeepOnDeath.get());
+        aethersteelWeaponPowers.removeIf(d -> d.equals(aethersteel) && !OrevolutionConfig.POWERS.aethersteelKeepOnDeath.get());
+
         TierModifiers.getTiersFromGroup(TierGroups.AETHERSTEEL).forEach(d ->
                 ItemPowerRegistry.register(d, OrevolutionConfig.POWERS.aethersteelToolPowers, OrevolutionConfig.POWERS.aethersteelWeaponPowers,
-                        new ToolMultiPower(List.of(
-                                new ToolAutosmelt("autosmelt", IConditional.oneOf(IConditional.isBlockstateTaggedAs(OrevolutionTags.Blocks.AUTOSMELT))),
-                                new OrevolutionToolPower("aethersteel", IConditional.always()) // Power is handled in net.bexla.orevolution.events.MiscSubscriber
-                        )),
-                        new ToolMultiPower(List.of(
-                                new ToolModifyDealtDamage("extra_damage_dealt", IConditional.targetHPPercentage(0.65f, true),
-                                        Operator.MULTIPLY_FORMAT_PERCENT, OrevolutionConfig.POWERS.aethersteelDamageMult.get().floatValue()),
-                                new OrevolutionToolPower("aethersteel", IConditional.always()) // Power is handled in net.bexla.orevolution.events.MiscSubscriber
-                        ))
+                        new ToolMultiPower(aethersteelToolPowers),
+                        new ToolMultiPower(aethersteelWeaponPowers)
                 )
         );
 
@@ -407,6 +505,59 @@ public class RegTierCapabilities {
                                 OrevolutionConfig.MODCOMPAT.copperMaxHitsDamage.get(), true)
                 )
         );
+
+        TierModifiers.getTiersFromGroup(TierGroups.EXPOSED_COPPER).forEach(d ->
+                ItemPowerRegistry.register(d, OrevolutionConfig.MODCOMPAT.copperToolPowers, OrevolutionConfig.MODCOMPAT.copperWeaponPowers,
+                        new ToolAddEffectPerBlockMined("consecutive_blocks_grants", IConditional.always(),
+                                MobEffects.DIG_SPEED, OrevolutionConfig.MODCOMPAT.copperMinBlocksHaste.get(), OrevolutionConfig.MODCOMPAT.copperTimeHaste.get(), OrevolutionConfig.MODCOMPAT.copperMaxHasteAmplifier.get()),
+                        new ToolDamageConsecutiveHits("consecutive_hits_damage", IConditional.always(),
+                                OrevolutionConfig.MODCOMPAT.copperMaxHitsDamage.get(), true)
+                )
+        );
+        TierModifiers.getTiersFromGroup(TierGroups.WEATHERED_COPPER).forEach(d ->
+                ItemPowerRegistry.register(d, OrevolutionConfig.MODCOMPAT.copperToolPowers, OrevolutionConfig.MODCOMPAT.copperWeaponPowers,
+                        new ToolAddEffectPerBlockMined("consecutive_blocks_grants", IConditional.always(),
+                                MobEffects.DIG_SPEED, OrevolutionConfig.MODCOMPAT.copperMinBlocksHaste.get(), OrevolutionConfig.MODCOMPAT.copperTimeHaste.get(), OrevolutionConfig.MODCOMPAT.copperMaxHasteAmplifier.get()),
+                        new ToolDamageConsecutiveHits("consecutive_hits_damage", IConditional.always(),
+                                OrevolutionConfig.MODCOMPAT.copperMaxHitsDamage.get(), true)
+                )
+        );
+        TierModifiers.getTiersFromGroup(TierGroups.OXIDIZED_COPPER).forEach(d ->
+                ItemPowerRegistry.register(d, OrevolutionConfig.MODCOMPAT.copperToolPowers, OrevolutionConfig.MODCOMPAT.copperWeaponPowers,
+                        new ToolAddEffectPerBlockMined("consecutive_blocks_grants", IConditional.always(),
+                                MobEffects.DIG_SPEED, OrevolutionConfig.MODCOMPAT.copperMinBlocksHaste.get(), OrevolutionConfig.MODCOMPAT.copperTimeHaste.get(), OrevolutionConfig.MODCOMPAT.copperMaxHasteAmplifier.get()),
+                        new ToolDamageConsecutiveHits("consecutive_hits_damage", IConditional.always(),
+                                OrevolutionConfig.MODCOMPAT.copperMaxHitsDamage.get(), true)
+                )
+        );
+
+        TierModifiers.getTiersFromGroup(TierGroups.ROSE_GOLD).forEach(d ->
+                ItemPowerRegistry.register(d, OrevolutionConfig.MODCOMPAT.roseGoldToolPowers, OrevolutionConfig.MODCOMPAT.roseGoldArmorPowers,
+                        new ToolModifyMiningSpeed("experience_speed", IConditional.always(),
+                                (player, stack, state, s)
+                                        -> s + (Math.min(player.experienceLevel, OrevolutionConfig.MODCOMPAT.roseGoldMaxSpeedXPLevel.get()) * OrevolutionConfig.MODCOMPAT.roseGoldSpeedXPLevelMultiplier.get().floatValue()),
+                                OrevolutionConfig.MODCOMPAT.roseGoldMaxSpeedXPLevel.get()),
+                        new ToolModifyDealtDamage("experience_damage", IConditional.always(),
+                                (stack, target, attacker, source, s) -> {
+                                    if(!(attacker instanceof Player player)) return s;
+                                    return s + (Math.min(player.experienceLevel, OrevolutionConfig.MODCOMPAT.roseGoldMaxDamageXPLevel.get()) * OrevolutionConfig.MODCOMPAT.roseGoldDamageXPLevelMultiplier.get().floatValue());
+                                }, OrevolutionConfig.MODCOMPAT.roseGoldMaxDamageXPLevel.get())
+                )
+        );
+
+        if(ModList.CAVERNSANDCHASMS.isLoaded()) {
+            ItemPowerRegistry.register(CCTiers.CCItemTiers.NECROMIUM, OrevolutionConfig.MODCOMPAT.necromiumToolPowers, OrevolutionConfig.MODCOMPAT.necromiumArmorPowers,
+                    new ToolModifyMiningSpeed("experience_speed", IConditional.always(),
+                            (player, stack, state, s)
+                                    -> s + (Math.min(player.experienceLevel, OrevolutionConfig.MODCOMPAT.necromiumMaxSpeedXPLevel.get()) * OrevolutionConfig.MODCOMPAT.necromiumSpeedXPLevelMultiplier.get().floatValue()),
+                            OrevolutionConfig.MODCOMPAT.necromiumMaxSpeedXPLevel.get()),
+                    new ToolModifyDealtDamage("experience_damage", IConditional.always(),
+                            (stack, target, attacker, source, s) -> {
+                                if(!(attacker instanceof Player player)) return s;
+                                return s + (Math.min(player.experienceLevel, OrevolutionConfig.MODCOMPAT.necromiumMaxDamageXPLevel.get()) * OrevolutionConfig.MODCOMPAT.necromiumDamageXPLevelMultiplier.get().floatValue());
+                            }, OrevolutionConfig.MODCOMPAT.necromiumMaxDamageXPLevel.get())
+            );
+        }
 
         OrevolutionUtils.debug("Registered tool powers");
     }
@@ -500,7 +651,6 @@ public class RegTierCapabilities {
                 OrevolutionConfig.TOOLSTATS.verditeHarvestRestrictions,
                 OrevolutionConfig.TOOLSTATS.verditeTieredItems);
 
-
         if(ModList.OELECTRUM.isLoaded()) {
             TierModifiers.registerDefaults(ElectrumItems.ELECTRUM_TIER, ElectrumItems.ELECTRUM_MATERIAL,
                     TierGroups.ELECTRUM,
@@ -534,13 +684,18 @@ public class RegTierCapabilities {
 
             TierModifiers.registerDefaults(CCTiers.CCItemTiers.COPPER, CCTiers.CCArmorMaterials.COPPER,
                     TierGroups.COPPER,
-                    OrevolutionConfig.MODCOMPAT.copperMaxUses,
+                    OrevolutionConfig.MODCOMPAT.copperMaxUsesCC,
                     OrevolutionConfig.MODCOMPAT.copperHarvestRestrictions,
                     OrevolutionConfig.MODCOMPAT.copperTieredItems);
-            TierModifiers.registerGroupID(TierGroups.COPPER, CCTiers.CCArmorMaterials.EXPOSED_COPPER);
 
-            TierModifiers.registerGroupID(TierGroups.OXIDIZING_COPPER, CCTiers.CCArmorMaterials.WEATHERED_COPPER);
-            TierModifiers.registerGroupID(TierGroups.OXIDIZING_COPPER, CCTiers.CCArmorMaterials.OXIDIZED_COPPER);
+            TierModifiers.registerGroupID(TierGroups.EXPOSED_COPPER, CCTiers.CCArmorMaterials.EXPOSED_COPPER);
+            TierModifiers.registerGroupID(TierGroups.WEATHERED_COPPER, CCTiers.CCArmorMaterials.WEATHERED_COPPER);
+            TierModifiers.registerGroupID(TierGroups.OXIDIZED_COPPER, CCTiers.CCArmorMaterials.OXIDIZED_COPPER);
+
+            TierModifiers.registerDefaults(CCTiers.CCItemTiers.NECROMIUM,
+                    OrevolutionConfig.MODCOMPAT.necromiumMaxUses,
+                    OrevolutionConfig.MODCOMPAT.necromiumHarvestRestrictions,
+                    OrevolutionConfig.MODCOMPAT.necromiumTieredItems);
         }
 
         if(ModList.COPPERAGE.isLoaded()) {
@@ -554,6 +709,14 @@ public class RegTierCapabilities {
         if(ModList.VANILLABACKPORT.isLoaded()) {
             TierModifiers.registerDefaults(ModToolMaterials.COPPER, com.blackgear.vanillabackport.common.registries.items.ModArmorMaterials.COPPER,
                     TierGroups.COPPER,
+                    OrevolutionConfig.MODCOMPAT.copperMaxUses,
+                    OrevolutionConfig.MODCOMPAT.copperHarvestRestrictions,
+                    OrevolutionConfig.MODCOMPAT.copperTieredItems);
+        }
+
+        if(ModList.PINKY.isLoaded()) {
+            TierModifiers.registerDefaults(ModItemTier.ROSE_GOLD, com.jerrylu086.oooh_pinky.registry.ModArmorMaterials.ROSE_GOLD,
+                    TierGroups.ROSE_GOLD,
                     OrevolutionConfig.MODCOMPAT.copperMaxUses,
                     OrevolutionConfig.MODCOMPAT.copperHarvestRestrictions,
                     OrevolutionConfig.MODCOMPAT.copperTieredItems);

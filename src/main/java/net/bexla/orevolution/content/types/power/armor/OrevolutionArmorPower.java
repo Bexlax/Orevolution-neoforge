@@ -16,12 +16,20 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class OrevolutionArmorPower implements IArmorPower {
-    private final String tooltip_id;
+    public final String tooltip_id;
     public final IConditional conditional;
+    public final Object[] objects;
 
     public OrevolutionArmorPower(String tooltipId, @NotNull IConditional conditional) {
         this.tooltip_id = tooltipId;
         this.conditional = conditional;
+        this.objects = new Object[0];
+    }
+
+    public OrevolutionArmorPower(String tooltipId, @NotNull IConditional conditional, Object[] objects) {
+        this.tooltip_id = tooltipId;
+        this.conditional = conditional;
+        this.objects = objects;
     }
 
     @Override
@@ -64,11 +72,7 @@ public class OrevolutionArmorPower implements IArmorPower {
     }
 
     public Object[] addTooltipValue() {
-        return new Object[0];
-    }
-
-    public String getTooltipID() {
-        return this.tooltip_id;
+        return this.objects;
     }
 
     public boolean condition(ItemStack stack, Level level, LivingEntity player, LivingEntity target) {

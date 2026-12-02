@@ -349,11 +349,11 @@ public class OrevolutionConfig {
             ironMinSpeedMult = builder
                     .gameRestart()
                     .translation("orevolution.config.iron_min_speed_mult")
-                    .defineInRange("iron_min_speed_mult", 0.75D, 0D, Double.MAX_VALUE);
+                    .defineInRange("iron_min_speed_mult", 0.85D, 0D, Double.MAX_VALUE);
             ironMaxSpeedMult = builder
                     .gameRestart()
                     .translation("orevolution.config.iron_max_speed_mult")
-                    .defineInRange("iron_max_speed_mult", 2.5D, 0D, Double.MAX_VALUE);
+                    .defineInRange("iron_max_speed_mult", 2D, 0D, Double.MAX_VALUE);
             ironExponentSpeedMult = builder
                     .gameRestart()
                     .translation("orevolution.config.iron_exponent_speed_mult")
@@ -365,11 +365,11 @@ public class OrevolutionConfig {
             ironMinDamageMult = builder
                     .gameRestart()
                     .translation("orevolution.config.iron_min_damage_mult")
-                    .defineInRange("iron_min_damage_mult", 0.75D, 0D, Double.MAX_VALUE);
+                    .defineInRange("iron_min_damage_mult", 0.85D, 0D, Double.MAX_VALUE);
             ironMaxDamageMult = builder
                     .gameRestart()
                     .translation("orevolution.config.iron_max_damage_mult")
-                    .defineInRange("iron_max_damage_mult", 2.5D, 0D, Double.MAX_VALUE);
+                    .defineInRange("iron_max_damage_mult", 2D, 0D, Double.MAX_VALUE);
             ironExponentDamageMult = builder
                     .gameRestart()
                     .translation("orevolution.config.iron_exponent_damage_mult")
@@ -441,7 +441,7 @@ public class OrevolutionConfig {
             platinumStrenghtAmplifier = builder
                     .gameRestart()
                     .translation("orevolution.config.platinum_strenght_amplifier")
-                    .defineInRange("platinum_strenght_amplifier", 1, 0, Integer.MAX_VALUE);
+                    .defineInRange("platinum_strenght_amplifier", 1, 0, 255);
 
             builder.pop();
 
@@ -481,11 +481,11 @@ public class OrevolutionConfig {
             moonstoneStrenghtAmplifier = builder
                     .gameRestart()
                     .translation("orevolution.config.moonstone_strenght_amplifier")
-                    .defineInRange("moonstone_strenght_amplifier", 1, 0, Integer.MAX_VALUE);
+                    .defineInRange("moonstone_strenght_amplifier", 1, 0, 255);
             moonstoneQuicknessAmplifier = builder
                     .gameRestart()
                     .translation("orevolution.config.moonstone_quickness_amplifier")
-                    .defineInRange("moonstone_quickness_amplifier", 1, 0, Integer.MAX_VALUE);
+                    .defineInRange("moonstone_quickness_amplifier", 1, 0, 255);
 
             builder.pop();
 
@@ -582,7 +582,7 @@ public class OrevolutionConfig {
             aethersteelHealthBoostAmplifier = builder
                     .gameRestart()
                     .translation("orevolution.config.aethersteel_health_boost_amplifier")
-                    .defineInRange("aethersteel_health_boost_amplifier", 1, 0, Integer.MAX_VALUE);
+                    .defineInRange("aethersteel_health_boost_amplifier", 1, 0, 255);
 
             builder.pop();
 
@@ -630,7 +630,7 @@ public class OrevolutionConfig {
             livingstonePetrifiedAmplifier = builder
                     .gameRestart()
                     .translation("orevolution.config.livingstone_petrified_amplifier")
-                    .defineInRange("livingstone_petrified_amplifier", 1, 0, Integer.MAX_VALUE);
+                    .defineInRange("livingstone_petrified_amplifier", 1, 0, 255);
 
             livingstoneArmorPowers = builder
                     .translation("orevolution.config.livingstone_armor_powers")
@@ -646,7 +646,7 @@ public class OrevolutionConfig {
             livingstoneRegenerationAmplifier = builder
                     .gameRestart()
                     .translation("orevolution.config.livingstone_regeneration_amplifier")
-                    .defineInRange("livingstone_regeneration_amplifier", 0, 0, Integer.MAX_VALUE);
+                    .defineInRange("livingstone_regeneration_amplifier", 0, 0, 255);
 
             builder.pop();
 
@@ -694,7 +694,7 @@ public class OrevolutionConfig {
             verditeSaturationAmplifier = builder
                     .gameRestart()
                     .translation("orevolution.config.verdite_saturation_amplifier")
-                    .defineInRange("verdite_saturation_amplifier", 0, 0, Integer.MAX_VALUE);
+                    .defineInRange("verdite_saturation_amplifier", 0, 0, 255);
 
             verditeArmorPowers = builder
                     .translation("orevolution.config.verdite_armor_powers")
@@ -714,7 +714,7 @@ public class OrevolutionConfig {
             verditeRegenerationAmplifier = builder
                     .gameRestart()
                     .translation("orevolution.config.verdite_regeneration_amplifier")
-                    .defineInRange("verdite_regeneration_amplifier", 0, 0, Integer.MAX_VALUE);
+                    .defineInRange("verdite_regeneration_amplifier", 0, 0, 255);
 
             builder.pop();
         }
@@ -1093,6 +1093,58 @@ public class OrevolutionConfig {
 
         public final ConfigValue<Boolean> invincibilityPerArmorPiece;
 
+        public final ConfigValue<Boolean> goldExperienceBoost;
+        public final ConfigValue<Boolean> silverMagicDamage;
+        public final ConfigValue<Boolean> silverMagicProtection;
+        public final ConfigValue<Boolean> necromiumSlowness;
+        public final ConfigValue<Boolean> lifestealPerArmorPiece;
+        public final ConfigValue<Boolean> slownessRetributionPerArmorPiece;
+        public final ConfigValue<Boolean> slownessPerArmorPiece;
+
+        public final ConfigValue<Boolean> roseGoldToolPowers;
+        public final ConfigValue<Integer> roseGoldMaxSpeedXPLevel;
+        public final ConfigValue<Double> roseGoldSpeedXPLevelMultiplier;
+
+        public final ConfigValue<Boolean> roseGoldWeaponPowers;
+        public final ConfigValue<Integer> roseGoldMaxDamageXPLevel;
+        public final ConfigValue<Double> roseGoldDamageXPLevelMultiplier;
+
+        public final ConfigValue<Boolean> roseGoldArmorPowers;
+        public final ConfigValue<Double> roseGoldExtendPickupRangeAttribute;
+        public final ConfigValue<Double> roseGoldBlockInteractionRangeAttribute;
+
+        public final ConfigValue<Integer> roseGoldMaxUses;
+        public final ConfigValue<List<? extends String>> roseGoldTieredItems;
+        public final ConfigValue<List<? extends String>> roseGoldHarvestRestrictions;
+
+        public final ConfigValue<Boolean> necromiumToolPowers;
+        public final ConfigValue<Integer> necromiumMaxSpeedXPLevel;
+        public final ConfigValue<Double> necromiumSpeedXPLevelMultiplier;
+
+        public final ConfigValue<Boolean> necromiumWeaponPowers;
+        public final ConfigValue<Integer> necromiumMaxDamageXPLevel;
+        public final ConfigValue<Double> necromiumDamageXPLevelMultiplier;
+
+        public final ConfigValue<Boolean> necromiumArmorPowers;
+        public final ConfigValue<Integer> necromiumSacrificeTime;
+        public final ConfigValue<Integer> necromiumSacrificeAmplifier;
+        public final ConfigValue<Double> necromiumArmorDamagePercent;
+        public final ConfigValue<Integer> necromiumInvulnerabilityTime;
+        public final ConfigValue<Double> necromiumRecoveredHealth;
+        public final ConfigValue<Double> necromiumSlownessRetributionAttribute;
+
+        public final ConfigValue<Integer> necromiumMaxUses;
+        public final ConfigValue<List<? extends String>> necromiumTieredItems;
+        public final ConfigValue<List<? extends String>> necromiumHarvestRestrictions;
+        
+        public final ConfigValue<Boolean> sanguineArmorPowers;
+        public final ConfigValue<Double> sanguineLifestealAttribute;
+        public final ConfigValue<Boolean> sanguinePercentageLowerThan;
+        public final ConfigValue<Double> sanguinePercentage;
+        public final ConfigValue<Integer> sanguineResistanceTime;
+        public final ConfigValue<Integer> sanguineResistanceAmplifier;
+        public final ConfigValue<Double> sanguineVisibility;
+
         public final ConfigValue<Boolean> electrumToolPowers;
         public final ConfigValue<Integer> electrumMinBlocksHaste;
         public final ConfigValue<Integer> electrumHasteTime;
@@ -1141,24 +1193,58 @@ public class OrevolutionConfig {
         public final ConfigValue<Double> copperBlockInteractionRangeAttribute;
 
         public final ConfigValue<Integer> copperMaxUses;
+        public final ConfigValue<Integer> copperMaxUsesCC;
+
         public final ConfigValue<List<? extends String>> copperTieredItems;
         public final ConfigValue<List<? extends String>> copperHarvestRestrictions;
 
-        public final ConfigValue<Boolean> oxidizingCopperToolPowers;
-        public final ConfigValue<Integer> oxidizingCopperMinBlocksHaste;
-        public final ConfigValue<Integer> oxidizingCopperTimeHaste;
-        public final ConfigValue<Integer> oxidizingCopperMaxHasteAmplifier;
+        public final ConfigValue<Boolean> exposedCopperToolPowers;
+        public final ConfigValue<Integer> exposedCopperMinBlocksHaste;
+        public final ConfigValue<Integer> exposedCopperTimeHaste;
+        public final ConfigValue<Integer> exposedCopperMaxHasteAmplifier;
 
-        public final ConfigValue<Boolean> oxidizingCopperWeaponPowers;
-        public final ConfigValue<Integer> oxidizingCopperMaxHitsDamage;
+        public final ConfigValue<Boolean> exposedCopperWeaponPowers;
+        public final ConfigValue<Integer> exposedCopperMaxHitsDamage;
 
-        public final ConfigValue<Boolean> oxidizingCopperArmorPowers;
-        public final ConfigValue<Double> oxidizingCopperExtendPickupRangeAttribute;
-        public final ConfigValue<Double> oxidizingCopperBlockInteractionRangeAttribute;
+        public final ConfigValue<Boolean> exposedCopperArmorPowers;
+        public final ConfigValue<Double> exposedCopperExtendPickupRangeAttribute;
+        public final ConfigValue<Double> exposedCopperBlockInteractionRangeAttribute;
 
-        public final ConfigValue<Integer> oxidizingCopperMaxUses;
-        public final ConfigValue<List<? extends String>> oxidizingCopperTieredItems;
-        public final ConfigValue<List<? extends String>> oxidizingCopperHarvestRestrictions;
+        public final ConfigValue<Integer> exposedCopperMaxUses;
+        public final ConfigValue<List<? extends String>> exposedCopperTieredItems;
+        public final ConfigValue<List<? extends String>> exposedCopperHarvestRestrictions;
+
+        public final ConfigValue<Boolean> weatheredCopperToolPowers;
+        public final ConfigValue<Integer> weatheredCopperMinBlocksHaste;
+        public final ConfigValue<Integer> weatheredCopperTimeHaste;
+        public final ConfigValue<Integer> weatheredCopperMaxHasteAmplifier;
+
+        public final ConfigValue<Boolean> weatheredCopperWeaponPowers;
+        public final ConfigValue<Integer> weatheredCopperMaxHitsDamage;
+
+        public final ConfigValue<Boolean> weatheredCopperArmorPowers;
+        public final ConfigValue<Double> weatheredCopperExtendPickupRangeAttribute;
+        public final ConfigValue<Double> weatheredCopperBlockInteractionRangeAttribute;
+
+        public final ConfigValue<Integer> weatheredCopperMaxUses;
+        public final ConfigValue<List<? extends String>> weatheredCopperTieredItems;
+        public final ConfigValue<List<? extends String>> weatheredCopperHarvestRestrictions;
+
+        public final ConfigValue<Boolean> oxidizedCopperToolPowers;
+        public final ConfigValue<Integer> oxidizedCopperMinBlocksHaste;
+        public final ConfigValue<Integer> oxidizedCopperTimeHaste;
+        public final ConfigValue<Integer> oxidizedCopperMaxHasteAmplifier;
+
+        public final ConfigValue<Boolean> oxidizedCopperWeaponPowers;
+        public final ConfigValue<Integer> oxidizedCopperMaxHitsDamage;
+
+        public final ConfigValue<Boolean> oxidizedCopperArmorPowers;
+        public final ConfigValue<Double> oxidizedCopperExtendPickupRangeAttribute;
+        public final ConfigValue<Double> oxidizedCopperBlockInteractionRangeAttribute;
+
+        public final ConfigValue<Integer> oxidizedCopperMaxUses;
+        public final ConfigValue<List<? extends String>> oxidizedCopperTieredItems;
+        public final ConfigValue<List<? extends String>> oxidizedCopperHarvestRestrictions;
 
         private ModCompat(ModConfigSpec.Builder builder) {
             builder.push("oreganized");
@@ -1172,6 +1258,197 @@ public class OrevolutionConfig {
             invincibilityPerArmorPiece = builder
                     .translation("orevolution.config.silver_invincibility_per_armor_piece")
                     .define("silver_invincibility_per_armor_piece", false);
+
+            builder.pop();
+
+            builder.push("caverns_and_chasms");
+
+            builder.push("necromium");
+
+            necromiumToolPowers = builder
+                    .translation("orevolution.config.necromium_tool_powers")
+                    .define("necromium_tool_powers", true);
+            necromiumMaxSpeedXPLevel = builder
+                    .gameRestart()
+                    .translation("orevolution.config.necromium_max_speed_xp_level")
+                    .defineInRange("necromium_max_speed_xp_level", 40, 0, Integer.MAX_VALUE);
+            necromiumSpeedXPLevelMultiplier = builder
+                    .gameRestart()
+                    .translation("orevolution.config.necromium_speed_xp_level_multiplier")
+                    .defineInRange("necromium_speed_xp_level_multiplier", 0.6D, 0, Double.MAX_VALUE);
+
+            necromiumWeaponPowers = builder
+                    .translation("orevolution.config.necromium_weapon_powers")
+                    .define("necromium_weapon_powers", true);
+            necromiumMaxDamageXPLevel = builder
+                    .gameRestart()
+                    .translation("orevolution.config.necromium_max_damage_xp_level")
+                    .defineInRange("necromium_max_damage_xp_level", 40, 0, Integer.MAX_VALUE);
+            necromiumDamageXPLevelMultiplier = builder
+                    .gameRestart()
+                    .translation("orevolution.config.necromium_damage_xp_level_multiplier")
+                    .defineInRange("necromium_damage_xp_level_multiplier", 0.075D, 0, Double.MAX_VALUE);
+
+            necromiumArmorPowers = builder
+                    .translation("orevolution.config.necromium_armor_powers")
+                    .define("necromium_armor_powers", true);
+            necromiumSlownessRetributionAttribute = builder
+                    .gameRestart()
+                    .translation("orevolution.config.necromium_movement_speed_attribute")
+                    .defineInRange("necromium_movement_speed_attribute", 4D, 0D, Double.MAX_VALUE);
+            necromiumSacrificeTime = builder
+                    .gameRestart()
+                    .translation("orevolution.config.necromium_sacrifice_time")
+                    .defineInRange("necromium_sacrifice_time", 7250, 0, Integer.MAX_VALUE);
+            necromiumSacrificeAmplifier = builder
+                    .gameRestart()
+                    .translation("orevolution.config.necromium_sacrifice_amplifier")
+                    .defineInRange("necromium_sacrifice_amplifier", 0, 0, 255);
+            necromiumArmorDamagePercent = builder
+                    .gameRestart()
+                    .translation("orevolution.config.necromium_armor_damage_percent")
+                    .defineInRange("necromium_armor_damage_percent", 0.3D, 0D, 1D);
+            necromiumInvulnerabilityTime = builder
+                    .gameRestart()
+                    .translation("orevolution.config.necromium_invulnerability_time")
+                    .defineInRange("necromium_invulnerability_time", 80, 0, Integer.MAX_VALUE);
+            necromiumRecoveredHealth = builder
+                    .gameRestart()
+                    .translation("orevolution.config.necromium_recovered_health")
+                    .defineInRange("necromium_recovered_health", 1D, 0D, Double.MAX_VALUE);
+
+            necromiumHarvestRestrictions = builder
+                    .translation("orevolution.config.necromium_harvest_restrictions")
+                    .comment("Blocks that Necromium tools cannot harvest. anything outside of this will be harvested just fine. Supports block IDs and tags prefixed with #")
+                    .defineList("necromium_harvest_restrictions", List.of(
+                            "#orevolution:netherite_harvest_restriction_defaults",
+                            "#orevolution:aethersteel_harvest_restriction_defaults"
+                    ), () -> "", o -> o instanceof String);
+
+            necromiumMaxUses = builder
+                    .translation("orevolution.config.necromium_max_uses")
+                    .comment("Modifies the max uses of necromium tools and weapons. vanilla is 2031")
+                    .defineInRange("necromium_max_uses", 2368, 0, Integer.MAX_VALUE);
+
+            necromiumTieredItems = builder
+                    .translation("orevolution.config.necromium_tiered_items")
+                    .comment("Items that should follow the Necromium tiered tools for mining progression. Supports item IDs and tags prefixed with #")
+                    .defineList("necromium_tiered_items", List.of(), () -> "", o -> o instanceof String);
+
+            builder.pop();
+
+            builder.push("sanguine");
+
+            sanguineArmorPowers = builder
+                    .translation("orevolution.config.sanguine_armor_powers")
+                    .define("sanguine_armor_powers", true);
+            sanguineLifestealAttribute = builder
+                    .gameRestart()
+                    .translation("orevolution.config.sanguine_lifesteal_attribute")
+                    .defineInRange("sanguine_lifesteal_attribute", 0.2D, 0D, 5D);
+            sanguinePercentageLowerThan = builder
+                    .gameRestart()
+                    .translation("orevolution.config.sanguine_percentage_lower_than")
+                    .define("sanguine_percentage_lower_than", true);
+            sanguinePercentage = builder
+                    .gameRestart()
+                    .translation("orevolution.config.sanguine_hp_percentage")
+                    .defineInRange("sanguine_hp_percentage", 0.5D, 0D, 1D);
+            sanguineResistanceTime = builder
+                    .gameRestart()
+                    .translation("orevolution.config.sanguine_resistance_time")
+                    .defineInRange("sanguine_resistance_time", 80, 0, Integer.MAX_VALUE);
+            sanguineResistanceAmplifier = builder
+                    .gameRestart()
+                    .translation("orevolution.config.sanguine_resistance_amplifier")
+                    .defineInRange("sanguine_resistance_amplifier", 0, 0, 255);
+            sanguineVisibility = builder
+                    .gameRestart()
+                    .translation("orevolution.config.sanguine_visibility")
+                    .defineInRange("sanguine_visibility", 2D, 0D, Double.MAX_VALUE);
+
+            builder.pop();
+
+            goldExperienceBoost = builder
+                    .translation("orevolution.config.gold_experience_boost")
+                    .define("gold_experience_boost", false);
+            silverMagicDamage = builder
+                    .translation("orevolution.config.silver_magic_damage")
+                    .define("silver_magic_damage", false);
+            silverMagicProtection = builder
+                    .translation("orevolution.config.silver_magic_protection")
+                    .define("silver_magic_protection", false);
+            necromiumSlowness = builder
+                    .translation("orevolution.config.necromium_slowness")
+                    .define("necromium_slowness", false);
+
+            slownessPerArmorPiece = builder
+                    .translation("orevolution.config.slowness_per_armor_piece")
+                    .define("copper_slowness_per_armor_piece", true);
+            lifestealPerArmorPiece = builder
+                    .translation("orevolution.config.lifesteal_per_armor_piece")
+                    .define("lifesteal_per_armor_piece", false);
+            slownessRetributionPerArmorPiece = builder
+                    .translation("orevolution.config.slowness_retribution_per_armor_piece")
+                    .define("slowness_retribution_per_armor_piece", false);
+
+            builder.pop();
+
+            builder.push("rose_gold");
+
+            roseGoldToolPowers = builder
+                    .translation("orevolution.config.rose_gold_tool_powers")
+                    .define("rose_gold_tool_powers", true);
+            roseGoldMaxSpeedXPLevel = builder
+                    .gameRestart()
+                    .translation("orevolution.config.rose_gold_max_speed_xp_level")
+                    .defineInRange("rose_gold_max_speed_xp_level", 25, 0, Integer.MAX_VALUE);
+            roseGoldSpeedXPLevelMultiplier = builder
+                    .gameRestart()
+                    .translation("orevolution.config.rose_gold_speed_xp_level_multiplier")
+                    .defineInRange("rose_gold_speed_xp_level_multiplier", 0.6D, 0, Double.MAX_VALUE);
+
+            roseGoldWeaponPowers = builder
+                    .translation("orevolution.config.rose_gold_weapon_powers")
+                    .define("rose_gold_weapon_powers", true);
+            roseGoldMaxDamageXPLevel = builder
+                    .gameRestart()
+                    .translation("orevolution.config.rose_gold_max_damage_xp_level")
+                    .defineInRange("rose_gold_max_damage_xp_level", 25, 0, Integer.MAX_VALUE);
+            roseGoldDamageXPLevelMultiplier = builder
+                    .gameRestart()
+                    .translation("orevolution.config.rose_gold_damage_xp_level_multiplier")
+                    .defineInRange("rose_gold_damage_xp_level_multiplier", 0.075D, 0, Double.MAX_VALUE);
+
+            roseGoldArmorPowers = builder
+                    .translation("orevolution.config.rose_gold_armor_powers")
+                    .define("rose_gold_armor_powers", true);
+            roseGoldBlockInteractionRangeAttribute = builder
+                    .gameRestart()
+                    .translation("orevolution.config.rose_gold_block_interaction_range_attribute")
+                    .defineInRange("rose_gold_block_interaction_range_attribute", 4D, 0D, 64D);
+            roseGoldExtendPickupRangeAttribute = builder
+                    .gameRestart()
+                    .translation("orevolution.config.rose_gold_extended_pickup_range_attribute")
+                    .defineInRange("rose_gold_extend_pickup_range_attribute", 12D, 0D, 255D);
+
+            roseGoldHarvestRestrictions = builder
+                    .translation("orevolution.config.rose_gold_harvest_restrictions")
+                    .comment("Blocks that RoseGold tools cannot harvest. anything outside of this will be harvested just fine. Supports block IDs and tags prefixed with #")
+                    .defineList("rose_gold_harvest_restrictions", List.of(
+                            "#orevolution:netherite_harvest_restriction_defaults",
+                            "#orevolution:aethersteel_harvest_restriction_defaults"
+                    ), () -> "", o -> o instanceof String);
+
+            roseGoldMaxUses = builder
+                    .translation("orevolution.config.rose_gold_max_uses")
+                    .comment("Modifies the max uses of roseGold tools and weapons. vanilla is 2031")
+                    .defineInRange("rose_gold_max_uses", 2368, 0, Integer.MAX_VALUE);
+
+            roseGoldTieredItems = builder
+                    .translation("orevolution.config.rose_gold_tiered_items")
+                    .comment("Items that should follow the RoseGold tiered tools for mining progression. Supports item IDs and tags prefixed with #")
+                    .defineList("rose_gold_tiered_items", List.of(), () -> "", o -> o instanceof String);
 
             builder.pop();
 
@@ -1191,7 +1468,7 @@ public class OrevolutionConfig {
             electrumHasteMaxAmplifier = builder
                     .gameRestart()
                     .translation("orevolution.config.electrum_max_haste_amplifier")
-                    .defineInRange("electrum_max_haste_amplifier", 2, 0, Integer.MAX_VALUE);
+                    .defineInRange("electrum_max_haste_amplifier", 2, 0, 255);
 
             electrumWeaponPowers = builder
                     .translation("orevolution.config.electrum_weapon_powers")
@@ -1243,11 +1520,11 @@ public class OrevolutionConfig {
             silverMinSpeedMult = builder
                     .gameRestart()
                     .translation("orevolution.config.silver_min_speed_mult")
-                    .defineInRange("silver_min_speed_mult", 0.75D, 0D, Double.MAX_VALUE);
+                    .defineInRange("silver_min_speed_mult", 0.85D, 0D, Double.MAX_VALUE);
             silverMaxSpeedMult = builder
                     .gameRestart()
                     .translation("orevolution.config.silver_max_speed_mult")
-                    .defineInRange("silver_max_speed_mult", 2.5D, 0D, Double.MAX_VALUE);
+                    .defineInRange("silver_max_speed_mult", 2D, 0D, Double.MAX_VALUE);
             silverExponentSpeedMult = builder
                     .gameRestart()
                     .translation("orevolution.config.silver_exponent_speed_mult")
@@ -1259,11 +1536,11 @@ public class OrevolutionConfig {
             silverMinDamageMult = builder
                     .gameRestart()
                     .translation("orevolution.config.silver_min_damage_mult")
-                    .defineInRange("silver_min_damage_mult", 0.75D, 0D, Double.MAX_VALUE);
+                    .defineInRange("silver_min_damage_mult", 0.85D, 0D, Double.MAX_VALUE);
             silverMaxDamageMult = builder
                     .gameRestart()
                     .translation("orevolution.config.silver_max_damage_mult")
-                    .defineInRange("silver_max_damage_mult", 2.5D, 0D, Double.MAX_VALUE);
+                    .defineInRange("silver_max_damage_mult", 2D, 0D, Double.MAX_VALUE);
             silverExponentDamageMult = builder
                     .gameRestart()
                     .translation("orevolution.config.silver_exponent_damage_mult")
@@ -1325,7 +1602,7 @@ public class OrevolutionConfig {
             copperMaxHasteAmplifier = builder
                     .gameRestart()
                     .translation("orevolution.config.copper_max_haste_amplifier")
-                    .defineInRange("copper_max_haste_amplifier", 2, 0, Integer.MAX_VALUE);
+                    .defineInRange("copper_max_haste_amplifier", 2, 0, 255);
 
             copperWeaponPowers = builder
                     .translation("orevolution.config.copper_weapon_powers")
@@ -1362,8 +1639,12 @@ public class OrevolutionConfig {
 
             copperMaxUses = builder
                     .translation("orevolution.config.copper_max_uses")
-                    .comment("Modifies the max uses of copper tools and weapons. vanilla is 190, modded is 320")
+                    .comment("Modifies the max uses of copper tools and weapons. tipically arround 200 and 100")
                     .defineInRange("copper_max_uses", 320, 0, Integer.MAX_VALUE);
+            copperMaxUsesCC = builder
+                    .translation("orevolution.config.copper_max_uses")
+                    .comment("Modifies the max uses of copper tools and weapons specifically for Caverns & Chasms. vanilla is 3191")
+                    .defineInRange("copper_max_uses_cc", 4352, 0, Integer.MAX_VALUE);
 
             copperTieredItems = builder
                     .translation("orevolution.config.copper_tiered_items")
@@ -1372,47 +1653,47 @@ public class OrevolutionConfig {
 
             builder.pop();
 
-            builder.push("oxidizing_copper");
+            builder.push("exposed_copper");
 
-            oxidizingCopperToolPowers = builder
-                    .translation("orevolution.config.oxidizing_copper_tool_powers")
+            exposedCopperToolPowers = builder
+                    .translation("orevolution.config.exposed_copper_tool_powers")
                     .define("copper_tool_powers", true);
-            oxidizingCopperMinBlocksHaste = builder
+            exposedCopperMinBlocksHaste = builder
                     .gameRestart()
-                    .translation("orevolution.config.oxidizing_copper_min_blocks_haste")
+                    .translation("orevolution.config.exposed_copper_min_blocks_haste")
                     .defineInRange("copper_min_blocks_haste", 6, 0, Integer.MAX_VALUE);
-            oxidizingCopperTimeHaste = builder
+            exposedCopperTimeHaste = builder
                     .gameRestart()
-                    .translation("orevolution.config.oxidizing_copper_time_haste")
+                    .translation("orevolution.config.exposed_copper_time_haste")
                     .defineInRange("copper_time_haste", 60, 1, Integer.MAX_VALUE);
-            oxidizingCopperMaxHasteAmplifier = builder
+            exposedCopperMaxHasteAmplifier = builder
                     .gameRestart()
-                    .translation("orevolution.config.oxidizing_copper_max_haste_amplifier")
-                    .defineInRange("copper_max_haste_amplifier", 2, 0, Integer.MAX_VALUE);
+                    .translation("orevolution.config.exposed_copper_max_haste_amplifier")
+                    .defineInRange("copper_max_haste_amplifier", 2, 0, 255);
 
-            oxidizingCopperWeaponPowers = builder
-                    .translation("orevolution.config.oxidizing_copper_weapon_powers")
+            exposedCopperWeaponPowers = builder
+                    .translation("orevolution.config.exposed_copper_weapon_powers")
                     .define("copper_weapon_powers", true);
-            oxidizingCopperMaxHitsDamage = builder
+            exposedCopperMaxHitsDamage = builder
                     .gameRestart()
-                    .translation("orevolution.config.oxidizing_copper_max_hits_damage")
+                    .translation("orevolution.config.exposed_copper_max_hits_damage")
                     .defineInRange("copper_max_hits_damage", 2, 0, Integer.MAX_VALUE);
 
-            oxidizingCopperArmorPowers = builder
-                    .translation("orevolution.config.oxidizing_copper_armor_powers")
+            exposedCopperArmorPowers = builder
+                    .translation("orevolution.config.exposed_copper_armor_powers")
                     .define("copper_armor_powers", true);
-            oxidizingCopperExtendPickupRangeAttribute = builder
+            exposedCopperExtendPickupRangeAttribute = builder
                     .gameRestart()
-                    .translation("orevolution.config.oxidizing_copper_extended_pickup_range_attribute")
+                    .translation("orevolution.config.exposed_copper_extended_pickup_range_attribute")
                     .defineInRange("copper_extended_pickup_range", 6D, 0D, 255D);
-            oxidizingCopperBlockInteractionRangeAttribute = builder
+            exposedCopperBlockInteractionRangeAttribute = builder
                     .gameRestart()
-                    .translation("orevolution.config.oxidizing_copper_block_interaction_range_attribute")
+                    .translation("orevolution.config.exposed_copper_block_interaction_range_attribute")
                     .defineInRange("copper_block_interaction_range", 2D, 0D, 64D);
 
-            oxidizingCopperHarvestRestrictions = builder
-                    .translation("orevolution.config.oxidizing_copper_harvest_restrictions")
-                    .comment("Blocks that OxidizingCopper tools cannot harvest. anything outside of this will be harvested just fine. Supports block IDs and tags prefixed with #")
+            exposedCopperHarvestRestrictions = builder
+                    .translation("orevolution.config.exposed_copper_harvest_restrictions")
+                    .comment("Blocks that exposed copper tools cannot harvest. anything outside of this will be harvested just fine. Supports block IDs and tags prefixed with #")
                     .defineList("tin_harvest_restrictions", List.of(
                             "#orevolution:tin_harvest_restriction_defaults",
                             "#orevolution:iron_harvest_restriction_defaults",
@@ -1423,18 +1704,143 @@ public class OrevolutionConfig {
                             "#orevolution:aethersteel_harvest_restriction_defaults"
                     ), () -> "", o -> o instanceof String);
 
-            oxidizingCopperMaxUses = builder
-                    .translation("orevolution.config.oxidizing_copper_max_uses")
-                    .comment("Modifies the max uses of oxidizingCopper tools and weapons. vanilla is 190, modded is 320")
-                    .defineInRange("copper_max_uses", 320, 0, Integer.MAX_VALUE);
+            exposedCopperMaxUses = builder
+                    .translation("orevolution.config.exposed_copper_max_uses")
+                    .comment("Modifies the max uses of exposed copper tools and weapons. vanilla is 190")
+                    .defineInRange("exposed_copper_max_uses", 320, 0, Integer.MAX_VALUE);
 
-            oxidizingCopperTieredItems = builder
-                    .translation("orevolution.config.oxidizing_copper_tiered_items")
-                    .comment("Items that should follow the OxidizingCopper tiered tools for mining progression. Supports item IDs and tags prefixed with #")
+            exposedCopperTieredItems = builder
+                    .translation("orevolution.config.exposed_copper_tiered_items")
+                    .comment("Items that should follow the exposed copper tiered tools for mining progression. Supports item IDs and tags prefixed with #")
                     .defineList("copper_tiered_items", List.of(), () -> "", o -> o instanceof String);
 
             builder.pop();
 
+            builder.push("weathered_copper");
+
+            weatheredCopperToolPowers = builder
+                    .translation("orevolution.config.weathered_copper_tool_powers")
+                    .define("copper_tool_powers", true);
+            weatheredCopperMinBlocksHaste = builder
+                    .gameRestart()
+                    .translation("orevolution.config.weathered_copper_min_blocks_haste")
+                    .defineInRange("copper_min_blocks_haste", 6, 0, Integer.MAX_VALUE);
+            weatheredCopperTimeHaste = builder
+                    .gameRestart()
+                    .translation("orevolution.config.weathered_copper_time_haste")
+                    .defineInRange("copper_time_haste", 60, 1, Integer.MAX_VALUE);
+            weatheredCopperMaxHasteAmplifier = builder
+                    .gameRestart()
+                    .translation("orevolution.config.weathered_copper_max_haste_amplifier")
+                    .defineInRange("copper_max_haste_amplifier", 2, 0, 255);
+
+            weatheredCopperWeaponPowers = builder
+                    .translation("orevolution.config.weathered_copper_weapon_powers")
+                    .define("copper_weapon_powers", true);
+            weatheredCopperMaxHitsDamage = builder
+                    .gameRestart()
+                    .translation("orevolution.config.weathered_copper_max_hits_damage")
+                    .defineInRange("copper_max_hits_damage", 2, 0, Integer.MAX_VALUE);
+
+            weatheredCopperArmorPowers = builder
+                    .translation("orevolution.config.weathered_copper_armor_powers")
+                    .define("copper_armor_powers", true);
+            weatheredCopperExtendPickupRangeAttribute = builder
+                    .gameRestart()
+                    .translation("orevolution.config.weathered_copper_extended_pickup_range_attribute")
+                    .defineInRange("copper_extended_pickup_range", 6D, 0D, 255D);
+            weatheredCopperBlockInteractionRangeAttribute = builder
+                    .gameRestart()
+                    .translation("orevolution.config.weathered_copper_block_interaction_range_attribute")
+                    .defineInRange("copper_block_interaction_range", 2D, 0D, 64D);
+
+            weatheredCopperHarvestRestrictions = builder
+                    .translation("orevolution.config.weathered_copper_harvest_restrictions")
+                    .comment("Blocks that weathered copper tools cannot harvest. anything outside of this will be harvested just fine. Supports block IDs and tags prefixed with #")
+                    .defineList("tin_harvest_restrictions", List.of(
+                            "#orevolution:tin_harvest_restriction_defaults",
+                            "#orevolution:iron_harvest_restriction_defaults",
+                            "#orevolution:gold_harvest_restriction_defaults",
+                            "#orevolution:platinum_harvest_restriction_defaults",
+                            "#orevolution:diamond_harvest_restriction_defaults",
+                            "#orevolution:netherite_harvest_restriction_defaults",
+                            "#orevolution:aethersteel_harvest_restriction_defaults"
+                    ), () -> "", o -> o instanceof String);
+
+            weatheredCopperMaxUses = builder
+                    .translation("orevolution.config.weathered_copper_max_uses")
+                    .comment("Modifies the max uses of weathered copper tools and weapons. vanilla is 190, modded is 320")
+                    .defineInRange("copper_max_uses", 320, 0, Integer.MAX_VALUE);
+
+            weatheredCopperTieredItems = builder
+                    .translation("orevolution.config.weathered_copper_tiered_items")
+                    .comment("Items that should follow the weathered copper tiered tools for mining progression. Supports item IDs and tags prefixed with #")
+                    .defineList("copper_tiered_items", List.of(), () -> "", o -> o instanceof String);
+
+            builder.pop();
+
+            builder.push("oxidized_copper");
+
+            oxidizedCopperToolPowers = builder
+                    .translation("orevolution.config.oxidized_copper_tool_powers")
+                    .define("copper_tool_powers", true);
+            oxidizedCopperMinBlocksHaste = builder
+                    .gameRestart()
+                    .translation("orevolution.config.oxidized_copper_min_blocks_haste")
+                    .defineInRange("copper_min_blocks_haste", 6, 0, Integer.MAX_VALUE);
+            oxidizedCopperTimeHaste = builder
+                    .gameRestart()
+                    .translation("orevolution.config.oxidized_copper_time_haste")
+                    .defineInRange("copper_time_haste", 60, 1, Integer.MAX_VALUE);
+            oxidizedCopperMaxHasteAmplifier = builder
+                    .gameRestart()
+                    .translation("orevolution.config.oxidized_copper_max_haste_amplifier")
+                    .defineInRange("copper_max_haste_amplifier", 2, 0, 255);
+
+            oxidizedCopperWeaponPowers = builder
+                    .translation("orevolution.config.oxidized_copper_weapon_powers")
+                    .define("copper_weapon_powers", true);
+            oxidizedCopperMaxHitsDamage = builder
+                    .gameRestart()
+                    .translation("orevolution.config.oxidized_copper_max_hits_damage")
+                    .defineInRange("copper_max_hits_damage", 2, 0, Integer.MAX_VALUE);
+
+            oxidizedCopperArmorPowers = builder
+                    .translation("orevolution.config.oxidized_copper_armor_powers")
+                    .define("copper_armor_powers", true);
+            oxidizedCopperExtendPickupRangeAttribute = builder
+                    .gameRestart()
+                    .translation("orevolution.config.oxidized_copper_extended_pickup_range_attribute")
+                    .defineInRange("copper_extended_pickup_range", 6D, 0D, 255D);
+            oxidizedCopperBlockInteractionRangeAttribute = builder
+                    .gameRestart()
+                    .translation("orevolution.config.oxidized_copper_block_interaction_range_attribute")
+                    .defineInRange("copper_block_interaction_range", 2D, 0D, 64D);
+
+            oxidizedCopperHarvestRestrictions = builder
+                    .translation("orevolution.config.oxidized_copper_harvest_restrictions")
+                    .comment("Blocks that OxidizedCopper tools cannot harvest. anything outside of this will be harvested just fine. Supports block IDs and tags prefixed with #")
+                    .defineList("tin_harvest_restrictions", List.of(
+                            "#orevolution:tin_harvest_restriction_defaults",
+                            "#orevolution:iron_harvest_restriction_defaults",
+                            "#orevolution:gold_harvest_restriction_defaults",
+                            "#orevolution:platinum_harvest_restriction_defaults",
+                            "#orevolution:diamond_harvest_restriction_defaults",
+                            "#orevolution:netherite_harvest_restriction_defaults",
+                            "#orevolution:aethersteel_harvest_restriction_defaults"
+                    ), () -> "", o -> o instanceof String);
+
+            oxidizedCopperMaxUses = builder
+                    .translation("orevolution.config.oxidized_copper_max_uses")
+                    .comment("Modifies the max uses of oxidizedCopper tools and weapons. vanilla is 190, modded is 320")
+                    .defineInRange("copper_max_uses", 320, 0, Integer.MAX_VALUE);
+
+            oxidizedCopperTieredItems = builder
+                    .translation("orevolution.config.oxidized_copper_tiered_items")
+                    .comment("Items that should follow the OxidizedCopper tiered tools for mining progression. Supports item IDs and tags prefixed with #")
+                    .defineList("copper_tiered_items", List.of(), () -> "", o -> o instanceof String);
+
+            builder.pop();
         }
     }
 
@@ -1484,7 +1890,7 @@ public class OrevolutionConfig {
         public final ConfigValue<Boolean> chestLoot;
         @ConfigKey("integrate_entity_loot")
         public final ConfigValue<Boolean> entityLoot;
-        public final ConfigValue<Boolean> steelEfficiencyNerf;
+        public final ConfigValue<Integer> steelEfficiencyNerf;
         public final ConfigValue<Integer> geoScannerInterval;
         public final ConfigValue<Integer> geoScannerRange;
         public final ConfigValue<Integer> motionDetectorInterval;
@@ -1655,7 +2061,7 @@ public class OrevolutionConfig {
             steelEfficiencyNerf = builder
                     .translation("orevolution.config.steel_efficiency_nerf")
                     .comment("Defines if steel tools will increase their durability cost for each mined block per efficiency level")
-                    .define("steel_efficiency_nerf", false);
+                    .defineInRange("steel_efficiency_nerf", 1, 0, Integer.MAX_VALUE);
 
             geoScannerInterval = builder
                     .translation("orevolution.config.geo_scanner_interval")
@@ -1701,6 +2107,9 @@ public class OrevolutionConfig {
         public final ConfigValue<Boolean> displayChanceTypeInBlock;
         public final ConfigValue<Boolean> displayCommonChanceInBlock;
 
+        public final ConfigValue<Boolean> displayEffectAmplifiersTooltip;
+        public final ConfigValue<Boolean> displayEffectDurationTooltip;
+
         public final ConfigValue<Boolean> steel_outline;
 
         public final ConfigValue<Integer> forgottenCaveFogMin;
@@ -1721,6 +2130,17 @@ public class OrevolutionConfig {
                     .translation("orevolution.config.display_durability_modifier")
                     .comment("Displays the text '+/- % Durability' in the tooltip of the item")
                     .define("display_durability_modifier", true);
+
+            displayEffectAmplifiersTooltip = builder
+                    .translation("orevolution.config.display_effect_amplifier_tooltip")
+                    .comment("Displays the amplifier of the effects on the power's tooltip")
+                    .define("display_effect_amplifier_tooltip", true);
+
+            displayEffectDurationTooltip = builder
+                    .translation("orevolution.config.display_effect_duration_tooltip")
+                    .comment("Displays the duration of the effects on the power's tooltip")
+                    .define("display_effect_duration_tooltip", true);
+
 
             displayCoatedReinforcedInName = builder
                     .translation("orevolution.config.display_coated_or_reinforced_in_name")

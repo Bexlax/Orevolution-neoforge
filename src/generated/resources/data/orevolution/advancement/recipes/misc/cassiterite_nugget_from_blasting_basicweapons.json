@@ -1,0 +1,87 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_cassiterite_club": {
+      "conditions": {
+        "items": [
+          {
+            "items": "basicweapons:cassiterite_club"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_cassiterite_dagger": {
+      "conditions": {
+        "items": [
+          {
+            "items": "basicweapons:cassiterite_dagger"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_cassiterite_glaive": {
+      "conditions": {
+        "items": [
+          {
+            "items": "basicweapons:cassiterite_glaive"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_cassiterite_hammer": {
+      "conditions": {
+        "items": [
+          {
+            "items": "basicweapons:cassiterite_hammer"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_cassiterite_quarterstaff": {
+      "conditions": {
+        "items": [
+          {
+            "items": "basicweapons:cassiterite_quarterstaff"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_cassiterite_spear": {
+      "conditions": {
+        "items": [
+          {
+            "items": "basicweapons:cassiterite_spear"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "orevolution:cassiterite_nugget_from_blasting_basicweapons"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_cassiterite_club",
+      "has_cassiterite_hammer",
+      "has_cassiterite_dagger",
+      "has_cassiterite_quarterstaff",
+      "has_cassiterite_spear",
+      "has_cassiterite_glaive"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "orevolution:cassiterite_nugget_from_blasting_basicweapons"
+    ]
+  }
+}

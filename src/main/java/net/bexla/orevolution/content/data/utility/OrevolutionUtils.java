@@ -3,18 +3,22 @@ package net.bexla.orevolution.content.data.utility;
 import com.mojang.logging.LogUtils;
 import net.bexla.orevolution.OrevolutionConfig;
 import net.bexla.orevolution.init.RegItems;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.stats.Stats;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.Unit;
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.LivingEntity;
@@ -34,6 +38,7 @@ import org.slf4j.Logger;
 
 import javax.annotation.Nullable;
 import java.util.Arrays;
+import java.util.List;
 
 import static net.bexla.orevolution.Orevolution.lc;
 
@@ -75,6 +80,42 @@ public class OrevolutionUtils {
     public static void info(String message, Object... args) {
         if (OrevolutionConfig.STARTUP.debugMod.get()) {
             LOGGER.error(message, args);
+        }
+    }
+
+    public static void displayEffectTip(List<Component> tips, Object[] objects, MutableComponent condition, Component timeComponent, List<Holder<MobEffect>> effects, int duration, int amplifier, String id) {
+        if(!effects.isEmpty()) {
+            tips.add(Component.translatable("power.orevolution." + id, objects).withStyle(ChatFormatting.GREEN));
+            if(condition != null) {
+                tips.add(CommonComponents.space().append(condition.withStyle(ChatFormatting.DARK_GRAY)));
+            }
+            for (Holder<MobEffect> p : effects) {
+                if (duration <= 0) break;
+
+                boolean displayAmplifier = amplifier > 0 && OrevolutionConfig.CLIENT.displayEffectAmplifiersTooltip.get();
+                boolean displayDuration = OrevolutionConfig.CLIENT.displayEffectDurationTooltip.get();
+
+                String effectName = p.value().getDisplayName().getString();
+                String amplifierText = Component.translatable("potion.potency." + amplifier).getString();
+                String durationText = "(" + timeComponent.getString() + ")";
+
+                String key;
+                Object[] args;
+
+                if (displayAmplifier && displayDuration) {
+                    key = "helper.orevolution.list.effect.full";
+                    args = new Object[]{effectName, amplifierText, durationText};
+                } else if (displayAmplifier || displayDuration) {
+                    key = "helper.orevolution.list.effect.simple";
+                    args = new Object[]{effectName, displayDuration? durationText : amplifierText};
+                } else {
+                    key = "helper.orevolution.list";
+                    args = new Object[0];
+                }
+
+                tips.add(Component.translatable(key, args)
+                        .withStyle(ChatFormatting.AQUA));
+            }
         }
     }
 
@@ -153,14 +194,21 @@ public class OrevolutionUtils {
     }
 
     public static boolean isWearingFullSet(LivingEntity entity, Holder<ArmorMaterial> material) {
-        return entity.getItemBySlot(EquipmentSlot.HEAD).getItem() instanceof ArmorItem head &&
-                entity.getItemBySlot(EquipmentSlot.CHEST).getItem() instanceof ArmorItem chest &&
-                entity.getItemBySlot(EquipmentSlot.LEGS).getItem() instanceof ArmorItem legs &&
-                entity.getItemBySlot(EquipmentSlot.FEET).getItem() instanceof ArmorItem feet &&
-                head.getMaterial().value() == material.value() &&
-                chest.getMaterial().value() == material.value() &&
-                legs.getMaterial().value() == material.value() &&
-                feet.getMaterial().value() == material.value();
+        return armorSet(entity, material) >= 4;
+    }
+
+    public static int armorSet(LivingEntity entity, Holder<ArmorMaterial> material) {
+        int set = 0;
+        for(EquipmentSlot slot : List.of(
+                EquipmentSlot.HEAD, EquipmentSlot.CHEST,
+                EquipmentSlot.LEGS, EquipmentSlot.FEET
+        )) {
+            if(entity.getItemBySlot(slot).getItem() instanceof ArmorItem armor && armor.getMaterial() == material) {
+                set++;
+            }
+        }
+
+        return set;
     }
 
     @Nullable

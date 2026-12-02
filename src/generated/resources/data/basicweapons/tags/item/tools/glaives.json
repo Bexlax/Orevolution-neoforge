@@ -1,0 +1,36 @@
+{
+  "values": [
+    {
+      "id": "basicweapons:tin_glaive",
+      "required": false
+    },
+    {
+      "id": "basicweapons:cassiterite_glaive",
+      "required": false
+    },
+    {
+      "id": "basicweapons:tungsten_glaive",
+      "required": false
+    },
+    {
+      "id": "basicweapons:platinum_glaive",
+      "required": false
+    },
+    {
+      "id": "basicweapons:moonstone_glaive",
+      "required": false
+    },
+    {
+      "id": "basicweapons:aethersteel_glaive",
+      "required": false
+    },
+    {
+      "id": "basicweapons:livingstone_glaive",
+      "required": false
+    },
+    {
+      "id": "basicweapons:verdite_glaive",
+      "required": false
+    }
+  ]
+}

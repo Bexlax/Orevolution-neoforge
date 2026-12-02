@@ -1,0 +1,36 @@
+{
+  "values": [
+    {
+      "id": "basicweapons:tin_club",
+      "required": false
+    },
+    {
+      "id": "basicweapons:cassiterite_club",
+      "required": false
+    },
+    {
+      "id": "basicweapons:tungsten_club",
+      "required": false
+    },
+    {
+      "id": "basicweapons:platinum_club",
+      "required": false
+    },
+    {
+      "id": "basicweapons:moonstone_club",
+      "required": false
+    },
+    {
+      "id": "basicweapons:aethersteel_club",
+      "required": false
+    },
+    {
+      "id": "basicweapons:livingstone_club",
+      "required": false
+    },
+    {
+      "id": "basicweapons:verdite_club",
+      "required": false
+    }
+  ]
+}

@@ -2,6 +2,7 @@ package net.bexla.orevolution.content.data.utility;
 
 import com.teamabnormals.blueprint.core.util.TagUtil;
 import net.bexla.orevolution.Orevolution;
+import net.bexla.orevolution.content.data.ModList;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;

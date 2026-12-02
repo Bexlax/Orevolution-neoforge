@@ -30,6 +30,18 @@ public class RegMobEffects {
                     )
     );
 
+    public static final DeferredHolder<MobEffect, MobEffect> SACRIFICE = MOB_EFFECTS.register(
+            "sacrifice",
+            () -> new MobEffectBlank(MobEffectCategory.HARMFUL, Color.CYAN.getColorInt())
+                    .addAttributeModifier(
+                            Attributes.ARMOR, lc("effect.sacrifice.armor"), -10, AttributeModifier.Operation.ADD_VALUE
+                    )
+    );
+
+    public static final DeferredHolder<MobEffect, MobEffect> INVULNERABLE = MOB_EFFECTS.register(
+            "invulnerable",
+            () -> new MobEffectBlank(MobEffectCategory.BENEFICIAL, Color.BLACK.getColorInt())
+    );
 
     public static class MobEffectBlank extends MobEffect {
         protected MobEffectBlank(MobEffectCategory category, int color) {

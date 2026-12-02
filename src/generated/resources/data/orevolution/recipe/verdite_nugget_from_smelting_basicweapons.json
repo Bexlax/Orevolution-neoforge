@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "ingredient": [
+    {
+      "item": "basicweapons:verdite_club"
+    },
+    {
+      "item": "basicweapons:verdite_hammer"
+    },
+    {
+      "item": "basicweapons:verdite_dagger"
+    },
+    {
+      "item": "basicweapons:verdite_quarterstaff"
+    },
+    {
+      "item": "basicweapons:verdite_spear"
+    },
+    {
+      "item": "basicweapons:verdite_glaive"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "orevolution:verdite_nugget"
+  }
+}

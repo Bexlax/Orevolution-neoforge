@@ -1,0 +1,36 @@
+{
+  "values": [
+    {
+      "id": "basicweapons:tin_hammer",
+      "required": false
+    },
+    {
+      "id": "basicweapons:cassiterite_hammer",
+      "required": false
+    },
+    {
+      "id": "basicweapons:tungsten_hammer",
+      "required": false
+    },
+    {
+      "id": "basicweapons:platinum_hammer",
+      "required": false
+    },
+    {
+      "id": "basicweapons:moonstone_hammer",
+      "required": false
+    },
+    {
+      "id": "basicweapons:aethersteel_hammer",
+      "required": false
+    },
+    {
+      "id": "basicweapons:livingstone_hammer",
+      "required": false
+    },
+    {
+      "id": "basicweapons:verdite_hammer",
+      "required": false
+    }
+  ]
+}

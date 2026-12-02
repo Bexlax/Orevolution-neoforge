@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "ingredient": [
+    {
+      "item": "basicweapons:tungsten_club"
+    },
+    {
+      "item": "basicweapons:tungsten_hammer"
+    },
+    {
+      "item": "basicweapons:tungsten_dagger"
+    },
+    {
+      "item": "basicweapons:tungsten_quarterstaff"
+    },
+    {
+      "item": "basicweapons:tungsten_spear"
+    },
+    {
+      "item": "basicweapons:tungsten_glaive"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "orevolution:tungsten_nugget"
+  }
+}

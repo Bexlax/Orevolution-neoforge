@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "minecraft:stick"
+    },
+    "B": {
+      "tag": "c:ingots/verdite"
+    }
+  },
+  "pattern": [
+    " BB",
+    "BA ",
+    "A  "
+  ],
+  "result": {
+    "count": 1,
+    "id": "basicweapons:verdite_glaive"
+  }
+}

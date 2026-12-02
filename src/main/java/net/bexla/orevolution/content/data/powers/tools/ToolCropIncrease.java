@@ -1,5 +1,6 @@
 package net.bexla.orevolution.content.data.powers.tools;
 
+import net.bexla.orevolution.content.data.utility.DuplicationUtils;
 import net.bexla.orevolution.content.interfaces.IConditional;
 import net.bexla.orevolution.content.types.power.tool.OrevolutionToolPower;
 import net.minecraft.core.BlockPos;
@@ -10,7 +11,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public class ToolCropIncrease extends OrevolutionToolPower {
@@ -37,18 +37,7 @@ public class ToolCropIncrease extends OrevolutionToolPower {
         if(getCondition(stack, state, level, player, null)) {
             if(!(Math.random() < chance)) return super.onMineBlock(stack, level, pos, player, state, drops);
 
-            if (Math.random() < chance && extraDrops > 0) {
-                List<ItemEntity> additionalDrops = new ArrayList<>();
-
-                for (ItemEntity drop : drops) {
-                    for (int i = 0; i < extraDrops; i++) {
-                        ItemEntity duplicate = new ItemEntity(level, drop.getX(), drop.getY(), drop.getZ(), drop.getItem().copy());
-                        additionalDrops.add(duplicate);
-                    }
-                }
-
-                drops.addAll(additionalDrops);
-            }
+            DuplicationUtils.addDrops(level, drops, chance, extraDrops);
         }
         return super.onMineBlock(stack, level, pos, player, state, drops);
     }

@@ -75,18 +75,41 @@ public class GENLangENUS extends LanguageProvider {
         add("item.minecraft.tipped_arrow.effect." + key + "_long", "Arrow of " + name);
     }
 
+    public void basicWeapon(String tier) {
+        for(String type : new String[] {"club", "dagger", "glaive", "hammer", "quarterstaff", "spear"}) {
+            add("item.basicweapons." + tier + "_" + type, tier.substring(0, 1).toUpperCase() + tier.substring(1) + " " + type.substring(0, 1).toUpperCase() + type.substring(1));
+        }
+    }
+
     @Override
-    public void addTranslations() {
+    protected void addTranslations() {
+        basicWeapon("tin");
+        basicWeapon("platinum");
+        basicWeapon("tungsten");
+        basicWeapon("cassiterite");
+        basicWeapon("moonstone");
+        basicWeapon("aethersteel");
+        basicWeapon("steel");
+        basicWeapon("livingstone");
+        basicWeapon("verdite");
+
         add("orevolution.configuration.gameplay", "Gameplay options");
         add("orevolution.configuration.general", "General options");
         add("orevolution.configuration.worldgen", "World Generation options");
         add("orevolution.configuration.data", "Global Data options");
         add("orevolution.configuration.other", "Other options");
 
+        add("orevolution.configuration.caverns_and_chasms", "Caverns & Chasms Mod options");
         add("orevolution.configuration.oreganized", "Oreganized Mod options");
+        add("orevolution.configuration.rose_gold", "Rose Gold Tier options");
         add("orevolution.configuration.electrum", "Electrum Tier options");
         add("orevolution.configuration.silver", "Silver Tier options");
         add("orevolution.configuration.copper", "Copper Tier options");
+        add("orevolution.configuration.exposed_copper", "Exposed Copper Tier options");
+        add("orevolution.configuration.weathered_copper", "Weathered Copper Tier options");
+        add("orevolution.configuration.oxidized_copper", "Oxidized Copper Tier options");
+        add("orevolution.configuration.necromium", "Necromium Tier options");
+        add("orevolution.configuration.sanguine", "Sanguine Tier options");
 
         add("orevolution.configuration.wood", "Wood Tier options");
         add("orevolution.configuration.stone", "Stone Tier options");
@@ -101,6 +124,7 @@ public class GENLangENUS extends LanguageProvider {
         add("orevolution.configuration.diamond", "Diamond Tier options");
         add("orevolution.configuration.aethersteel", "Aethersteel Tier options");
         add("orevolution.configuration.livingstone", "Livingstone Tier options");
+        add("orevolution.configuration.netherite", "Livingstone Tier options");
         add("orevolution.configuration.verdite", "Verdite Tier options");
         add("orevolution.configuration.bronze", "Bronze Tier options");
         add("orevolution.configuration.diving_bronze", "Diving Bronze Tier options");
@@ -138,7 +162,7 @@ public class GENLangENUS extends LanguageProvider {
         add("orevolution.config.cassiterite_poison_time", "Poison Duration (Cassiterite weapon)");
         add("orevolution.config.cassiterite_poison_amplifier", "Poison Amplifier (Cassiterite weapon)");
 
-        add("orevolution.config.cassiterite_armor_power", "Cassiterite armor powers");
+        add("orevolution.config.cassiterite_armor_powers", "Cassiterite armor powers");
         add("orevolution.config.cassiterite_armor_attribute", "Armor Attribute Value (Cassiterite armor)");
 
         add("orevolution.config.gold_tool_powers", "Gold tool powers");
@@ -282,6 +306,34 @@ public class GENLangENUS extends LanguageProvider {
         add("orevolution.config.electrum_speed_per_armor_piece", "Enable Speed boost per Electrum Armor piece");
         add("orevolution.config.silver_invincibility_per_armor_piece", "Enable invincibility per Silver Armor piece");
 
+        add("orevolution.config.rose_gold_tool_powers", "Rose Gold tool powers");
+        add("orevolution.config.rose_gold_max_speed_xp_level", "Max XP level for Mining Speed (Rose Gold tool)");
+        add("orevolution.config.rose_gold_speed_xp_level_multiplier", "Speed per XP level Multiplier (Rose Gold tool)");
+
+        add("orevolution.config.rose_gold_weapon_powers", "Rose Gold weapon powers");
+        add("orevolution.config.rose_gold_max_damage_xp_level", "Max XP level for Attack Damage (Rose Gold weapon)");
+        add("orevolution.config.rose_gold_damage_xp_level_multiplier", "Speed per XP level Multiplier (Rose Gold weapon)");
+
+        add("orevolution.config.rose_gold_armor_powers", "Rose Gold armor powers");
+        add("orevolution.config.rose_gold_extended_pickup_range_attribute", "Pick-up Range Attribute value (Rose Gold armor)");
+        add("orevolution.config.rose_gold_block_interaction_range_attribute", "Block Interaction -Range Attribute value (Rose Gold armor)");
+
+        add("orevolution.config.necromium_tool_powers", "Necromium tool powers");
+        add("orevolution.config.necromium_max_speed_xp_level", "Max XP level for Mining Speed (Necromium tool)");
+        add("orevolution.config.necromium_speed_xp_level_multiplier", "Speed per XP level Multiplier (Necromium tool)");
+
+        add("orevolution.config.necromium_weapon_powers", "Necromium weapon powers");
+        add("orevolution.config.necromium_max_damage_xp_level", "Max XP level for Attack Damage (Necromium weapon)");
+        add("orevolution.config.necromium_damage_xp_level_multiplier", "Speed per XP level Multiplier (Necromium weapon)");
+
+        add("orevolution.config.necromium_armor_powers", "Necromium armor powers");
+        add("orevolution.config.necromium_movement_speed_attribute", "Movement Speed Attribute value (Necromium armor)");
+        add("orevolution.config.necromium_sacrifice_time", "Sacrifice time (Necromium armor)");
+        add("orevolution.config.necromium_sacrifice_amplifier", "Sacrifice amplifier (Necromium armor)");
+        add("orevolution.config.necromium_armor_damage_percent", "Durability loss percentage on death (Necromium armor)");
+        add("orevolution.config.necromium_invulnerability_time", "Invulnerability time (Necromium armor)");
+        add("orevolution.config.necromium_recovered_health", "Recovered Health on death (Necromium armor)");
+
         add("orevolution.config.electrum_tool_powers", "Electrum tool powers");
         add("orevolution.config.electrum_min_blocks_haste", "Min blocks required for haste (Electrum tool)");
         add("orevolution.config.electrum_time_haste", "Haste duration (Electrum tool)");
@@ -321,6 +373,49 @@ public class GENLangENUS extends LanguageProvider {
         add("orevolution.config.copper_extended_pickup_range_attribute", "Pick-up Range Attribute value (Copper armor)");
         add("orevolution.config.copper_block_interaction_range_attribute", "Block Interaction Range Attribute value (Copper armor)");
 
+        add("orevolution.config.necromium_slowness", "Enable Slowness Infliction for Necromium");
+        add("orevolution.config.gold_experience_boost", "Enable Experience Boost for Gold");
+        add("orevolution.config.silver_magic_damage", "Enable Magic Damage for Silver");
+        add("orevolution.config.silver_magic_protection", "Enable Magic Protection for Silver");
+        add("orevolution.config.copper_slowness_per_armor_piece", "Enable Slowness per armor piece for Copper");
+        add("orevolution.config.slowness_retribution_per_armor_piece", "Enable Slowness Retribution for Necromium");
+
+        add("orevolution.config.exposed_copper_tool_powers", "Exposed Copper tool powers");
+        add("orevolution.config.exposed_copper_min_blocks_haste", "Min blocks required for haste (Exposed Copper tool)");
+        add("orevolution.config.exposed_copper_time_haste", "Haste duration (Exposed Copper tool)");
+        add("orevolution.config.exposed_copper_max_haste_amplifier", "Haste amplifier (Exposed Copper tool)");
+
+        add("orevolution.config.exposed_copper_weapon_powers", "Exposed Copper weapon powers");
+        add("orevolution.config.exposed_copper_max_hits_damage", "Max damage accumulation per hit (Exposed Copper weapon)");
+
+        add("orevolution.config.exposed_copper_armor_powers", "Exposed Copper armor powers");
+        add("orevolution.config.exposed_copper_extended_pickup_range_attribute", "Pick-up Range Attribute value (Exposed Copper armor)");
+        add("orevolution.config.exposed_copper_block_interaction_range_attribute", "Block Interaction Range Attribute value (Exposed Copper armor)");
+
+        add("orevolution.config.weathered_copper_tool_powers", "Weathered Copper tool powers");
+        add("orevolution.config.weathered_copper_min_blocks_haste", "Min blocks required for haste (Weathered Copper tool)");
+        add("orevolution.config.weathered_copper_time_haste", "Haste duration (Weathered Copper tool)");
+        add("orevolution.config.weathered_copper_max_haste_amplifier", "Haste amplifier (Weathered Copper tool)");
+
+        add("orevolution.config.weathered_copper_weapon_powers", "Weathered Copper weapon powers");
+        add("orevolution.config.weathered_copper_max_hits_damage", "Max damage accumulation per hit (Weathered Copper weapon)");
+
+        add("orevolution.config.weathered_copper_armor_powers", "Weathered Copper armor powers");
+        add("orevolution.config.weathered_copper_extended_pickup_range_attribute", "Pick-up Range Attribute value (Weathered Copper armor)");
+        add("orevolution.config.weathered_copper_block_interaction_range_attribute", "Block Interaction Range Attribute value (Weathered Copper armor)");
+
+        add("orevolution.config.oxidized_copper_tool_powers", "Oxidized Copper tool powers");
+        add("orevolution.config.oxidized_copper_min_blocks_haste", "Min blocks required for haste (Oxidized Copper tool)");
+        add("orevolution.config.oxidized_copper_time_haste", "Haste duration (Oxidized Copper tool)");
+        add("orevolution.config.oxidized_copper_max_haste_amplifier", "Haste amplifier (Oxidized Copper tool)");
+
+        add("orevolution.config.oxidized_copper_weapon_powers", "Oxidized Copper weapon powers");
+        add("orevolution.config.oxidized_copper_max_hits_damage", "Max damage accumulation per hit (Oxidized Copper weapon)");
+
+        add("orevolution.config.oxidized_copper_armor_powers", "Oxidized Copper armor powers");
+        add("orevolution.config.oxidized_copper_extended_pickup_range_attribute", "Pick-up Range Attribute value (Oxidized Copper armor)");
+        add("orevolution.config.oxidized_copper_block_interaction_range_attribute", "Block Interaction Range Attribute value (Oxidized Copper armor)");
+
         add("orevolution.config.wood_max_uses", "Wood max uses");
         add("orevolution.config.stone_max_uses", "Stone max uses");
         add("orevolution.config.verdite_max_uses", "Verdite max uses");
@@ -339,8 +434,12 @@ public class GENLangENUS extends LanguageProvider {
         add("orevolution.config.livingstone_max_uses", "Livingstone max uses");
 
         add("orevolution.config.copper_max_uses", "Copper max uses");
+        add("orevolution.config.exposed_copper_max_uses", "Exposed Copper max uses");
+        add("orevolution.config.weathered_copper_max_uses", "Weathered Copper max uses");
+        add("orevolution.config.oxidized_copper_max_uses", "Oxidized Copper max uses");
         add("orevolution.config.silver_max_uses", "Silver max uses");
         add("orevolution.config.electrum_max_uses", "Electrum max uses");
+        add("orevolution.config.necromium_max_uses", "Necromium max uses");
 
         add("orevolution.configuration.capability", "Capabilities");
         add("orevolution.configuration.tier_additions", "Additions");
@@ -364,6 +463,10 @@ public class GENLangENUS extends LanguageProvider {
         add("orevolution.config.electrum_harvest_restrictions", "Electrum Harvest Restrictions");
         add("orevolution.config.silver_harvest_restrictions", "Silver Harvest Restrictions");
         add("orevolution.config.copper_harvest_restrictions", "Copper Harvest Restrictions");
+        add("orevolution.config.exposed_copper_harvest_restrictions", "Exposed Copper Harvest Restrictions");
+        add("orevolution.config.weathered_copper_harvest_restrictions", "Weathered Copper Harvest Restrictions");
+        add("orevolution.config.oxidized_copper_harvest_restrictions", "Oxidized Copper Harvest Restrictions");
+        add("orevolution.config.necromium_harvest_restrictions", "Necromium Harvest Restrictions");
 
         add("orevolution.config.wooden_tiered_items", "Wooden Tiered Items");
         add("orevolution.config.stone_tiered_items", "Stone Tiered Items");
@@ -384,9 +487,13 @@ public class GENLangENUS extends LanguageProvider {
         add("orevolution.config.electrum_tiered_items", "Electrum Tiered Items");
         add("orevolution.config.silver_tiered_items", "Silver Tiered Items");
         add("orevolution.config.copper_tiered_items", "Copper Tiered Items");
+        add("orevolution.config.exposed_copper_tiered_items", "Exposed Copper Tiered Items");
+        add("orevolution.config.weathered_copper_tiered_items", "Weathered Copper Tiered Items");
+        add("orevolution.config.oxidized_copper_tiered_items", "Oxidized Copper Tiered Items");
+        add("orevolution.config.necromium_tiered_items", "Necromium Tiered Items");
 
-        add("orevolution.config.forgotten_cave_min_fog", "Forgotten Caves min. Fog");
-        add("orevolution.config.forgotten_cave_max_fog", "Forgotten Caves max. Fog");
+        add("orevolution.config.forgotten_caves_min_fog", "Forgotten Caves min. Fog");
+        add("orevolution.config.forgotten_caves_max_fog", "Forgotten Caves max. Fog");
 
         add("orevolution.config.prioritize_terrablender_over_biolith", "Prioritize TerraBlender over Biolith for Biome Gen.");
         add("orevolution.config.generate_forgotten_cave_biome", "Enable Forgotten Caves Biome");
@@ -417,6 +524,8 @@ public class GENLangENUS extends LanguageProvider {
         add("orevolution.config.steel_efficiency_nerf", "Nerf Efficiency for Steel");
 
         add("orevolution.config.steel_outline", "Display 3x3 Block Outline");
+
+        add("orevolution.config.display_coated_or_reinforced_in_name", "Display Coated/Reinforced in item name");
 
         add("orevolution.configuration.section.orevolution.toolstats.toml", "Tool Stat settings");
         add("orevolution.configuration.section.orevolution.toolstats.toml.title", "Tool Stat settings");
@@ -478,11 +587,15 @@ public class GENLangENUS extends LanguageProvider {
         addPower("avoid_damage", "Avoids durability damage on use");
 
         addPower("durability_speed", "Mining speed increases depending on the tool's durability");
-        addPower("durability_atkspeed", "Attack speed increases depending on the tool's durability");
         addPower("durability_damage", "Attack damage increases depending on the tool's durability");
 
+        addPower("prevent_death", "Prevents death and grants the following effect(s):");
+        addPower("sanguine", "Mobs are %sx times more likely to target you");
+
+        addPower("experience_speed", "Mining speed increases depending on your Experience Level (Max. level of %s)");
+        addPower("experience_damage", "Attack damage increases depending on your Experience Level (Max. level of %s)");
+
         addPower("speed_durability", "Mining speed decreases depending on the tool's durability");
-        addPower("atkspeed_durability", "Attack speed decreases depending on the tool's durability");
         addPower("damage_durability", "Attack damage decreases depending on the tool's durability");
 
         addPower("crit_damage", "Critical strikes deal %s damage");
@@ -536,17 +649,19 @@ public class GENLangENUS extends LanguageProvider {
         addPower("aethersteel", "After dying, returns to your inventory");
 
         addPower("multi_break", "Breaks blocks in a 3x3 area");
-        addPower("explanation.multi_break",
-                "Each block you mine will reduce durability by 1\n" +
-                        "Breaking 9 blocks results in losing 9 points of durability\n" +
-                        "Loses 4 extra points of durability per efficiency level\n" +
-                        "Breaking 9 blocks with efficiency I results in losing 36 points of durability"
-        );
+        addPower("explanation.multi_break", "Each block you mine will reduce durability by 1\n" +
+                "Breaking 9 blocks results in losing 9 points of durability");
+        addPower("explanation.efficiency_nerf", "Loses %s extra points of durability per efficiency level");
+        addPower("explanation.efficiency_nerf_full", "Breaking 9 blocks with efficiency I results in losing %s points of durability");
 
         addPower("steel_durability", "Has infinite Durability at the cost of less Damage and Attack Speed");
         addPower("steel_scythe",
                 "Tills blocks in a 3x3 area\n\n" +
                         "Has a chance to inflict the following effect(s) to targeted mobs:");
+
+        add("helper.orevolution.list", " - %s");
+        add("helper.orevolution.list.effect.simple", " - %s %s");
+        add("helper.orevolution.list.effect.full", " - %s %s %s");
 
         add("item.orevolution.bronze_radar.explanation",
                 "Right-click while Crouching to change between friends/personal mode\n" +
@@ -656,6 +771,9 @@ public class GENLangENUS extends LanguageProvider {
         addEffect(RegMobEffects.QUICKNESS, "quickness", "Quickness");
         addEffect(RegMobEffects.PURIFICATION, "purification", "Purification");
         addEffect(RegMobEffects.LESSER_PURIFICATION, "lesser_purification", "Lesser Purification");
+
+        addEffect(RegMobEffects.INVULNERABLE, "invulnerable", "Invulnerable");
+        addEffect(RegMobEffects.SACRIFICE, "sacrifice", "Sacrifice");
 
         add("item.orevolution.reinforced", "Tungsten-Reinforced %s");
         add("item.orevolution.coated", "Tungsten-Coated %s");

@@ -59,8 +59,6 @@ public class BronzeTotemEvents {
 
         ItemStack totem = totemInHotbar(player, RegDataComponents.EMERALD_TOTEM.get());
 
-        OrevolutionUtils.displayDebug(player, "totem itemstack was empty");
-
         if (totem.isEmpty()) return;
 
         float originalAmount = event.getAmount();

@@ -14,11 +14,14 @@ public enum ModList {
     VANILLABACKPORT("vanillabackport"),
     CAVERNSANDCHASMS("caverns_and_chasms"),
     SILVERAGE("thesilverage"),
+    PINKY("oooh_pinky"),
 
+    BASICWEAPONS("basicweapons"),
     CREATE("create"),
     SHIELDEXP("shieldexp"),
     SPEARS("spears"),
     FARMERSDELIGHT("farmersdelight"),
+    CLUTTERNOMORE("clutternomore"),
 
     ;
 
@@ -33,6 +36,8 @@ public enum ModList {
     }
 
     public boolean isLoaded() {
+        if(net.neoforged.fml.ModList.get() != null)
+            return net.neoforged.fml.ModList.get().isLoaded(id);
         return LoadingModList.get().getModFileById(id) != null;
     }
 }

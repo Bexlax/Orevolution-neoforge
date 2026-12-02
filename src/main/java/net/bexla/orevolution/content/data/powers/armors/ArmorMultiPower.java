@@ -51,10 +51,14 @@ public class ArmorMultiPower extends OrevolutionArmorPower {
     }
 
     public float onDamaged(LivingEntity wearer, DamageSource source, float amount) {
+        float def = super.onDamaged(wearer, source, amount);
         for(IArmorPower p : this.powers) {
+            float dam = p.onDamaged(wearer, source, amount);
+            if(dam == def) continue;
+
             return p.onDamaged(wearer, source, amount);
         }
-        return super.onDamaged(wearer, source, amount);
+        return def;
     }
 
     @Override
@@ -67,9 +71,22 @@ public class ArmorMultiPower extends OrevolutionArmorPower {
     @Override
     public boolean onDeath(LivingEntity wearer, DamageSource source) {
         for(IArmorPower p : this.powers) {
+            if(!p.onDeath(wearer, source)) continue;
+
             return p.onDeath(wearer, source);
         }
         return false;
+    }
+
+    @Override
+    public float onIncodingDamage(LivingEntity wearer, DamageSource source, float amount) {
+        for(IArmorPower p : this.powers) {
+            float dam = p.onIncodingDamage(wearer, source, amount);
+            if(dam == amount) continue;
+
+            return p.onDamaged(wearer, source, amount);
+        }
+        return amount;
     }
 
     @Override

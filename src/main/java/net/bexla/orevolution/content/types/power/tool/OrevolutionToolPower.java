@@ -20,10 +20,18 @@ import java.util.List;
 public class OrevolutionToolPower implements IToolPower {
     public final String tooltip_id;
     public final IConditional conditional;
+    public final Object[] objects;
 
     public OrevolutionToolPower(String tooltipId, IConditional conditional) {
         this.tooltip_id = tooltipId;
         this.conditional = conditional;
+        this.objects = new Object[0];
+    }
+
+    public OrevolutionToolPower(String tooltipId, IConditional conditional, Object[] objects) {
+        this.tooltip_id = tooltipId;
+        this.conditional = conditional;
+        this.objects = objects;
     }
 
     @Override
@@ -66,7 +74,7 @@ public class OrevolutionToolPower implements IToolPower {
     }
 
     public Object[] addTooltipValue() {
-        return new Object[0];
+        return this.objects;
     }
 
     public boolean getCondition(ItemStack stack, BlockState state, Level level, LivingEntity player, LivingEntity possibleTarget) {

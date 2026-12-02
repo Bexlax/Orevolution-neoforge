@@ -1,0 +1,87 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "orevolution:verdite_nugget_from_smelting_basicweapons"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_verdite_club": {
+      "conditions": {
+        "items": [
+          {
+            "items": "basicweapons:verdite_club"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_verdite_dagger": {
+      "conditions": {
+        "items": [
+          {
+            "items": "basicweapons:verdite_dagger"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_verdite_glaive": {
+      "conditions": {
+        "items": [
+          {
+            "items": "basicweapons:verdite_glaive"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_verdite_hammer": {
+      "conditions": {
+        "items": [
+          {
+            "items": "basicweapons:verdite_hammer"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_verdite_quarterstaff": {
+      "conditions": {
+        "items": [
+          {
+            "items": "basicweapons:verdite_quarterstaff"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_verdite_spear": {
+      "conditions": {
+        "items": [
+          {
+            "items": "basicweapons:verdite_spear"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_verdite_club",
+      "has_verdite_hammer",
+      "has_verdite_dagger",
+      "has_verdite_quarterstaff",
+      "has_verdite_spear",
+      "has_verdite_glaive"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "orevolution:verdite_nugget_from_smelting_basicweapons"
+    ]
+  }
+}

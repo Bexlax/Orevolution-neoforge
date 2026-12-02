@@ -124,7 +124,7 @@ public class BlockSubscriber {
         float originalSpeed = event.getOriginalSpeed();
 
         IToolPower power = ItemPowerRegistry.getPowerForItem(stack);
-        float newSpeed = power.setDestroySpeed(stack, state, originalSpeed);
+        float newSpeed = power.setDestroySpeed(player, stack, state, originalSpeed);
 
         if (OrevolutionConfig.COMMON.safeOreBreaking.get() && state.is(Tags.Blocks.ORES)) {
             TriState progressionResult = OrevolutionConfig.COMMON.modProgression.get()? TierModifiers.isCorrectForDrops(stack, state) : stack.isCorrectToolForDrops(state) ? TriState.TRUE : TriState.FALSE;

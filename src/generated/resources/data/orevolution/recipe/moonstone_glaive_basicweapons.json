@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "minecraft:stick"
+    },
+    "B": {
+      "item": "orevolution:moonstone"
+    }
+  },
+  "pattern": [
+    " BB",
+    "BA ",
+    "A  "
+  ],
+  "result": {
+    "count": 1,
+    "id": "basicweapons:moonstone_glaive"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "caverns_and_chasms"
+      }
+    }
+  ],
+  "type": "minecraft:smithing_transform",
+  "addition": {
+    "tag": "c:ingots/gold"
+  },
+  "base": {
+    "item": "basicweapons:tungsten_glaive"
+  },
+  "result": {
+    "count": 1,
+    "id": "basicweapons:golden_glaive"
+  },
+  "template": {
+    "item": "orevolution:downgrade_smithing_template"
+  }
+}

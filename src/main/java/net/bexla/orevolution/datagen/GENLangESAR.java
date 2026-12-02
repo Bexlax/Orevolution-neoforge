@@ -9,7 +9,6 @@ import net.bexla.orevolution.init.modcompat.FDRegistry;
 import net.bexla.orevolution.init.modcompat.BackportRegistry;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.effect.MobEffect;
-import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 
 import java.util.function.Supplier;
@@ -27,10 +26,6 @@ public class GENLangESAR extends LangProvider {
         add("power.orevolution." + tooltipID, name);
     }
 
-    public void addTier(String tooltipID, String name) {
-        add("tiers.orevolution." + tooltipID, name);
-    }
-
     public void addSmithingTemplateTips(Supplier<Item> item, String nameID, String name, String appliesTo, String ingredients, String baseSlotDescription, String additionsSlotDescription) {
         add("upgrade.orevolution." + nameID + "_upgrade", name);
         addItem(item, "Plantilla de herrería");
@@ -38,37 +33,6 @@ public class GENLangESAR extends LangProvider {
         add("item.orevolution.smithing_template." + nameID + "_upgrade.ingredients", ingredients);
         add("item.orevolution.smithing_template." + nameID + "_upgrade.base_slot_description", baseSlotDescription);
         add("item.orevolution.smithing_template." + nameID + "_upgrade.additions_slot_description", additionsSlotDescription);
-    }
-
-    public void colors(String id, String name) {
-        add("item.orevolution." + id, name);
-        for (DyeColor color : DyeColor.values()) {
-            add(
-                    "tooltip.orevolution." + id + "." + color.getName(),
-                    name + " " + elpinchicolorwei(color)
-            );
-        }
-    }
-
-    private String elpinchicolorwei(DyeColor color) {
-        return switch (color) {
-            case RED -> "rojo";
-            case BLUE -> "azul";
-            case WHITE -> "blanco";
-            case ORANGE, YELLOW -> "naranja";
-            case MAGENTA -> "magenta";
-            case LIGHT_BLUE -> "azul claro";
-            case LIME -> "lima";
-            case PINK -> "rosa";
-            case GRAY -> "gris";
-            case LIGHT_GRAY -> "gris claro";
-            case CYAN -> "cian";
-            case PURPLE -> "purpura";
-            case BROWN -> "marron";
-            case GREEN -> "verde";
-            case BLACK -> "negro";
-            default -> color.getName();
-        };
     }
 
     public void addEffect(Supplier<? extends MobEffect> key, String potionkey, String name) {
@@ -89,15 +53,33 @@ public class GENLangESAR extends LangProvider {
         add("item.minecraft.splash_potion.effect." + key + "_strong", "Poción arrojadiza de " + name);
         add("item.minecraft.lingering_potion.effect." + key + "_strong", "Poción persistente de " + name);
     }
-    
-    public void addAdvancement(String id, String title, String desc) {
-        String advancementID = Orevolution.MODID + "." + id;
-        addAdvTitle(advancementID, title);
-        addAdvDesc(advancementID, desc);
+
+    public void basicWeapon(String tier, String name) {
+        for(String type : new String[] {"club", "dagger", "glaive", "hammer", "quarterstaff", "spear"}) {
+            String localizedType = switch (type) {
+                case "club" -> "Garrote";
+                case "dagger" -> "Daga";
+                case "glaive" -> "Guja";
+                case "hammer" -> "Martillo";
+                case "quarterstaff" -> "Bastón";
+                default -> "Lanza";
+            };
+            add("item.basicweapons." + tier + "_" + type, localizedType + " de " + name);
+        }
     }
 
     @Override
     protected void addTranslations() {
+        basicWeapon("tin", "Estaño");
+        basicWeapon("platinum", "Platino");
+        basicWeapon("tungsten", "Tungsteno");
+        basicWeapon("cassiterite", "Casiterita");
+        basicWeapon("moonstone", "Piedra lunar");
+        basicWeapon("aethersteel", "Acero etéreo");
+        basicWeapon("steel", "Acero");
+        basicWeapon("livingstone", "Piedra viva");
+        basicWeapon("verdite", "Verdita");
+
         addPower("regenerates_daylight", "Mejora su durabilidad cada %s segundo(s) mientras recibas luz solar");
 
         addPower("duplication", "Tiene una probabilidad (%s-%s) de duplicar los drops de los bloques");
@@ -118,22 +100,28 @@ public class GENLangESAR extends LangProvider {
         addPower("xp_increase", "Los bloques dan %s Puntos de Experiencia");
         addPower("xp_looting", "Los mobs darán %s Puntos de Experiencia al morir");
 
-        addPower("consecutive_hits_damage", "Atacar al mismo objetivo repetidamente aumenta el daño en 1 hasta %s veces");
+        addPower("consecutive_hits_damage", "Atacar al mismo objetivo repetidamente aumenta el daño de ataque en 1 hasta %s veces");
         addPower("consecutive_blocks_grants", "Cada %s bloques, da y aumenta los siguientes efecto(s):");
 
         addPower("avoid_damage", "Evita la perdida de durabilidad al usarse");
 
         addPower("durability_speed", "La velocidad de minería aumenta dependiendo de la durabilidad de la herramienta");
         addPower("durability_atkspeed", "La velocidad de ataque aumenta dependiendo de la durabilidad de la herramienta");
-        addPower("durability_damage", "El daño aumenta dependiendo de la durabilidad de la herramienta");
+        addPower("durability_damage", "El daño de ataque aumenta dependiendo de la durabilidad de la herramienta");
+
+        addPower("prevent_death", "Previene la muerte, restaura tu vida a %s Corazones y otorga los siguientes efecto(s):");
+        addPower("sanguine", "Los monstruos tienen hasta %sx veces mayor probabilidad de verte");
+
+        addPower("experience_speed", "La velocidad de minería aumenta dependiendo de tu nivel de Experiencia (Nivel max. de %s)");
+        addPower("experience_damage", "El daño de ataque aumenta dependiendo de tu nivel de Experiencia (Nivel max. de %s)");
 
         addPower("speed_durability", "La velocidad de minería se reduce dependiendo de la durabilidad de la herramienta");
         addPower("atkspeed_durability", "La velocidad de ataque se reduce dependiendo de la durabilidad de la herramienta");
-        addPower("damage_durability", "El daño se reduce dependiendo de la durabilidad de la herramienta");
+        addPower("damage_durability", "El daño de ataque se reduce dependiendo de la durabilidad de la herramienta");
 
         addPower("crit_damage", "Los golpes críticos causan %s de daño");
 
-        addPower("on_hit_armored", "Daño a enemigos con defensa aumenta en %s");
+        addPower("on_hit_armored", "Daño de ataque a enemigos con defensa aumenta en %s");
         addPower("hardness_speed", "La velocidad de minería aumenta dependiendo de la dureza del bloque");
 
         addPower("extra_damage_dealt", "Los enemigos reciben %s de daño");
@@ -184,12 +172,10 @@ public class GENLangESAR extends LangProvider {
         addPower("aethersteel", "Tras morir, regresa a tu inventario");
 
         addPower("multi_break", "Rompe bloques en un area de 3x3");
-        addPower("explanation.multi_break",
-                "Cada bloque que rompas reduce la durabilidad en 1 punto\n" +
-                        "Romper 9 bloques resulta en perder 9 puntos de durabilidad\n" +
-                        "Pierde 4 puntos de durabilidad por cada nivel de eficiencia\n" +
-                        "Romper 9 bloques con eficiencia I resulta en perder 36 puntos de durabilidad"
-        );
+        addPower("explanation.multi_break", "Cada bloque que rompas reduce la durabilidad en 1 punto\n" +
+                "Romper 9 bloques resulta en perder 9 puntos de durabilidad");
+        addPower("explanation.efficiency_nerf", "Pierde %s puntos de durabilidad por cada nivel de eficiencia");
+        addPower("explanation.efficiency_nerf_full", "Romper 9 bloques con eficiencia I resulta en perder %s puntos de durabilidad");
 
         addCondition("chance", "Aplica el %s de las veces");
 
@@ -290,6 +276,7 @@ public class GENLangESAR extends LangProvider {
         addAdvDesc("obtain_aethersteel_hoe", "Malgasta un Lingote de acero etéreo para mejorar una Azada de netherita");
 
 
+
         add(RegItems.GLOWING_BOTTLE.get(), "Botella espectral");
         add(RegItems.FIERCE_BOTTLE.get(), "Botella feroz");
         add(RegItems.LIFE_BOTTLE.get(), "Botella vital");
@@ -299,6 +286,9 @@ public class GENLangESAR extends LangProvider {
         addEffect(RegMobEffects.QUICKNESS, "quickness", "Prontitud");
         addEffect(RegMobEffects.PURIFICATION, "purification", "Purificación");
         addEffect(RegMobEffects.LESSER_PURIFICATION, "lesser_purification", "Purificación inferior");
+
+        addEffect(RegMobEffects.INVULNERABLE, "invulnerable", "Invulnerable");
+        addEffect(RegMobEffects.SACRIFICE, "sacrifice", "Sacrificio");
 
         add("item.orevolution.reinforced", "%s reforzado en tungsteno");
         add("item.orevolution.coated", "%s revestido en tungsteno");

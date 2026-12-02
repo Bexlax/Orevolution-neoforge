@@ -1,14 +1,17 @@
 package net.bexla.orevolution.content.types.power.armor;
 
 import net.bexla.orevolution.OrevolutionConfig;
+import net.bexla.orevolution.content.data.utility.OrevolutionUtils;
 import net.bexla.orevolution.content.interfaces.IConditional;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.util.StringUtil;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffectUtil;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -47,45 +50,40 @@ public class ArmorPowerMobEffects extends OrevolutionArmorPower {
         Object[] objects = addTooltipValue();
         MutableComponent condition = conditional.value();
 
-        if(!this.effectsMob.isEmpty()) {
-            tips.add(Component.translatable("power.orevolution." + getTooltipID(), objects).withStyle(ChatFormatting.GREEN));
-            if(condition != null) {
-                tips.add(CommonComponents.space().append(condition.withStyle(ChatFormatting.DARK_GRAY)));
-            }
-            for (Holder<MobEffect> p : this.effectsMob) {
-                tips.add(Component.literal(" - " + p.value().getDisplayName().getString() + (this.amplifier > 0 ? " " + Component.translatable("potion.potency." + this.amplifier).getString() : "")).withStyle(ChatFormatting.AQUA));
-            }
-        }
-        if(!this.effectsPlayer.isEmpty()) {
-            tips.add(Component.translatable("power.orevolution." + tooltip_wearer_id, objects).withStyle(ChatFormatting.GREEN));
-            if(condition != null) {
-                tips.add(CommonComponents.space().append(condition.withStyle(ChatFormatting.DARK_GRAY)));
-            }
-            for (Holder<MobEffect> p : this.effectsPlayer) {
-                tips.add(Component.literal(" - " + p.value().getDisplayName().getString() + (this.amplifier > 0 ? " " + Component.translatable("potion.potency." + this.amplifier).getString() : "")).withStyle(ChatFormatting.AQUA));
-            }
-        }
+        Component timeComponent = duration == -1
+                ? Component.translatable("effect.duration.infinite")
+                : Component.literal(StringUtil.formatTickDuration(duration, level.tickRateManager().tickrate()));
+
+        OrevolutionUtils.displayEffectTip(tips, objects, condition,
+                timeComponent, effectsMob, duration, amplifier, tooltip_id);
+        OrevolutionUtils.displayEffectTip(tips, objects, condition,
+                timeComponent, effectsPlayer, duration, amplifier, tooltip_wearer_id);
 
         return tips;
     }
 
     public void applyAllEffects(LivingEntity wearer, LivingEntity target) {
-        if(!this.effectsMob.isEmpty() && target != null) {
-            for(Holder<MobEffect> p : this.effectsMob) {
+        if(!effectsMob.isEmpty()) {
+            for(Holder<MobEffect> p : effectsMob) {
                 if(target.hasEffect(p)) {
-                    if(wearer.getEffect(p).getDuration() > duration / 4) continue;
+                    if(target.getEffect(p).getDuration() > duration / 4) continue;
                 }
-                target.addEffect(new MobEffectInstance(p, this.duration, this.amplifier, OrevolutionConfig.CLIENT.displayParticleEffectsFromArmor.get(), OrevolutionConfig.CLIENT.displayEffectsFromArmor.get()));
+                target.addEffect(new MobEffectInstance(p, duration, amplifier, OrevolutionConfig.CLIENT.displayParticleEffectsFromArmor.get(), OrevolutionConfig.CLIENT.displayEffectsFromArmor.get()));
             }
         }
 
-        if(!this.effectsPlayer.isEmpty()) {
-            for(Holder<MobEffect> p : this.effectsPlayer) {
+        applyAllEffects(wearer);
+    }
+
+    public void applyAllEffects(LivingEntity wearer) {
+        if(!effectsPlayer.isEmpty()) {
+            for(Holder<MobEffect> p : effectsPlayer) {
                 if(wearer.hasEffect(p)) {
                     if(wearer.getEffect(p).getDuration() > duration / 4) continue;
                 }
-                wearer.addEffect(new MobEffectInstance(p, this.duration, this.amplifier, OrevolutionConfig.CLIENT.displayParticleEffectsFromArmor.get(), OrevolutionConfig.CLIENT.displayEffectsFromArmor.get()));
+                wearer.addEffect(new MobEffectInstance(p, duration, amplifier, OrevolutionConfig.CLIENT.displayParticleEffectsFromArmor.get(), OrevolutionConfig.CLIENT.displayEffectsFromArmor.get()));
             }
         }
     }
+
 }

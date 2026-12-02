@@ -1,0 +1,36 @@
+{
+  "values": [
+    {
+      "id": "basicweapons:tin_quarterstaff",
+      "required": false
+    },
+    {
+      "id": "basicweapons:cassiterite_quarterstaff",
+      "required": false
+    },
+    {
+      "id": "basicweapons:tungsten_quarterstaff",
+      "required": false
+    },
+    {
+      "id": "basicweapons:platinum_quarterstaff",
+      "required": false
+    },
+    {
+      "id": "basicweapons:moonstone_quarterstaff",
+      "required": false
+    },
+    {
+      "id": "basicweapons:aethersteel_quarterstaff",
+      "required": false
+    },
+    {
+      "id": "basicweapons:livingstone_quarterstaff",
+      "required": false
+    },
+    {
+      "id": "basicweapons:verdite_quarterstaff",
+      "required": false
+    }
+  ]
+}

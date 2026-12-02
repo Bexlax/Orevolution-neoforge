@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "caverns_and_chasms"
+      }
+    }
+  ],
+  "type": "minecraft:smithing_transform",
+  "addition": {
+    "tag": "c:ingots/iron"
+  },
+  "base": {
+    "item": "basicweapons:steel_quarterstaff"
+  },
+  "result": {
+    "count": 1,
+    "id": "basicweapons:iron_quarterstaff"
+  },
+  "template": {
+    "item": "orevolution:downgrade_smithing_template"
+  }
+}

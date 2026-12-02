@@ -1,0 +1,87 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "orevolution:tin_nugget_from_smelting_basicweapons"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_tin_club": {
+      "conditions": {
+        "items": [
+          {
+            "items": "basicweapons:tin_club"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_tin_dagger": {
+      "conditions": {
+        "items": [
+          {
+            "items": "basicweapons:tin_dagger"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_tin_glaive": {
+      "conditions": {
+        "items": [
+          {
+            "items": "basicweapons:tin_glaive"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_tin_hammer": {
+      "conditions": {
+        "items": [
+          {
+            "items": "basicweapons:tin_hammer"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_tin_quarterstaff": {
+      "conditions": {
+        "items": [
+          {
+            "items": "basicweapons:tin_quarterstaff"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_tin_spear": {
+      "conditions": {
+        "items": [
+          {
+            "items": "basicweapons:tin_spear"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_tin_club",
+      "has_tin_hammer",
+      "has_tin_dagger",
+      "has_tin_quarterstaff",
+      "has_tin_spear",
+      "has_tin_glaive"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "orevolution:tin_nugget_from_smelting_basicweapons"
+    ]
+  }
+}

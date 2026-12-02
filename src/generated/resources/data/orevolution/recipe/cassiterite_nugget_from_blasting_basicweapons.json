@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "ingredient": [
+    {
+      "item": "basicweapons:cassiterite_club"
+    },
+    {
+      "item": "basicweapons:cassiterite_hammer"
+    },
+    {
+      "item": "basicweapons:cassiterite_dagger"
+    },
+    {
+      "item": "basicweapons:cassiterite_quarterstaff"
+    },
+    {
+      "item": "basicweapons:cassiterite_spear"
+    },
+    {
+      "item": "basicweapons:cassiterite_glaive"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "orevolution:cassiterite_nugget"
+  }
+}

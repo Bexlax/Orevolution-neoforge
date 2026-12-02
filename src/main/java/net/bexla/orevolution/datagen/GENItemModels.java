@@ -1,15 +1,18 @@
 package net.bexla.orevolution.datagen;
 
 import net.bexla.orevolution.Orevolution;
+import net.bexla.orevolution.content.data.ModList;
 import net.bexla.orevolution.content.types.providers.ItemModelProvider;
 import net.bexla.orevolution.init.RegBlocks;
 import net.bexla.orevolution.init.RegItems;
 import net.bexla.orevolution.init.modcompat.FDRegistry;
 import net.bexla.orevolution.init.modcompat.BackportRegistry;
 import net.minecraft.data.PackOutput;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.ItemLike;
 import net.neoforged.neoforge.client.model.generators.ItemModelBuilder;
+import net.neoforged.neoforge.client.model.generators.ModelFile;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import org.jetbrains.annotations.NotNull;
 
@@ -45,14 +48,34 @@ public class GENItemModels extends ItemModelProvider {
         return normalItem(item, "compat/" + modid);
     }
 
+    private void basicWeapon(String tier) {
+        for(String type : new String[] {"club", "dagger", "glaive", "hammer", "quarterstaff", "spear"}) {
+            ResourceLocation item = ResourceLocation.fromNamespaceAndPath(ModList.BASICWEAPONS.getId(), "item/" + tier + "_" + type);
+            ResourceLocation texture = ResourceLocation.fromNamespaceAndPath(ModList.BASICWEAPONS.getId(), "item/" + type + "/" + tier + "_" + type);
+
+            getBuilder(item.toString())
+                    .parent(new ModelFile.UncheckedModelFile("item/handheld"))
+                    .texture("layer0", texture);
+
+            if(type.equals("glaive") || type.equals("spear") || type.equals("quarterstaff")) {
+                getBuilder(item.toString() + "_held")
+                        .parent(new ModelFile.UncheckedModelFile("basicweapons:item/handheld_big_" + type))
+                        .texture("layer0", ResourceLocation.fromNamespaceAndPath(ModList.BASICWEAPONS.getId(), texture.getPath() + "_held"));
+            }
+        }
+    }
+
     @Override
     protected void registerModels() {
-//        compat(ModCompat.archery(), RegItemsAE.TIN_ARROW);
-//        bowItem(RegItemsAE.TIN_BOW);
-//        compat(ModCompat.archery(), RegItemsAE.PLATINUM_ARROW);
-//        bowItem(RegItemsAE.PLATINUM_BOW);
-//        compat(ModCompat.archery(), RegItemsAE.AETHERSTEEL_ARROW);
-//        bowItem(RegItemsAE.AETHERSTEEL_BOW);
+        basicWeapon("tin");
+        basicWeapon("cassiterite");
+        basicWeapon("tungsten");
+        basicWeapon("platinum");
+        basicWeapon("moonstone");
+        basicWeapon("aethersteel");
+        basicWeapon("livingstone");
+        basicWeapon("verdite");
+        basicWeapon("steel");
 
         spearItem(BackportRegistry.TIN_SPEAR);
         spearItem(BackportRegistry.CASSITERITE_SPEAR);

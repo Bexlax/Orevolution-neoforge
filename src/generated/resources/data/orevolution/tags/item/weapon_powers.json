@@ -4,6 +4,10 @@
     {
       "id": "#minecraft:spears",
       "required": false
+    },
+    {
+      "id": "#basicweapons:basic_weapon",
+      "required": false
     }
   ]
 }

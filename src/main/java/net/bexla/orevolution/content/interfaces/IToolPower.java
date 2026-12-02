@@ -106,7 +106,7 @@ public interface IToolPower {
      * @param state The block state being destroyed.
      * @param defaultSpeed The default destroy speed of this tool.
      */
-    default float setDestroySpeed(ItemStack stack, BlockState state, float defaultSpeed) {return defaultSpeed;}
+    default float setDestroySpeed(Player player, ItemStack stack, BlockState state, float defaultSpeed) {return defaultSpeed;}
 
     @FunctionalInterface
     interface DamageModifier {
@@ -120,6 +120,6 @@ public interface IToolPower {
 
     @FunctionalInterface
     interface DestroySpeedModifier {
-        float modify(ItemStack stack, BlockState state, float originalSpeed);
+        float modify(Player player, ItemStack stack, BlockState state, float originalSpeed);
     }
 }

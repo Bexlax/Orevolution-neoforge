@@ -3,6 +3,7 @@ package net.bexla.orevolution;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.bexla.orevolution.content.data.BiomeFogModifier;
 import net.bexla.orevolution.content.data.powers.tools.ToolExpandHarvestArea;
+import net.bexla.orevolution.content.data.utility.DuplicationUtils;
 import net.bexla.orevolution.content.data.utility.OrevolutionTags;
 import net.bexla.orevolution.content.interfaces.IToolPower;
 import net.bexla.orevolution.content.renders.FieryArrowRender;
@@ -13,14 +14,12 @@ import net.bexla.orevolution.content.types.item.BronzeTotemItem;
 import net.bexla.orevolution.content.types.item.GeoScannerItem;
 import net.bexla.orevolution.content.types.item.MotionDetectorItem;
 import net.bexla.orevolution.content.types.particles.YellowSmokeParticle;
-import net.bexla.orevolution.init.RegDataComponents;
-import net.bexla.orevolution.init.RegEntityTypes;
-import net.bexla.orevolution.init.RegItems;
-import net.bexla.orevolution.init.RegParticleTypes;
+import net.bexla.orevolution.init.*;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Camera;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Gui;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.SmokeParticle;
 import net.minecraft.client.renderer.*;
@@ -41,7 +40,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TieredItem;
 import net.minecraft.world.item.component.DyedItemColor;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.material.FluidState;
@@ -53,6 +51,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.common.asm.enumextension.EnumProxy;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.*;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
@@ -60,6 +59,7 @@ import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.event.AddPackFindersEvent;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerHeartTypeEvent;
 import org.joml.Matrix4f;
 
 import java.util.Iterator;
@@ -97,17 +97,18 @@ public class OrevolutionClient {
         List<Component> tooltip = event.getToolTip();
 
         if(stack.getItem() instanceof BlockItem item && OrevolutionConfig.CLIENT.displayChanceTypeInBlock.get()) {
-            Block block = item.getBlock();
+            BlockState state = item.getBlock().defaultBlockState();
             MutableComponent component = NORMAL_CHANCE;
-            if (block.defaultBlockState().is(OrevolutionTags.Blocks.NEVER_DUPLICATE_CHANCE)) {
+
+            if (DuplicationUtils.hasDuplicationType(DuplicationUtils.Type.NEVER, state)) {
                 component = NO_CHANCE;
-            } else if (block.defaultBlockState().is(OrevolutionTags.Blocks.DOUBLE_DUPLICATE_CHANCE)) {
+            } else if (DuplicationUtils.hasDuplicationType(DuplicationUtils.Type.DOUBLE, state)) {
                 component = DOUBLE_CHANCE;
-            } else if (block.defaultBlockState().is(OrevolutionTags.Blocks.RARE_DUPLICATE_CHANCE)) {
+            } else if (DuplicationUtils.hasDuplicationType(DuplicationUtils.Type.RARE, state)) {
                 component = RARE_CHANCE;
-            } else if (block.defaultBlockState().is(Tags.Blocks.ORES)) {
+            } else if (DuplicationUtils.hasDuplicationType(DuplicationUtils.Type.ORES, state)) {
                 component = ORE_CHANCE;
-            } else if (block.defaultBlockState().is(OrevolutionTags.Blocks.UNCOMMON_DUPLICATE_CHANCE)) {
+            } else if (DuplicationUtils.hasDuplicationType(DuplicationUtils.Type.UNCOMMON, state)) {
                 component = UNCOMMON_CHANCE;
             }
 
@@ -203,6 +204,30 @@ public class OrevolutionClient {
                 instance.gameRenderer.lightTexture(),
                 instance.levelRenderer
         );
+    }
+
+    public static final EnumProxy<Gui.HeartType> SACRIFICE = new EnumProxy<>(
+            Gui.HeartType.class, parameters("sacrifice")
+    );
+
+    private static List<Object> parameters(String type) {
+        return List.of(
+                lc("hud/heart/" + type + "_full"),
+                lc("hud/heart/" + type + "_full_blinking"),
+                lc("hud/heart/" + type + "_half"),
+                lc("hud/heart/" + type + "_half_blinking"),
+                lc("hud/heart/" + type + "_full_hardcore"),
+                lc("hud/heart/" + type + "_full_hardcore_blinking"),
+                lc("hud/heart/" + type + "_half_hardcore"),
+                lc("hud/heart/" + type + "_half_hardcore_blinking")
+        );
+    }
+
+    @SubscribeEvent
+    private static void modifyHeartType(PlayerHeartTypeEvent event) {
+        if (event.getEntity().hasEffect(RegMobEffects.SACRIFICE)) {
+            if (event.getOriginalType() == Gui.HeartType.NORMAL) event.setType(SACRIFICE.getValue());
+        }
     }
 
     // Taken and modified from JustHammers mod. All credits go to ErrorMikey and their (i assume they have one, genuinely got no idea) team.

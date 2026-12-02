@@ -139,7 +139,25 @@ public class OrevolutionArmorPowersSubscriber {
     @SubscribeEvent
     public static void onDeath(LivingDeathEvent event) {
         withArmorPower(event.getEntity(), power -> {
-            event.setCanceled(power.onDeath(event.getEntity(), event.getSource()));
+            boolean skip = power.onDeath(event.getEntity(), event.getSource());
+            if(skip)
+                event.setCanceled(true);
+
+            if(event.getEntity() instanceof Player player)
+                OrevolutionUtils.displayDebug(player, "death canceled: {}", power.onDeath(event.getEntity(), event.getSource()));
+        });
+    }
+
+    @SubscribeEvent
+    public static void onIncomingDamage(LivingIncomingDamageEvent event) {
+        withArmorPower(event.getEntity(), power -> {
+            float amount = power.onIncodingDamage(event.getEntity(), event.getSource(), event.getAmount());
+            if(amount != event.getAmount()) {
+                event.setAmount(amount);
+                if(amount == 0) {
+                    event.setCanceled(true);
+                }
+            }
         });
     }
 
@@ -197,15 +215,7 @@ public class OrevolutionArmorPowersSubscriber {
         List<Component> tooltip = event.getToolTip();
         List<Component> tooltipComponents = new ArrayList<>();
 
-        int matchingPieces = 0;
-
-        for (ItemStack armorStack : entity.getArmorSlots()) {
-            if (armorStack.getItem() instanceof ArmorItem armorItem
-                    && armorItem.getMaterial().equals(material)) {
-                matchingPieces++;
-            }
-        }
-
+        int matchingPieces = OrevolutionUtils.armorSet(entity, material);
         boolean fullSet = matchingPieces >= 4;
 
         TextColor color = TextColor.fromRgb(Color.ofRGB(95, 95, 95).getColorInt());

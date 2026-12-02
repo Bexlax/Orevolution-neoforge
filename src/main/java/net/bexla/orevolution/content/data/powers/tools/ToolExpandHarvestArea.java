@@ -38,7 +38,11 @@ public class ToolExpandHarvestArea extends OrevolutionToolPower {
 
     @Override
     public List<MutableComponent> ctrlTooltip() {
-        return OrevolutionConfig.COMMON.steelEfficiencyNerf.get() ? List.of(Component.translatable("power.orevolution." + tooltip_id + "_explanation")) : null;
+        return OrevolutionConfig.COMMON.steelEfficiencyNerf.get() != 1 ? List.of(
+                Component.translatable("power.orevolution.explanation.multi_break"),
+                Component.translatable("power.orevolution.explanation.efficiency_nerf", OrevolutionConfig.COMMON.steelEfficiencyNerf.get()),
+                Component.translatable("power.orevolution.explanation.efficiency_nerf_full", OrevolutionConfig.COMMON.steelEfficiencyNerf.get() * 9)
+        ) : null;
     }
 
     @Override
@@ -192,7 +196,7 @@ public class ToolExpandHarvestArea extends OrevolutionToolPower {
                             .getHolderOrThrow(Enchantments.EFFICIENCY);
 
                     int efficLevel = stack.getEnchantmentLevel(efficiency);
-                    int extraDamage = OrevolutionConfig.COMMON.steelEfficiencyNerf.get() && efficLevel > 0
+                    int extraDamage = OrevolutionConfig.COMMON.steelEfficiencyNerf.get() != 1 && efficLevel > 0
                             ? (efficLevel * 4)
                             : 1;
 

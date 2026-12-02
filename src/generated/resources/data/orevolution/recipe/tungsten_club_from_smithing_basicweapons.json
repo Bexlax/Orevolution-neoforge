@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": {
+    "tag": "c:ingots/tungsten"
+  },
+  "base": {
+    "item": "basicweapons:golden_club"
+  },
+  "result": {
+    "count": 1,
+    "id": "basicweapons:tungsten_club"
+  },
+  "template": {
+    "item": "orevolution:basic_smithing_template"
+  }
+}

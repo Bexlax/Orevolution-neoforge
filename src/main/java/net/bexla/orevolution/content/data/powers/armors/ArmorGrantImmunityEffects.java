@@ -49,7 +49,7 @@ public class ArmorGrantImmunityEffects extends OrevolutionArmorPower {
         MutableComponent condition = conditional.value();
 
         if(!this.effectsPlayer.isEmpty()) {
-            tips.add(Component.translatable("power.orevolution." + getTooltipID(), objects).withStyle(ChatFormatting.GREEN));
+            tips.add(Component.translatable("power.orevolution." + tooltip_id, objects).withStyle(ChatFormatting.GREEN));
             if(condition != null) {
                 tips.add(CommonComponents.space().append(condition.withStyle(ChatFormatting.DARK_GRAY)));
             }
@@ -58,7 +58,7 @@ public class ArmorGrantImmunityEffects extends OrevolutionArmorPower {
             }
         }
         if(category != null) {
-            tips.add(Component.translatable("power.orevolution." + getTooltipID(), objects).withStyle(ChatFormatting.GREEN));
+            tips.add(Component.translatable("power.orevolution." + tooltip_id, objects).withStyle(ChatFormatting.GREEN));
             if(condition != null) {
                 tips.add(CommonComponents.space().append(condition.withStyle(ChatFormatting.DARK_GRAY)));
             }

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": {
+    "tag": "c:ingots/steel"
+  },
+  "base": {
+    "item": "basicweapons:iron_glaive"
+  },
+  "result": {
+    "count": 1,
+    "id": "basicweapons:steel_glaive"
+  },
+  "template": {
+    "item": "orevolution:basic_smithing_template"
+  }
+}

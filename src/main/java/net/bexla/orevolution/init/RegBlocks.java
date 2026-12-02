@@ -164,14 +164,14 @@ public class RegBlocks {
     // Steel
     public static final DeferredBlock<Block> STEEL_BLOCK = reg("steel_block", () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.DIAMOND_BLOCK).mapColor(MapColor.COLOR_BLACK)));
     public static final DeferredBlock<Block> CUT_STEEL_BLOCK = reg("cut_steel_block", () -> new Block(BlockBehaviour.Properties.ofFullCopy(STEEL_BLOCK.get())));
+    public static final DeferredBlock<Block> CUT_STEEL_STAIRS = reg("cut_steel_stairs", () -> new StairBlock(CUT_STEEL_BLOCK.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(CUT_STEEL_BLOCK.get())));
+    public static final DeferredBlock<Block> CUT_STEEL_SLAB = reg("cut_steel_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(CUT_STEEL_BLOCK.get())));
     public static final DeferredBlock<Block> STEEL_PILLAR = reg("steel_pillar", () -> new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(STEEL_BLOCK.get())));
     public static final DeferredBlock<Block> STEEL_DOOR = reg("steel_door", () -> new DoorBlock(BlockSetType.IRON, BlockBehaviour.Properties.ofFullCopy(STEEL_BLOCK.get()).noOcclusion().pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<Block> STEEL_BARS = reg("steel_bars", () -> new IronBarsBlock(BlockBehaviour.Properties.ofFullCopy(STEEL_BLOCK.get()).noOcclusion()));
     public static final DeferredBlock<Block> STEEL_TRAPDOOR = reg("steel_trapdoor", () -> new TrapDoorBlock(BlockSetType.IRON, BlockBehaviour.Properties.ofFullCopy(STEEL_BLOCK.get()).noOcclusion().pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<Block> STEEL_ANVIL = reg("steel_anvil", () -> new SteelAnvilBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.ANVIL).noOcclusion()));
     public static final DeferredBlock<Block> STEEL_GRATE = reg("steel_grate", () -> new WaterloggedTransparentBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_GRATE).mapColor(MapColor.COLOR_BLACK)));
-    public static final DeferredBlock<Block> CUT_STEEL_STAIRS = reg("cut_steel_stairs", () -> new StairBlock(CUT_STEEL_BLOCK.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(CUT_STEEL_BLOCK.get())));
-    public static final DeferredBlock<Block> CUT_STEEL_SLAB = reg("cut_steel_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(CUT_STEEL_BLOCK.get())));
 
     // Livingstone
     public static final DeferredBlock<Block> LIVINGSTONE_CROP = HELPER.createBlockNoItem("livingstone_crop", () -> new LivingstoneCrop(RegItems.PETRIFIED_SEED,

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "ingredient": [
+    {
+      "item": "basicweapons:platinum_club"
+    },
+    {
+      "item": "basicweapons:platinum_hammer"
+    },
+    {
+      "item": "basicweapons:platinum_dagger"
+    },
+    {
+      "item": "basicweapons:platinum_quarterstaff"
+    },
+    {
+      "item": "basicweapons:platinum_spear"
+    },
+    {
+      "item": "basicweapons:platinum_glaive"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "orevolution:platinum_nugget"
+  }
+}
