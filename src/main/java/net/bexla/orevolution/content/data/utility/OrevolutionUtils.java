@@ -61,7 +61,7 @@ public class OrevolutionUtils {
 
     public static void debug(String message, Object... args) {
         if (OrevolutionConfig.STARTUP.debugMod.get()) {
-            LOGGER.info(message, args);
+            LOGGER.debug(message, args);
         }
     }
 
@@ -79,7 +79,7 @@ public class OrevolutionUtils {
 
     public static void info(String message, Object... args) {
         if (OrevolutionConfig.STARTUP.debugMod.get()) {
-            LOGGER.error(message, args);
+            LOGGER.info(message, args);
         }
     }
 

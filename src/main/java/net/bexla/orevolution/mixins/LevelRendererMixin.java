@@ -62,8 +62,7 @@ public abstract class LevelRendererMixin {
 
         IToolPower tpower = ItemPowerRegistry.getPowerForItem(stack);
 
-        // check if item's power should be affected by this visual change
-        if (!(tpower instanceof ToolExpandHarvestArea)) return;
+        if (!(tpower instanceof ToolExpandHarvestArea power)) return;
 
         Direction face = mc.hitResult instanceof BlockHitResult bhr ? bhr.getDirection() : Direction.UP;
         BoundingBox box = OrevolutionClient.getAreaOfEffect(centerPos, face);
@@ -84,7 +83,7 @@ public abstract class LevelRendererMixin {
 
             if (state.is(incorrectFor)) continue;
             if (!stack.isCorrectToolForDrops(state)) continue;
-            if (state.getDestroySpeed(level, pos) > level.getBlockState(centerPos).getDestroySpeed(level, centerPos)) continue;
+            if ((state.getDestroySpeed(level, pos) - power.leniency) > level.getBlockState(centerPos).getDestroySpeed(level, centerPos)) continue;
 
             if (pos.equals(centerPos)) {
                 continue;

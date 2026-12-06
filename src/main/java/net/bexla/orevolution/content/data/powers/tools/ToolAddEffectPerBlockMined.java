@@ -47,8 +47,8 @@ public class ToolAddEffectPerBlockMined extends OrevolutionToolPower {
     }
 
     @Override
-    public boolean onMineBlock(ItemStack stack, Level level, BlockPos pos, LivingEntity entity, BlockState state) {
-        if(!getCondition(stack, null, level, entity, null)) return super.onMineBlock(stack, level, pos, entity, state);
+    public boolean onMineBlock(ItemStack stack, Level level, BlockPos pos, LivingEntity entity, BlockState state, boolean preBreak) {
+        if(!getCondition(stack, null, level, entity, null)) return super.onMineBlock(stack, level, pos, entity, state, preBreak);
 
         Holder<MobEffect> eff = effect;
 
@@ -65,6 +65,6 @@ public class ToolAddEffectPerBlockMined extends OrevolutionToolPower {
             blocksMined = 0;
         }
         stack.set(RegDataComponents.CONSECUTIVE_BLOCKS, blocksMined);
-        return super.onMineBlock(stack, level, pos, entity, state);
+        return super.onMineBlock(stack, level, pos, entity, state, preBreak);
     }
 }

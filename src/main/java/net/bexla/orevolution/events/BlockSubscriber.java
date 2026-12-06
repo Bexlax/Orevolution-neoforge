@@ -45,7 +45,9 @@ public class BlockSubscriber {
         if (OrevolutionConfig.COMMON.modProgression.get()) {
             TriState progressionResult = TierModifiers.isCorrectForDrops(heldItem, state);
 
-            if (progressionResult == TriState.FALSE) {
+            OrevolutionUtils.displayDebug(player, "result: {}", progressionResult);
+
+            if (progressionResult.equals(TriState.FALSE)) {
                 event.setCanHarvest(false);
 
                 if (OrevolutionConfig.CLIENT.warnBreak.get()) {
@@ -56,6 +58,9 @@ public class BlockSubscriber {
                 }
 
                 return;
+            }
+            else if(progressionResult.equals(TriState.TRUE)) {
+                event.setCanHarvest(true);
             }
         }
         else {

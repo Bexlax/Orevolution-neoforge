@@ -5,6 +5,7 @@ import com.github.smallinger.copperagebackport.item.armor.CopperArmorMaterial;
 import com.github.smallinger.copperagebackport.item.tools.CopperTier;
 import com.jerrylu086.oooh_pinky.OoohPinky;
 import com.jerrylu086.oooh_pinky.items.tiers.ModItemTier;
+import com.mojang.logging.LogUtils;
 import com.phantomwing.thesilverage.armor.ModArmorMaterials;
 import com.phantomwing.thesilverage.tool.ModTiers;
 import com.teamabnormals.caverns_and_chasms.core.other.CCTiers;
@@ -30,6 +31,8 @@ import net.bexla.orevolution.content.types.TierModifiers;
 import net.bexla.orevolution.content.types.power.armor.OrevolutionArmorPower;
 import net.bexla.orevolution.content.types.power.tool.OrevolutionToolPower;
 import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.world.effect.MobEffect;
@@ -382,7 +385,7 @@ public class RegTierCapabilities {
 
         TierModifiers.getTiersFromGroup(TierGroups.STEEL).forEach(d ->
                 ItemPowerRegistry.register(d, OrevolutionConfig.POWERS.steelToolPowers, OrevolutionConfig.POWERS.steelWeaponPowers,
-                        new ToolExpandHarvestArea("multi_break", IConditional.always(), OrevolutionConfig.POWERS.steelRadius.get()),
+                        new ToolExpandHarvestArea("multi_break", IConditional.always(), OrevolutionConfig.POWERS.steelRadius.get(), OrevolutionConfig.POWERS.steelHardnessLeniency.get()),
                         new ToolModifyCritDamage("crit_damage", IConditional.always(), Operator.MULTIPLY_FORMAT_PERCENT,  OrevolutionConfig.POWERS.steelCritMult.get().floatValue())
                 )
         );

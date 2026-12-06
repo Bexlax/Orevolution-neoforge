@@ -82,6 +82,8 @@ public class OrevolutionConfig {
 
         public final ConfigValue<Boolean> steelToolPowers;
         public final ConfigValue<Integer> steelRadius;
+        public final ConfigValue<Integer> steelEfficiencyNerf;
+        public final ConfigValue<Double> steelHardnessLeniency;
 
         public final ConfigValue<Boolean> steelWeaponPowers;
         public final ModConfigSpec.DoubleValue steelCritMult;
@@ -394,6 +396,14 @@ public class OrevolutionConfig {
                     .gameRestart()
                     .translation("orevolution.config.steel_radius")
                     .defineInRange("steel_radius", 1, 1, Integer.MAX_VALUE);
+            steelEfficiencyNerf = builder
+                    .translation("orevolution.config.steel_efficiency_nerf")
+                    .comment("Defines if steel tools will increase their durability cost for each mined block per efficiency level")
+                    .defineInRange("steel_efficiency_nerf", 1, 0, Integer.MAX_VALUE);
+            steelHardnessLeniency = builder
+                    .translation("orevolution.config.steel_hardness_leniency")
+                    .comment("Defines how much of the hardness is ignored when comparing the targeted block and the surrounding ones")
+                    .defineInRange("steel_hardness_leniency", 0.2D, 0, Double.MAX_VALUE);
 
             steelWeaponPowers = builder
                     .translation("orevolution.config.steel_weapon_powers")
@@ -1890,7 +1900,6 @@ public class OrevolutionConfig {
         public final ConfigValue<Boolean> chestLoot;
         @ConfigKey("integrate_entity_loot")
         public final ConfigValue<Boolean> entityLoot;
-        public final ConfigValue<Integer> steelEfficiencyNerf;
         public final ConfigValue<Integer> geoScannerInterval;
         public final ConfigValue<Integer> geoScannerRange;
         public final ConfigValue<Integer> motionDetectorInterval;
@@ -2057,11 +2066,6 @@ public class OrevolutionConfig {
                     .translation("orevolution.config.entity_loot")
                     .comment("Defines if vanilla loot from entities such as piglins will be modified")
                     .define("entity_loot", true);
-
-            steelEfficiencyNerf = builder
-                    .translation("orevolution.config.steel_efficiency_nerf")
-                    .comment("Defines if steel tools will increase their durability cost for each mined block per efficiency level")
-                    .defineInRange("steel_efficiency_nerf", 1, 0, Integer.MAX_VALUE);
 
             geoScannerInterval = builder
                     .translation("orevolution.config.geo_scanner_interval")

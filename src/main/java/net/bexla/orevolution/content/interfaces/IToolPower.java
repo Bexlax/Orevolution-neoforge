@@ -43,7 +43,7 @@ public interface IToolPower {
      * @param state The block state.
      * @return false, set it to true to cancel the drops
      */
-    default boolean onMineBlock(ItemStack stack, Level level, BlockPos pos, LivingEntity entity, BlockState state) {return false;}
+    default boolean onMineBlock(ItemStack stack, Level level, BlockPos pos, LivingEntity entity, BlockState state, boolean preBreak) {return false;}
 
     /** Called when the entity mines a block with this tool.
      * @param stack The tool's ItemStack.

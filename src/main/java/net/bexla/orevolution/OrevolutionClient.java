@@ -260,7 +260,7 @@ public class OrevolutionClient {
         IToolPower tpower = ItemPowerRegistry.getPowerForItem(heldItem);
 
         // check if item's power should be affected by this visual change
-        if (!(tpower instanceof ToolExpandHarvestArea)) return;
+        if (!(tpower instanceof ToolExpandHarvestArea power)) return;
 
         var blockHitResult = mc.hitResult;
         if (blockHitResult == null || blockHitResult.getType() != HitResult.Type.BLOCK) {
@@ -291,7 +291,7 @@ public class OrevolutionClient {
 
             if (blockState.is(incorrectFor)) continue;
             if (!heldItem.isCorrectToolForDrops(blockState)) continue;
-            if (blockState.getDestroySpeed(level, pos) > block.getDestroySpeed(level, pos)) continue;
+            if ((blockState.getDestroySpeed(level, pos) - power.leniency) > block.getDestroySpeed(level, pos)) continue;
 
             FluidState fluidState = blockState.getFluidState();
             if (blockState.isAir() || (!fluidState.isEmpty())) {

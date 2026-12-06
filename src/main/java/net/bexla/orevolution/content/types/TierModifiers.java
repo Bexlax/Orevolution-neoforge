@@ -1,5 +1,7 @@
 package net.bexla.orevolution.content.types;
 
+import com.mojang.logging.LogUtils;
+import net.bexla.orevolution.content.data.utility.OrevolutionUtils;
 import net.bexla.orevolution.content.interfaces.IProgressRule;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -10,6 +12,7 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.common.util.TriState;
 
+import java.lang.reflect.Field;
 import java.util.*;
 import java.util.function.Supplier;
 

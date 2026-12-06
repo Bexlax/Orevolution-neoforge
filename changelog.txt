@@ -1,46 +1,10 @@
-"Forgotten Depths" Major Changes I (6.1.0):
-
-Other additions:
-[+] Vanilla Backport compatiblity:
-    - Copper powers
-    - Spears
-[+] Oooh, Pinky Porty! compatibility:
-    - Powers
-[+] Basic Weapons compatibility:
-    - Weapon types of each material in orevolution
-    (i added them in a peculiar way because Basic Weapons is very weird with its registry, so they're gonna appear under Basic Weapon's namespace)
-    - Powers for each weapon type
-[+] Clutter No More Compatibility:
-    - Fixed incorrect id/names for orevolution's stairs making them unavailable as subtypes
-    - Block duplication now handles block types properly, so blocks like stairs and walls share the duplication type of the parent block (typically the 'full' block)
-[+] Partial mod compatibility:
-    - Caverns & Chasms (Powers, Tier Modifiers, Downgrade recipes are unavailable in order to encourage using the Dismantling Table)
-    (Full compatibility will take a lot more time. You can use Almost Unified in the meantime)
-[+] Powers now also display effect duration
-[+] Added displayEffectAmplifiersTooltip and displayEffectDurationTooltip
+"Forgotten Depths" Fixes II (6.1.1):
 
 Fixes and Balance changes:
-[+] Disabling Aethersteel keep on death now also disables the tooltip
-[+] steelEfficiencyNerf is now a configurable integer that determines the damage per efficiency level
-[+] Updated Quickness's texture
-[+] Smithing Table's are now the ones that unlock the recipes for stuff like Cassiterite Tools instead of the tools
-[+] Automated Stair, Slab and Wall tagging Orevolution blocks
-[+] Nerfed Copper weapon power's stackable damage
-[+] Nerfed Iron weapon power's Max. damage
-[+] Buffed Iron weapon power's Min. damage
-[+] Nerfed Silver weapon power's Max. damage
-[+] Buffed Silver weapon power's Min. damage
-[+] Fixed Aethersteel not being fireproof, again
-[+] Fixed config values for effect amplifiers not having a limit of 255
-[+] Fixed Aethersteel's HP config values not working
-[+] Fixed Tungsten knife being untranslated
-[+] Fixed Tungsten Shield being uncraftable
-[+] Fixed Tungsten Spear requiring a Golden Shield instead of a Golden Spear to be crafted
-[+] Fixed Aethersteel Spear being uncraftable
-[+] Fixed Verdite Bricks being crafted with Livingstone Blocks
-[+] Fixed Verdite Bricks being localized as "Verdite Block"
-[+] Fixed "increased pick-up range" displaying an extra plus sign
-[+] File is now named "Orevolution-[MINECRAFT VERSION]-[VERSION]"
+[+] Fixed blocks that AREN'T inside Harvest Restrictions not being automatically harvestable
+[+] Fixed Steel tools causing crashes because of something
+[+] 3X3 Harvesting is now more lenient with it's 'equal hardness' (configurable)
+[+] Moved steelEfficiencyNerf to orevolution-powers.toml
 
 markdown format of the entire description because curseforge is going to get cursed by me.
 

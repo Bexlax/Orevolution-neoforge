@@ -18,6 +18,7 @@ import net.neoforged.neoforge.event.entity.player.CriticalHitEvent;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.level.BlockDropsEvent;
+import net.neoforged.neoforge.event.level.BlockEvent;
 
 import java.util.List;
 
@@ -53,7 +54,22 @@ public class OrevolutionToolPowersSubscriber {
 
             evt.setCanceled(power.onMineBlock(
                     player.getMainHandItem(), player.level(),
-                    evt.getPos(), player, evt.getState())
+                    evt.getPos(), player, evt.getState(), false)
+            );
+        }
+    }
+
+    @SubscribeEvent
+    public static void onBlockBreak(BlockEvent.BreakEvent evt) {
+        Player player = evt.getPlayer();
+        if (player.isCreative()) return;
+
+        IToolPower power = getPower(player.getMainHandItem());
+
+        if (power != IToolPower.EMPTY) {
+            evt.setCanceled(power.onMineBlock(
+                    player.getMainHandItem(), player.level(),
+                    evt.getPos(), player, evt.getState(), true)
             );
         }
     }

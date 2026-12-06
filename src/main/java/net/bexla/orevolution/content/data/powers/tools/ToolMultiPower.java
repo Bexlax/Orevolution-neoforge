@@ -35,9 +35,9 @@ public class ToolMultiPower extends OrevolutionToolPower {
         return super.onHitEntity(stack, target, attacker, source, dmgAmount);
     }
 
-    public boolean onMineBlock(ItemStack stack, Level level, BlockPos pos, LivingEntity player, BlockState state) {
+    public boolean onMineBlock(ItemStack stack, Level level, BlockPos pos, LivingEntity player, BlockState state, boolean preBreak) {
         for(IToolPower p : this.powers) {
-            return p.onMineBlock(stack, level, pos, player, state);
+            return p.onMineBlock(stack, level, pos, player, state, preBreak);
         }
         return false;
     }
