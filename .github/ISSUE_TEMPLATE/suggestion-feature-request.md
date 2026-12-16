@@ -3,7 +3,7 @@ name: Suggestion/Feature request
 about: Suggest an idea for this project
 title: "[Suggestion]"
 labels: enhancement
-assignees: Bexlax
+assignees: ''
 type: Feature
 
 ---
